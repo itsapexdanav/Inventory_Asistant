@@ -89,3 +89,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: backend/app/workflows
 - Verification: Executed low-stock query: completed fallback inventory and insights only, ten persisted real events.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T19:57:49+05:30 — M4 / 4.4 — completed
+- Task/commit: feat(observability): persist execution events and human review outcomes
+- Implementation/files: backend/app/core
+- Verification: Verified three distinct fallback paths, measured persisted events, awaiting_approval state and explicit approval of a local draft. Live Gemini and LangSmith remain untested without credentials.
+- Next: following numbered activity; external live verification remains pending until credentials.

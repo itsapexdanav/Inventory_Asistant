@@ -50,3 +50,5 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M4 / 4.2: feat(agents): define five specialists and supervisor contracts. Evidence: Exactly six role definitions verified; specialist prompts define objectives and dedicated allowlists.
 
 - Verified M4 / 4.3: feat(agents): orchestrate bounded conditional LangGraph workflows. Evidence: Executed low-stock query: completed fallback inventory and insights only, ten persisted real events.
+
+- Verified M4 / 4.4: feat(observability): persist execution events and human review outcomes. Evidence: Verified three distinct fallback paths, measured persisted events, awaiting_approval state and explicit approval of a local draft. Live Gemini and LangSmith remain untested without credentials.
