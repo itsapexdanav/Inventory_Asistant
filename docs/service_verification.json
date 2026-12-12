@@ -1,0 +1,140 @@
+{
+  "recorded_at_utc": "2026-12-12T15:12:35.761966+00:00",
+  "execution_mode": "fallback",
+  "live_gemini_verified": false,
+  "langsmith_delivery_verified": true,
+  "runs": [
+    {
+      "case": "inventory",
+      "run_id": "70b18376-f2db-4e4f-8c92-260901cc0aa4",
+      "mode": "fallback",
+      "status": "completed",
+      "completed_agents": [
+        "insights",
+        "inventory"
+      ],
+      "tool_calls": [
+        "get_low_stock_products",
+        "build_business_report"
+      ],
+      "event_count": 10,
+      "duration_seconds": 0.3563,
+      "shared_forecast_verified": null,
+      "passed": true,
+      "trace_received": true,
+      "remote_tool_names": [
+        "build_business_report",
+        "get_low_stock_products"
+      ],
+      "remote_node_names": [
+        "insights",
+        "inventory",
+        "supervisor"
+      ],
+      "trace_url": "https://smith.langchain.com/o/3fc2e5e1-52c2-4fe0-9276-93ed77418968/projects/p/00971b77-67f1-41e1-a342-ee4d21bac778/trace/70b18376-f2db-4e4f-8c92-260901cc0aa4/run/70b18376-f2db-4e4f-8c92-260901cc0aa4"
+    },
+    {
+      "case": "forecast",
+      "run_id": "8522cd8c-a2dd-4d58-869c-5e854833f525",
+      "mode": "fallback",
+      "status": "completed",
+      "completed_agents": [
+        "forecasting",
+        "insights"
+      ],
+      "tool_calls": [
+        "forecast_demand",
+        "build_business_report"
+      ],
+      "event_count": 10,
+      "duration_seconds": 0.7333,
+      "shared_forecast_verified": null,
+      "passed": true,
+      "trace_received": true,
+      "remote_tool_names": [
+        "build_business_report",
+        "forecast_demand"
+      ],
+      "remote_node_names": [
+        "forecasting",
+        "insights",
+        "supervisor"
+      ],
+      "trace_url": "https://smith.langchain.com/o/3fc2e5e1-52c2-4fe0-9276-93ed77418968/projects/p/00971b77-67f1-41e1-a342-ee4d21bac778/trace/8522cd8c-a2dd-4d58-869c-5e854833f525/run/8522cd8c-a2dd-4d58-869c-5e854833f525"
+    },
+    {
+      "case": "purchasing",
+      "run_id": "7ec7b1e4-34fa-4c54-a696-b1e9b0e706af",
+      "mode": "fallback",
+      "status": "awaiting_approval",
+      "completed_agents": [
+        "forecasting",
+        "insights",
+        "inventory",
+        "restocking"
+      ],
+      "tool_calls": [
+        "get_inventory_summary",
+        "forecast_demand",
+        "calculate_restocking",
+        "build_business_report"
+      ],
+      "event_count": 18,
+      "duration_seconds": 0.6251,
+      "shared_forecast_verified": true,
+      "passed": true,
+      "trace_received": true,
+      "remote_tool_names": [
+        "build_business_report",
+        "calculate_restocking",
+        "forecast_demand",
+        "get_inventory_summary"
+      ],
+      "remote_node_names": [
+        "forecasting",
+        "insights",
+        "inventory",
+        "restocking",
+        "supervisor"
+      ],
+      "trace_url": "https://smith.langchain.com/o/3fc2e5e1-52c2-4fe0-9276-93ed77418968/projects/p/00971b77-67f1-41e1-a342-ee4d21bac778/trace/7ec7b1e4-34fa-4c54-a696-b1e9b0e706af/run/7ec7b1e4-34fa-4c54-a696-b1e9b0e706af"
+    },
+    {
+      "case": "data",
+      "run_id": "01f2703a-503c-461b-b394-bba89f5348af",
+      "mode": "fallback",
+      "status": "completed",
+      "completed_agents": [
+        "data"
+      ],
+      "tool_calls": [
+        "inspect_dataset"
+      ],
+      "event_count": 6,
+      "duration_seconds": 0.0721,
+      "shared_forecast_verified": null,
+      "passed": true,
+      "trace_received": true,
+      "remote_tool_names": [
+        "inspect_dataset"
+      ],
+      "remote_node_names": [
+        "data",
+        "supervisor"
+      ],
+      "trace_url": "https://smith.langchain.com/o/3fc2e5e1-52c2-4fe0-9276-93ed77418968/projects/p/00971b77-67f1-41e1-a342-ee4d21bac778/trace/01f2703a-503c-461b-b394-bba89f5348af/run/01f2703a-503c-461b-b394-bba89f5348af"
+    }
+  ],
+  "covered_roles": [
+    "data",
+    "forecasting",
+    "insights",
+    "inventory",
+    "restocking",
+    "supervisor"
+  ],
+  "limitations": [
+    "Fallback workflow evidence only; live supervisor reasoning is NOT verified. See provider_status.json for the separately observed Gemini inference blocker."
+  ],
+  "workflow_checks_passed": true
+}

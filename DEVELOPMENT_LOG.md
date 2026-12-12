@@ -209,3 +209,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: .env.example, backend/app/agents/provider.py, backend/app/config.py, backend/app/routes/api.py, backend/app/workflows/graph.py, backend/tests/conftest.py, backend/tests/test_agents.py, scripts/e2e_server.py
 - Verification: 40 backend tests passed; six UI tests and ESLint passed; browser workflow passed (33.4s). Explicit live mode cannot become fallback. Optional LangSmith address config corrected and runtime errors sanitized. Offline tests clear real credentials.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T20:47:16+05:30 — M8 / 8.3 service-verification follow-up — completed
+- Task/commit: test(observability): verify six-role fallback traces in LangSmith
+- Implementation/files: scripts/verify_workflows.py, docs/service_verification.json, docs/provider_status.json, docs/screenshots, README.md, CHANGELOG.md, docs/AGENT_DESIGN.md, docs/ARCHITECTURE.md, docs/DEPLOYMENT.md, docs/EVIDENCE_INDEX.md, docs/TESTING.md, docs/VIVA_GUIDE.md
+- Verification: Authenticated US LangSmith; verified four full remote graph/node/tool trace trees covering all six roles, including shared forecast reuse and pending human approval. Gemini inference 403 documented; user selected fallback. Six actual screenshots retained; secret-value scan passed.
+- Next: following numbered activity; external live verification remains pending until credentials.

@@ -54,3 +54,5 @@ Host sleep/restart interrupts queued jobs. On startup, unfinished runs are marke
 ## Manual deployment acceptance
 
 Verify health; authenticate frontend; load/confirm synthetic data only into an empty demo DB; generate a forecast; run a live graph; verify trace delivery in your selected LangSmith project; approve a local draft; restart the service and confirm records persist. Only after these steps can a public deployment be described as verified.
+
+Service status after local credential configuration: US LangSmith authentication and received root/node/tool traces are verified. Gemini inference is blocked by HTTP 403 because this project has no eligible free tier. The user selected fallback; no billing was configured. To test live AI later, resolve project inference access yourself, set AGENT_MODE=live and restart the backend. Strict live mode fails clearly instead of substituting deterministic execution.

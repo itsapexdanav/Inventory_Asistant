@@ -118,3 +118,5 @@ Local implementation handover: eight milestones documented, real screenshots and
   then strict live tests; Docker engine, PostgreSQL and public hosting still unverified.
 
 - Verified M7 / 7.3 credentialed-environment follow-up: fix(agents): enforce strict live mode and isolate test credentials. Evidence: 40 backend tests passed; six UI tests and ESLint passed; browser workflow passed (33.4s). Explicit live mode cannot become fallback. Optional LangSmith address config corrected and runtime errors sanitized. Offline tests clear real credentials.
+
+- Verified M8 / 8.3 service-verification follow-up: test(observability): verify six-role fallback traces in LangSmith. Evidence: Authenticated US LangSmith; verified four full remote graph/node/tool trace trees covering all six roles, including shared forecast reuse and pending human approval. Gemini inference 403 documented; user selected fallback. Six actual screenshots retained; secret-value scan passed.

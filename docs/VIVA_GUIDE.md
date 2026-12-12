@@ -34,6 +34,8 @@
 
 **Security and deployment.** Read-only business tool allowlists, untrusted CSV/prompt handling, explicit write confirmations, production shared token, restricted CORS, rate/size limits and sanitized API errors provide academic safeguards. Shared-token access is not full user authentication. PostgreSQL and persistent volumes are prepared; Docker engine/public hosting were not available for runtime verification. See DEPLOYMENT.md.
 
-**Evidence.** Point to tests rather than claiming universal accuracy: actual numerical benchmark JSON, screenshots from Chromium, frontend production build, backend/component/browser test outcomes. Live Gemini and LangSmith remain external acceptance items until credentials are configured.
+**Evidence.** Point to tests rather than claiming universal accuracy: actual numerical benchmark JSON, screenshots from Chromium, frontend production build, backend/component/browser test outcomes. LangSmith root/node/tool delivery is verified. Gemini model discovery worked but inference is blocked by provider free-tier restrictions; real live delegation remains unverified.
 
 **Suggested 8-minute demonstration.** Show overview and fallback/live label (1 min); inventory search/edit (1); CSV preview/errors (1); Wireless Mouse seven-day forecast and metrics (1.5); run two distinct agent queries and inspect timeline (1.5); approve a draft and explain formulas (1); show scenario comparison and limitations (1). Keep local fallback available if network/quota fails and say exactly which mode is running.
+
+**Current demonstration mode:** user-selected fallback with real LangSmith traces. Show the fallback badge honestly. Strict live mode fails explicitly when inference is denied; auto mode may fall back with a warning. Four verified graph traces cover all six roles and shared forecast reuse, but deterministic routing is not evidence of live supervisor intelligence.

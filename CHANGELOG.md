@@ -12,3 +12,10 @@
 - M8: deployment configs, setup/API/architecture docs, viva exercises and actual screenshots prepared.
 
 Milestone entries were consolidated during verification. Live service connectivity and public deployment are not yet verified.
+
+## Credentialed follow-up ? 2026-12-12
+- Verified US LangSmith authentication and full graph/node/tool trace delivery for all six roles in fallback.
+- Diagnosed Gemini inference HTTP 403: project free tier unavailable; user selected fallback, no billing enabled.
+- Added strict live failure semantics, safe provider diagnostics and correlated workflow/trace IDs.
+- Prevented offline tests from using locally configured credentials; backend suite now 40 tests.
+- Added reusable supported-API trace verifier and credential-free service evidence.

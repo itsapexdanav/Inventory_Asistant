@@ -28,4 +28,8 @@ This is implementation evidence for a future academic report, not the final repo
 
 Numerical evidence: synthetic dataset inventory value INR 20,641,309.76, 60 active products, eight low-stock (excluding out-of-stock), five out-of-stock, sixteen at stockout risk as of 2026-12-11. These are actual recorded outputs. The 7-day Wireless Mouse sample selected Holt-Winters with validation MAE 1.8094; consult JSON for complete model/test values. Never generalize one sample to overall accuracy.
 
-Missing external evidence is explicit: no real Gemini response, no verified LangSmith remote trace screenshot, no hosted PostgreSQL verification, no running Docker image and no verified public deployment. Add evidence only after executing those checks with configured services.
+Missing external evidence is explicit: no successful Gemini inference, no hosted PostgreSQL verification, no running Docker image and no verified public deployment. Add evidence only after executing those checks with configured services.
+
+Credentialed service evidence: provider_status.json records successful Gemini model discovery and denied inference (403, project free tier unavailable). service_verification.json contains four remotely verified LangSmith trace URLs, actual node/tool names, role coverage and the shared-forecast check. All four executions are labelled fallback. LangSmith authentication and trace delivery are verified; live Gemini intelligence is not.
+
+Actual running configuration screenshot: screenshots/06-settings-tracing.png confirms the reloaded backend exposes fallback mode and enabled tracing, with no key values displayed. Final automated checks: 40 backend tests, six component tests and one expanded real-browser workflow passed.

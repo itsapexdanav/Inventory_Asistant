@@ -4,18 +4,18 @@ All listed successful checks were executed locally on 2026-12-12 (Asia/Kolkata).
 
 | Check | Actual outcome |
 |---|---|
-| Backend `python -m pytest -q` | 38 passed in 22.45s; two statsmodels constant-series AIC/BIC warnings |
+| Backend `python -m pytest -q` | 40 passed in 7.47s; two statsmodels constant-series AIC/BIC warnings |
 | Targeted API suite after request-limit change | 5 passed in 10.53s |
-| Ruff check and format check | Passed (35 Python files at the final checkpoint) |
+| Ruff check and format check | Passed (36 Python files at the final checkpoint) |
 | Vitest `npm test` | 6 passed; 1 suite (including final-event polling regression) |
 | ESLint `npm run lint` | Passed |
 | Strict TypeScript / Vite `npm run build` | Passed; lazy route chunks, largest chart chunk approximately 444.48 KB |
-| Playwright Chromium | 1 complete real-backend exam flow passed; latest expanded run 58.9s (test 18.8s), including browser CSV confirmation |
+| Playwright Chromium | 1 complete real-backend exam flow passed; latest expanded run 33.4s (test 24.0s), including browser CSV confirmation |
 | `npm audit --omit=dev --audit-level=high` | Found 0 vulnerabilities |
 | `docker compose config --quiet` | Passed (sandbox could not read user Docker config; elevated daemon check confirmed engine stopped) |
 | Actual Docker image builds / runtime | Not executed: Docker Desktop Linux engine unavailable |
-| Gemini live connectivity | Not executed: root key absent; opt-in script reports not configured |
-| LangSmith remote trace delivery | Not executed: key absent; tracing remains disabled |
+| Gemini live connectivity | Attempted: model listing succeeds, inference denied with HTTP 403 (project free tier unavailable); no successful live inference |
+| LangSmith remote trace delivery | Verified: authentication plus received graph, node and tool traces for four workflows covering all six roles |
 | Hosted PostgreSQL / public deployment | Not executed; hosting credentials/services not configured |
 
 ## Commands
@@ -49,4 +49,6 @@ Component tests cover theme persistence, invalid product forms, loading/unavaila
 
 ## Remaining manual acceptance
 
-Configure local keys, restart backend, explicitly run `python -m scripts.check_live` or Settings -> Test connection. Run a small workflow and verify live label, route/tool events and matching LangSmith trace metadata. Verify deployment persistence and protected access only after choosing hosting. Docker image builds require starting Docker Desktop. PostgreSQL compatibility is prepared but unverified at runtime. No public deployment is claimed.
+Keys were configured locally; LangSmith is verified. User selected fallback after the Gemini project returned HTTP 403 (no eligible free tier). Real live Gemini tests require resolving project inference access first, then setting AGENT_MODE=live and explicitly running the minimal connectivity test. No billing was enabled. Verify deployment persistence and protected access only after choosing hosting. Docker image builds require starting Docker Desktop. PostgreSQL compatibility is prepared but unverified at runtime. No public deployment is claimed.
+
+Credentialed-environment regression: strict live denial test passes without fallback; offline tests now clear real Gemini/LangSmith keys and disable tracing before app imports. `scripts/verify_workflows.py --trace` independently verified the six-role fallback paths, actual remote tool spans and shared forecast reuse through the supported LangSmith Runs API. See service_verification.json.

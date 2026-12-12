@@ -1,0 +1,18 @@
+{
+  "recorded_at_utc": "2026-12-12T15:15:11.780899+00:00",
+  "gemini": {
+    "model": "gemini-3.5-flash-lite",
+    "model_discovery_verified": true,
+    "inference_verified": false,
+    "http_status": 403,
+    "reason": "Provider rejected inference because the free tier is unavailable for this project; billing would be required."
+  },
+  "langsmith": {
+    "region": "US",
+    "authentication_verified": true,
+    "graph_and_tool_trace_delivery_verified": true,
+    "project": "inventory-assistant"
+  },
+  "user_decision": "Continue remaining checks in labelled fallback mode; do not enable billing.",
+  "active_mode": "fallback"
+}
