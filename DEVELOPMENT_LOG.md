@@ -53,3 +53,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: backend/app/schemas.py, backend/app/services, scripts/generate_dataset.py, scripts/seed_database.py
 - Verification: Inventory summary verified 60 persisted products; malformed CSV rejected; Ruff passed. Corrected initial migration table count evidence to 15.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T19:53:33+05:30 — M3 / 3.1 — completed
+- Task/commit: feat(forecasting): implement three numerical forecasting algorithms
+- Implementation/files: backend/app/forecasting/models.py
+- Verification: All three models forecast constant series as 4 for seven steps; nonnegative recursive forecasts verified.
+- Next: following numbered activity; external live verification remains pending until credentials.

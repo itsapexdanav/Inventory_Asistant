@@ -38,3 +38,5 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M2 / 2.2: feat(data): generate reproducible synthetic retail history. Evidence: Generated 60 products and 43800 sales observations; seeded successfully; repeated seed preserved existing data.
 
 - Verified M2 / 2.3: feat(inventory): add validated CRUD and confirmed CSV imports. Evidence: Inventory summary verified 60 persisted products; malformed CSV rejected; Ruff passed. Corrected initial migration table count evidence to 15.
+
+- Verified M3 / 3.1: feat(forecasting): implement three numerical forecasting algorithms. Evidence: All three models forecast constant series as 4 for seven steps; nonnegative recursive forecasts verified.
