@@ -20,7 +20,7 @@ import {
   PanelLeftClose,
   ArrowUpRight,
 } from "lucide-react";
-import { api } from "./api";
+import { api, apiDocsUrl } from "./api";
 import type { Config } from "./types";
 import { Badge } from "./ui";
 const links = [
@@ -134,11 +134,13 @@ export default function Layout() {
           <div className="top-actions">
             <Badge tone={config?.agent_mode === "live" ? "green" : "amber"}>
               <i className="dot" />
-              {config?.agent_mode === "live" ? "Live Gemini" : "Fallback mode"}
+              {config?.agent_mode === "live"
+                ? "Gemini configured"
+                : "Fallback mode"}
             </Badge>
             <a
               className="docs-link"
-              href="http://127.0.0.1:8000/docs"
+              href={apiDocsUrl}
               target="_blank"
               rel="noreferrer"
             >

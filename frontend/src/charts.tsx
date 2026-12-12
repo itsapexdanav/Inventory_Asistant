@@ -36,7 +36,7 @@ export function SalesChart({ data }: { data: Point[] }) {
           <YAxis axisLine={false} tickLine={false} width={40} />
           <Tooltip />
           <Area
-              isAnimationActive={false}
+            isAnimationActive={false}
             name="Units sold"
             type="monotone"
             dataKey="quantity"

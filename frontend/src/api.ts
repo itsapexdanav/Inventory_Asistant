@@ -51,3 +51,9 @@ export const money = (value: string | number) =>
   }).format(Number(value));
 export const number = (value: number) =>
   new Intl.NumberFormat("en-IN", { maximumFractionDigits: 1 }).format(value);
+
+export const apiDocsUrl = base.startsWith("http")
+  ? new URL("/docs", base).href
+  : import.meta.env.DEV
+    ? "http://127.0.0.1:8000/docs"
+    : "/docs";

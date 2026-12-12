@@ -15,8 +15,8 @@ supervisor routing; Gemini behind a provider boundary; deterministic fallback.
 | 4 Agents | 4.1 provider/tools; 4.2 specialists; 4.3 supervisor/graph; 4.4 events/fallback/approval | distinct observable paths | Complete locally |
 | 5 APIs | 5.1 system/inventory/data; 5.2 forecasts/reports; 5.3 runs/chat/approval | documented validated API | Complete locally |
 | 6 Frontend | 6.1 layout/themes; 6.2 overview/inventory/data; 6.3 forecast/restock/alerts/scenarios; 6.4 agents/chat/reports/settings | browser workflows | Complete locally |
-| 7 Verification | 7.1 backend tests; 7.2 UI/E2E; 7.3 defects/security/evidence | critical checks pass | In progress |
-| 8 Readiness | 8.1 deployment/build; 8.2 docs/demo; 8.3 screenshots/viva | reproducible local demo | Pending |
+| 7 Verification | 7.1 backend tests; 7.2 UI/E2E; 7.3 defects/security/evidence | critical checks pass | Complete locally |
+| 8 Readiness | 8.1 deployment/build; 8.2 docs/demo; 8.3 screenshots/viva | reproducible local demo | Prepared locally; external checks pending |
 
 Acceptance: persistent CRUD, confirmed CSV imports, 60 products/24 months synthetic
 sales, three evaluated models, safe restocking, six agents with bounded execution,
@@ -74,3 +74,25 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M7 / 7.3: fix: harden live fallback sessions cache and deployment access. Evidence: 37 backend tests passed (20.23s), five component tests passed, ESLint/Ruff passed, production build passed and Chromium passed again (40.0s). Production npm audit: zero vulnerabilities. Added session scope, safe scenario tool, full-series cache fingerprint, response contracts, CORS preflight, rate/size limits and current documented Gemini model.
 
 - Verified M8 / 8.1: chore(deploy): prepare persistent container and hosting configurations. Evidence: Production frontend build passed; Docker Compose config validation passed. Docker image execution NOT tested: installed CLI cannot connect to stopped Docker Desktop Linux engine. Public hosting/PostgreSQL not tested.
+
+## Current acceptance and limits
+
+- Verified locally: persistent inventory edits/archive/audit, typed CSV preview/confirmation,
+  synthetic data, three numerical models, validation/test metrics, restocking and scenarios,
+  six role definitions, test-double live routing/tool protocol, distinct fallback paths,
+  measured events, persisted chat/product follow-ups, explicit draft approval, eleven pages,
+  theme persistence, CSV export, strict build, backend/component/browser tests.
+- Prepared: Docker Compose, Vercel/Render configuration and PostgreSQL dialect support.
+- NOT verified: real Gemini routing/tool calls, LangSmith delivery, Docker image execution,
+  real PostgreSQL connection and public deployment. Root service keys are absent; Docker
+  Desktop's Linux engine is stopped. These acceptance items must not be marked achieved.
+- Numeric limitations: forecast observed sales, fixed-unit safety stock, no calibrated
+  intervals, weekly models, latest complete contiguous history, five-product broad agent
+  scope. Review snapshots may be stale after inventory edits.
+- Operational limitations: single-process bounded local thread queue; restart fails rather
+  than resumes unfinished runs. Shared deployment token is academic access protection,
+  not user identity or role authorization. No external purchase actions exist.
+- Next external activity: user adds local Gemini/LangSmith keys, restarts services and
+  explicitly verifies minimal connectivity, a small live workflow and trace delivery.
+
+- Verified M7 / 7.3 follow-up: fix(observability): refresh fast workflow timelines on completion. Evidence: Final backend suite 38 passed in 22.45s; six component tests including race regression passed; lint/build passed; expanded Chromium CSV/exam workflow passed in 58.9s. Final status/event/chat commit atomically. API docs links support deployment URLs.

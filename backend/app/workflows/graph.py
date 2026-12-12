@@ -273,6 +273,7 @@ def build_graph(db, provider=None):
 
 
 def execute_run(run_id, provider_override=None):
+    run_started = perf_counter()
     with SessionLocal() as db:
         run = db.get(AgentRun, run_id)
         if not run:
@@ -381,7 +382,6 @@ def execute_run(run_id, provider_override=None):
             run.status = "failed"
         run.state = dict(state)
         run.mode = state["mode"]
-        db.commit()
         if run.session_id:
             db.add(
                 ChatMessage(
@@ -392,13 +392,19 @@ def execute_run(run_id, provider_override=None):
                     run_id=run_id,
                 )
             )
-            db.commit()
-        emit(
-            run_id,
-            "supervisor",
-            run.status,
-            "Workflow finished; human review is required for pending drafts.",
+        # Publish terminal status, final event and chat reply atomically so pollers
+        # never observe completion before its supporting evidence is committed.
+        db.add(
+            AgentEvent(
+                run_id=run_id,
+                agent="supervisor",
+                event_type=run.status,
+                summary="Workflow finished; human review is required for pending drafts.",
+                duration_ms=round((perf_counter() - run_started) * 1000, 2),
+                success=run.status != "failed",
+            )
         )
+        db.commit()
 
 
 def create_run(db, query, session_id=None, product_id=None, horizon=30):

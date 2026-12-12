@@ -74,3 +74,24 @@ def test_production_access_and_cors(client, monkeypatch):
     )
     assert response.status_code == 200
     assert client.get("/api/v1/health").status_code == 200
+
+
+def test_request_limit_and_size_safeguards(client, monkeypatch):
+    from collections import deque
+    from time import monotonic
+
+    from backend.app.config import settings
+    from backend.app.main import _requests
+
+    monkeypatch.setattr(settings, "app_env", "production")
+    _requests["testclient"] = deque([monotonic()] * 240)
+    try:
+        assert client.get("/api/v1/config").status_code == 429
+    finally:
+        _requests.clear()
+    assert (
+        client.post(
+            "/api/v1/products", content="{}", headers={"content-length": str(7 * 1024 * 1024)}
+        ).status_code
+        == 413
+    )

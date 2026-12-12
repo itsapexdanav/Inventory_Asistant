@@ -18,10 +18,10 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
   .gitignore and placeholder-only .env.example. Root environment secrets ignored.
 - Documentation and foundation skeleton follow next. No secrets or live calls.
 
-## 2026-12-12T19:47:54+05:30 — M1 / 1.2 — completed
+## 2026-12-12T19:47:54+05:30 — M1 / 1.2 — in progress (commit attempt blocked by trailing-blank-line check)
 - Task/commit: chore: establish modular project configuration
 - Implementation/files: pyproject.toml, backend, frontend/package.json, frontend/tsconfig.json, frontend/vite.config.ts, frontend/index.html, frontend/src/main.tsx, scripts/commit_activity.py
-- Verification: Health smoke returned 200 after resolving host DEBUG=WARN collision; .env ignored; isolated dependencies installed.
+- Verification: Health smoke returned 200 after resolving host DEBUG=WARN collision; .env ignored; isolated dependencies installed. Git diff check rejected trailing blank lines; Ruff formatting resolved them on the following attempt.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
 ## 2026-12-12T19:48:10+05:30 — M1 / 1.2 — completed
@@ -160,4 +160,10 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Task/commit: chore(deploy): prepare persistent container and hosting configurations
 - Implementation/files: .dockerignore, backend/Dockerfile, frontend/Dockerfile, frontend/nginx.conf, frontend/vercel.json, frontend/.env.example, docker-compose.yml, render.yaml, scripts/start.ps1
 - Verification: Production frontend build passed; Docker Compose config validation passed. Docker image execution NOT tested: installed CLI cannot connect to stopped Docker Desktop Linux engine. Public hosting/PostgreSQL not tested.
+- Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T20:33:41+05:30 — M7 / 7.3 follow-up — completed
+- Task/commit: fix(observability): refresh fast workflow timelines on completion
+- Implementation/files: backend/app/main.py, backend/app/workflows/graph.py, backend/tests/test_api.py, frontend/src, frontend/tests/ui.test.tsx, frontend/nginx.conf, frontend/playwright.config.ts
+- Verification: Final backend suite 38 passed in 22.45s; six component tests including race regression passed; lint/build passed; expanded Chromium CSV/exam workflow passed in 58.9s. Final status/event/chat commit atomically. API docs links support deployment URLs.
 - Next: following numbered activity; external live verification remains pending until credentials.

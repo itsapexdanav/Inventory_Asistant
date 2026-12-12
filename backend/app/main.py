@@ -72,7 +72,7 @@ async def protect_api(request: Request, call_next):
             bucket = _requests[client]
             while bucket and bucket[0] < now - 60:
                 bucket.popleft()
-            if len(bucket) >= 60:
+            if len(bucket) >= 240:
                 return JSONResponse(
                     status_code=429, content={"detail": "Rate limit exceeded; retry in one minute."}
                 )

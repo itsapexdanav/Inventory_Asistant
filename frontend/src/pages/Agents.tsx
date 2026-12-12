@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Play, Workflow, Clock } from "lucide-react";
@@ -23,6 +23,12 @@ export function RunDetails({ id }: { id: string }) {
     enabled: !!id,
     refetchInterval: active ? 900 : false,
   });
+  const status = run.data?.status;
+  const refreshEvents = events.refetch;
+  useEffect(() => {
+    // A fast run can finish between event polls; fetch its final event snapshot.
+    if (status && !active) void refreshEvents();
+  }, [status, active, refreshEvents]);
   return (
     <>
       <ErrorBox error={run.error ?? events.error} />
