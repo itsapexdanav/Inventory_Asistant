@@ -38,6 +38,7 @@ class GeminiProvider:
             k: state.get(k)
             for k in [
                 "user_query",
+                "conversation_history",
                 "completed_agents",
                 "tool_results",
                 "warnings",

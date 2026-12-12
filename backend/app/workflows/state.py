@@ -4,6 +4,7 @@ from typing import TypedDict
 class WorkflowState(TypedDict):
     run_id: str
     session_id: str | None
+    conversation_history: list[dict]
     user_query: str
     product_id: int | None
     horizon: int

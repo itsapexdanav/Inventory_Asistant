@@ -149,3 +149,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: frontend/tests, frontend/e2e, frontend/playwright.config.ts, frontend/eslint.config.js, frontend/vite.config.ts, scripts/e2e_server.py
 - Verification: Five UI tests and ESLint passed. Chromium end-to-end passed in 26.8s using isolated DB: demo load, persistent CRUD, forecast, approval, agents, chat, scenarios, theme persistence, mobile navigation and CSV export. Fixed test collection and ambiguous locators.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T20:21:42+05:30 — M7 / 7.3 — completed
+- Task/commit: fix: harden live fallback sessions cache and deployment access
+- Implementation/files: .env.example, CHANGELOG.md, backend/app, backend/tests, frontend/src/charts.tsx
+- Verification: 37 backend tests passed (20.23s), five component tests passed, ESLint/Ruff passed, production build passed and Chromium passed again (40.0s). Production npm audit: zero vulnerabilities. Added session scope, safe scenario tool, full-series cache fingerprint, response contracts, CORS preflight, rate/size limits and current documented Gemini model.
+- Next: following numbered activity; external live verification remains pending until credentials.

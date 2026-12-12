@@ -1,4 +1,4 @@
-﻿import {
+import {
   Area,
   AreaChart,
   CartesianGrid,
@@ -36,6 +36,7 @@ export function SalesChart({ data }: { data: Point[] }) {
           <YAxis axisLine={false} tickLine={false} width={40} />
           <Tooltip />
           <Area
+              isAnimationActive={false}
             name="Units sold"
             type="monotone"
             dataKey="quantity"
@@ -83,6 +84,7 @@ export function ForecastChart({ data }: { data: Forecast }) {
               strokeDasharray="4 4"
             />
             <Line
+              isAnimationActive={false}
               name="Observed sales"
               dataKey="observed"
               stroke="#6366f1"
@@ -90,6 +92,7 @@ export function ForecastChart({ data }: { data: Forecast }) {
               strokeWidth={2}
             />
             <Line
+              isAnimationActive={false}
               name="Forecast"
               dataKey="forecast"
               stroke="#14b8a6"

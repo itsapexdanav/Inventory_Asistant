@@ -106,3 +106,37 @@ def test_agent_failure_is_observable(db, monkeypatch):
     assert any(
         not e.success for e in db.scalars(select(AgentEvent).where(AgentEvent.run_id == rid))
     )
+
+
+def test_conversation_recalls_product_scope(db, monkeypatch):
+    from backend.app.models.entities import ChatSession
+
+    monkeypatch.setattr(settings, "agent_mode", "fallback")
+    db.add(ChatSession(id="session"))
+    db.commit()
+    first = create_run(db, "Forecast Wireless Mouse demand for 7 days", session_id="session")
+    execute_run(first)
+    second = create_run(
+        db, "Why does this product need restocking?", session_id="session", horizon=7
+    )
+    execute_run(second)
+    db.expire_all()
+    result = db.get(AgentRun, second)
+    assert result.state["product_id"] == 1
+    assert result.state["conversation_history"]
+
+
+def test_what_if_query_creates_simulation_not_draft(db, monkeypatch):
+    from sqlalchemy import func
+
+    from backend.app.models.entities import Recommendation
+
+    monkeypatch.setattr(settings, "agent_mode", "fallback")
+    before = db.scalar(select(func.count()).select_from(Recommendation))
+    rid = create_run(db, "What if demand increases by 20%?", product_id=1, horizon=7)
+    execute_run(rid)
+    db.expire_all()
+    run = db.get(AgentRun, rid)
+    assert run.status == "completed", run.state
+    assert "simulate_scenario" in run.state["tool_results"]
+    assert db.scalar(select(func.count()).select_from(Recommendation)) == before

@@ -1,3 +1,5 @@
+import hashlib
+import json
 from datetime import timedelta
 from uuid import uuid4
 
@@ -64,6 +66,14 @@ def prepare_series(db, product_id=None, category_id=None):
     return dates, series, warnings
 
 
+def series_fingerprint(dates, values):
+    return hashlib.sha256(
+        json.dumps(
+            [(d.isoformat(), v) for d, v in zip(dates, values)], separators=(",", ":")
+        ).encode()
+    ).hexdigest()
+
+
 def generate_forecast(db, product_id=None, category_id=None, horizon=30):
     if horizon not in (7, 14, 30, 60, 90):
         raise ValueError("Unsupported horizon")
@@ -76,6 +86,7 @@ def generate_forecast(db, product_id=None, category_id=None, horizon=30):
     ]
     payload = {
         "id": identifier,
+        "data_fingerprint": series_fingerprint(dates, values),
         "product_id": product_id,
         "category_id": category_id,
         "horizon": horizon,

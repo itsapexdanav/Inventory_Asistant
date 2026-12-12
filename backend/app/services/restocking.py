@@ -56,12 +56,13 @@ def forecast_for(db, pid, horizon):
         .order_by(ForecastRun.created_at.desc())
     ).first()
     # Re-evaluate after sales changes; reuse only a matching complete input boundary.
-    from backend.app.services.forecasting import prepare_series
+    from backend.app.services.forecasting import prepare_series, series_fingerprint
 
     dates, values, _ = prepare_series(db, pid)
     if (
         f
         and f.payload["horizon"] == horizon
+        and f.payload.get("data_fingerprint") == series_fingerprint(dates, values)
         and f.payload["history"]
         == [{"date": d.isoformat(), "quantity": v} for d, v in zip(dates[-90:], values[-90:])]
     ):

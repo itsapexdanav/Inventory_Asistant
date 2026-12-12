@@ -1,5 +1,8 @@
 import secrets
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
+from threading import Lock
+from time import monotonic
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -37,17 +40,47 @@ app.add_middleware(
 app.middleware("http")(request_logging)
 
 
+_requests = defaultdict(deque)
+_request_lock = Lock()
+
+
 @app.middleware("http")
 async def protect_api(request: Request, call_next):
     if (
         request.url.path.startswith("/api/v1")
         and request.url.path != "/api/v1/health"
+        and request.method != "OPTIONS"
         and settings.app_access_token
     ):
         if not secrets.compare_digest(
             request.headers.get("authorization", ""), "Bearer " + settings.app_access_token
         ):
             return JSONResponse(status_code=401, content={"detail": "Valid access token required"})
+    if (
+        settings.app_env == "production"
+        and request.url.path.startswith("/api/v1")
+        and request.url.path != "/api/v1/health"
+        and request.method != "OPTIONS"
+    ):
+        now = monotonic()
+        client = request.client.host if request.client else "unknown"
+        with _request_lock:
+            # Periodically remove inactive buckets; the limiter is per-process.
+            for key in list(_requests):
+                if not _requests[key] or _requests[key][-1] < now - 60:
+                    del _requests[key]
+            bucket = _requests[client]
+            while bucket and bucket[0] < now - 60:
+                bucket.popleft()
+            if len(bucket) >= 60:
+                return JSONResponse(
+                    status_code=429, content={"detail": "Rate limit exceeded; retry in one minute."}
+                )
+            bucket.append(now)
+    if request.method in ["POST", "PUT"]:
+        length = request.headers.get("content-length")
+        if length and (not length.isdigit() or int(length) > 6 * 1024 * 1024):
+            return JSONResponse(status_code=413, content={"detail": "Request exceeds size limit."})
     return await call_next(request)
 
 

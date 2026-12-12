@@ -30,6 +30,14 @@ from backend.app.models.entities import (
     Sale,
     Supplier,
 )
+from backend.app.outputs import (
+    ForecastResponse,
+    ImportResponse,
+    ProductPage,
+    ProductResponse,
+    QueuedRun,
+    RunResponse,
+)
 from backend.app.schemas import (
     DecisionInput,
     ForecastInput,
@@ -187,7 +195,7 @@ def dashboard(db: Session = DB):
     }
 
 
-@router.get("/products")
+@router.get("/products", response_model=ProductPage)
 def products(
     search: str = "",
     category_id: int | None = None,
@@ -216,17 +224,17 @@ def products(
     }
 
 
-@router.get("/products/{pid}")
+@router.get("/products/{pid}", response_model=ProductResponse)
 def product(pid: int, db: Session = DB):
     return product_dict(require_product(db, pid))
 
 
-@router.post("/products", status_code=201)
+@router.post("/products", status_code=201, response_model=ProductResponse)
 def add_product(data: ProductInput, db: Session = DB):
     return save_product(db, data)
 
 
-@router.put("/products/{pid}")
+@router.put("/products/{pid}", response_model=ProductResponse)
 def edit_product(pid: int, data: ProductInput, db: Session = DB):
     return save_product(db, data, pid)
 
@@ -262,7 +270,7 @@ def seed_data(confirm: bool = False, db: Session = DB):
     return seed(db)
 
 
-@router.post("/data/preview/{kind}")
+@router.post("/data/preview/{kind}", response_model=ImportResponse)
 def import_preview(kind: str, file: UploadFile = File(...), db: Session = DB):
     raw = file.file.read(MAX_BYTES + 1)
     return preview_import(db, raw, kind)
@@ -305,12 +313,12 @@ def sample(kind: str):
     )
 
 
-@router.post("/forecasts", status_code=201)
+@router.post("/forecasts", status_code=201, response_model=ForecastResponse)
 def forecast(data: ForecastInput, db: Session = DB):
     return generate_forecast(db, **data.model_dump())
 
 
-@router.get("/forecasts")
+@router.get("/forecasts", response_model=list[ForecastResponse])
 def forecasts(db: Session = DB):
     return [
         r.payload
@@ -318,7 +326,7 @@ def forecasts(db: Session = DB):
     ]
 
 
-@router.get("/forecasts/{identifier}")
+@router.get("/forecasts/{identifier}", response_model=ForecastResponse)
 def get_forecast(identifier: str, db: Session = DB):
     return find(db, ForecastRun, identifier).payload
 
@@ -383,7 +391,7 @@ def definitions():
     return DEFINITIONS
 
 
-@router.post("/agents/runs", status_code=202)
+@router.post("/agents/runs", status_code=202, response_model=QueuedRun)
 def run_agents(data: QueryInput, db: Session = DB):
     return enqueue(db, data)
 
@@ -396,7 +404,7 @@ def runs(db: Session = DB):
     ]
 
 
-@router.get("/agents/runs/{identifier}")
+@router.get("/agents/runs/{identifier}", response_model=RunResponse)
 def run_status(identifier: str, db: Session = DB):
     return row_dict(find(db, AgentRun, identifier))
 
@@ -439,7 +447,7 @@ def messages(identifier: str, db: Session = DB):
     ]
 
 
-@router.post("/assistant/query", status_code=202)
+@router.post("/assistant/query", status_code=202, response_model=QueuedRun)
 def chat(data: QueryInput, db: Session = DB):
     if not data.session_id:
         raise HTTPException(422, "Create a conversation session first")

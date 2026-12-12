@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./inventory.db"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     agent_mode: Literal["auto", "live", "fallback"] = "auto"
     max_agent_steps: int = Field(default=20, ge=2, le=50)
     max_agent_retries: int = Field(default=2, ge=0, le=3)
@@ -28,6 +28,8 @@ class Settings(BaseSettings):
     langsmith_project: str = "inventory-assistant"
     langsmith_endpoint: str = "https://api.smith.langchain.com"
     langsmith_workspace_id: str = ""
+    langsmith_agent_id: str = ""
+    langsmith_agent_environment: str = "local"
     app_access_token: str = ""
 
     @property
@@ -47,6 +49,8 @@ for name in (
     "langsmith_project",
     "langsmith_endpoint",
     "langsmith_workspace_id",
+    "langsmith_agent_id",
+    "langsmith_agent_environment",
 ):
     os.environ[name.upper()] = (
         str(getattr(settings, name)).lower()

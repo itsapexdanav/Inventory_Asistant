@@ -51,3 +51,26 @@ def test_scenario_and_explicit_approval(client):
     assert result["simulation"] and not result["inventory_modified"]
     assert result["adjusted"]["recommended_quantity"] >= result["original"]["recommended_quantity"]
     assert client.get("/api/v1/products/1").json()["current_stock"] == before
+
+
+def test_production_access_and_cors(client, monkeypatch):
+    from backend.app.config import settings
+
+    monkeypatch.setattr(settings, "app_access_token", "test-protected-token")
+    assert client.get("/api/v1/config").status_code == 401
+    assert (
+        client.get(
+            "/api/v1/config", headers={"Authorization": "Bearer test-protected-token"}
+        ).status_code
+        == 200
+    )
+    response = client.options(
+        "/api/v1/products",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "authorization,content-type",
+        },
+    )
+    assert response.status_code == 200
+    assert client.get("/api/v1/health").status_code == 200

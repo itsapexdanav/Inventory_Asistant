@@ -24,7 +24,7 @@ DEFINITIONS = {
     "restocking": {
         "role": "Restocking and Optimization Agent",
         "objective": "Consume inventory and forecasts, calculate protection-period targets, propose local drafts for human review.",
-        "tools": ["calculate_restocking"],
+        "tools": ["calculate_restocking", "simulate_scenario"],
     },
     "insights": {
         "role": "Insights and Reporting Agent",

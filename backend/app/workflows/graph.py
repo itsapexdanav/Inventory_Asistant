@@ -54,7 +54,20 @@ def fallback_plan(query):
     q = query.lower()
     if any(w in q for w in ["validat", "dataset", "import", "csv"]):
         return ["data"]
-    if any(w in q for w in ["restock", "purchas", "reorder", "buy", "plan for"]):
+    if any(
+        w in q
+        for w in [
+            "restock",
+            "purchas",
+            "reorder",
+            "buy",
+            "plan for",
+            "what if",
+            "what-if",
+            "increases by",
+            "scenario",
+        ]
+    ):
         return ["inventory", "forecasting", "restocking", "insights"]
     if any(w in q for w in ["forecast", "demand", "predict"]):
         return ["forecasting", "insights"]
@@ -170,6 +183,11 @@ def build_graph(db, provider=None):
                     if agent == "inventory" and "low" in state["user_query"].lower()
                     else allowed[0]
                 )
+                if agent == "restocking" and any(
+                    w in state["user_query"].lower()
+                    for w in ["what if", "what-if", "scenario", "increases by"]
+                ):
+                    name = "simulate_scenario"
                 calls = [{"name": name, "args": {}}]
             failed = False
             for call in calls:
@@ -212,7 +230,11 @@ def build_graph(db, provider=None):
                 state["completed_agents"] = [*state["completed_agents"], agent]
             else:
                 state["current_agent"] = "finish"
-            if agent == "restocking" and not failed:
+            if (
+                agent == "restocking"
+                and not failed
+                and "calculate_restocking" in state["tool_results"]
+            ):
                 state["approval_status"] = "pending"
             if agent == "insights" and not failed:
                 state["final_response"] = (
@@ -267,7 +289,38 @@ def execute_run(run_id, provider_override=None):
             matches = [p for p in products if p.name.lower() in run.query.lower()]
             if matches:
                 pid = max(matches, key=lambda p: len(p.name)).id
+        conversation = []
+        if run.session_id:
+            conversation = [
+                {"role": m.role, "content": m.content[:3000]}
+                for m in reversed(
+                    list(
+                        db.scalars(
+                            select(ChatMessage)
+                            .where(
+                                ChatMessage.session_id == run.session_id,
+                                ChatMessage.run_id != run_id,
+                            )
+                            .order_by(ChatMessage.id.desc())
+                            .limit(8)
+                        )
+                    )
+                )
+            ]
+            if pid is None and any(
+                word in run.query.lower()
+                for word in ("this product", "same product", "its demand", "it need")
+            ):
+                previous = db.scalars(
+                    select(AgentRun)
+                    .where(AgentRun.session_id == run.session_id, AgentRun.id != run_id)
+                    .order_by(AgentRun.created_at.desc())
+                ).first()
+                if previous:
+                    pid = previous.state.get("product_id")
         horizon = initial.get("horizon", 30)
+        if "next week" in run.query.lower():
+            horizon = 7
         match = re.search(r"\b(7|14|30|60|90)\s*days?\b", run.query, re.I)
         if match:
             horizon = int(match.group(1))
@@ -275,6 +328,7 @@ def execute_run(run_id, provider_override=None):
             run_id=run.id,
             session_id=run.session_id,
             user_query=run.query,
+            conversation_history=conversation,
             product_id=pid,
             horizon=horizon,
             mode=mode,
@@ -292,7 +346,14 @@ def execute_run(run_id, provider_override=None):
             final_response="",
         )
         try:
-            provider = provider_override or (GeminiProvider() if mode == "live" else None)
+            try:
+                provider = provider_override or (GeminiProvider() if mode == "live" else None)
+            except Exception:
+                provider = None
+                state["mode"] = "fallback"
+                state["warnings"].append(
+                    "Gemini initialization failed; deterministic fallback is active."
+                )
             graph = build_graph(db, provider)
             state = graph.invoke(
                 state,

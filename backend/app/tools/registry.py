@@ -6,7 +6,7 @@ from sqlalchemy import func, select
 from backend.app.models.entities import ImportRecord, Product, Sale
 from backend.app.services.forecasting import generate_forecast
 from backend.app.services.inventory import inventory_summary, product_dict, require_product
-from backend.app.services.restocking import create_recommendation
+from backend.app.services.restocking import create_recommendation, scenario
 
 
 def make_tools(db, state):
@@ -66,6 +66,22 @@ def make_tools(db, state):
         }
 
     @tool
+    def simulate_scenario() -> dict:
+        """Run a clearly labelled demand-percentage simulation without creating purchase drafts."""
+        import re
+
+        match = re.search(r"(-?\d+(?:\.\d+)?)\s*%", state["user_query"])
+        change = float(match.group(1)) if match else 20
+        if not -100 <= change <= 500:
+            raise ValueError("Demand change must be between -100 and 500 percent")
+        return {
+            "simulations": [
+                dict(product_id=pid, **scenario(db, pid, state["horizon"], change))
+                for pid in scope()
+            ]
+        }
+
+    @tool
     def inspect_dataset() -> dict:
         """Inspect persisted sales/product relationships, completeness and missing daily observations."""
         total = db.scalar(select(func.count()).select_from(Sale))
@@ -122,6 +138,15 @@ def make_tools(db, state):
                 summary.append(
                     f"Observed: {output['total_products']} active products; {output['low_stock']} low-stock; {output['out_of_stock']} out-of-stock. Inventory value INR {output['inventory_value']}."
                 )
+            if name == "get_product_details" and "sku" in output:
+                summary.append(
+                    f"Observed product #{output['id']} ({output['name']}): stock {output['current_stock']}, minimum {output['minimum_stock']}, cost INR {output['unit_cost']}."
+                )
+            if "simulations" in output:
+                for sim in output["simulations"]:
+                    summary.append(
+                        f"Simulation: product #{sim['product_id']}, adjusted recommended quantity {sim['adjusted']['recommended_quantity']}, cost difference INR {sim['cost_difference']}. Inventory unchanged."
+                    )
             if "forecasts" in output:
                 for f in output["forecasts"]:
                     summary.append(
@@ -157,6 +182,7 @@ def make_tools(db, state):
             get_product_details,
             forecast_demand,
             calculate_restocking,
+            simulate_scenario,
             inspect_dataset,
             inspect_imports,
             build_business_report,
