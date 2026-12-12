@@ -34,3 +34,5 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M1 / 1.3: feat: verify frontend backend and database foundations. Evidence: Health and SELECT 1 passed; frontend production build executed; document sections established.
 
 - Verified M2 / 2.1: feat(database): implement inventory audit and workflow models. Evidence: Alembic upgrade succeeded; inspected 17 tables including version table. Fixed Windows BOM in INI. M1 Vite build passed with permitted parent directory access.
+
+- Verified M2 / 2.2: feat(data): generate reproducible synthetic retail history. Evidence: Generated 60 products and 43800 sales observations; seeded successfully; repeated seed preserved existing data.
