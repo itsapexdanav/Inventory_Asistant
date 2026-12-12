@@ -39,11 +39,17 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 ## 2026-12-12T19:50:15+05:30 — M2 / 2.1 — completed
 - Task/commit: feat(database): implement inventory audit and workflow models
 - Implementation/files: backend/app/models, backend/migrations, alembic.ini, .gitignore
-- Verification: Alembic upgrade succeeded; inspected 17 tables including version table. Fixed Windows BOM in INI. M1 Vite build passed with permitted parent directory access.
+- Verification: Alembic upgrade succeeded; inspected 15 tables including version table; initial asserted count of 17 failed and was corrected. Fixed Windows BOM in INI. M1 Vite build passed with permitted parent directory access.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
 ## 2026-12-12T19:50:30+05:30 — M2 / 2.2 — completed
 - Task/commit: feat(data): generate reproducible synthetic retail history
 - Implementation/files: scripts/generate_dataset.py, scripts/seed_database.py, data/sample
 - Verification: Generated 60 products and 43800 sales observations; seeded successfully; repeated seed preserved existing data.
+- Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T19:52:29+05:30 — M2 / 2.3 — completed
+- Task/commit: feat(inventory): add validated CRUD and confirmed CSV imports
+- Implementation/files: backend/app/schemas.py, backend/app/services, scripts/generate_dataset.py, scripts/seed_database.py
+- Verification: Inventory summary verified 60 persisted products; malformed CSV rejected; Ruff passed. Corrected initial migration table count evidence to 15.
 - Next: following numbered activity; external live verification remains pending until credentials.
