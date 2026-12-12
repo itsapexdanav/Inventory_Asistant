@@ -155,3 +155,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: .env.example, CHANGELOG.md, backend/app, backend/tests, frontend/src/charts.tsx
 - Verification: 37 backend tests passed (20.23s), five component tests passed, ESLint/Ruff passed, production build passed and Chromium passed again (40.0s). Production npm audit: zero vulnerabilities. Added session scope, safe scenario tool, full-series cache fingerprint, response contracts, CORS preflight, rate/size limits and current documented Gemini model.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T20:21:47+05:30 — M8 / 8.1 — completed
+- Task/commit: chore(deploy): prepare persistent container and hosting configurations
+- Implementation/files: .dockerignore, backend/Dockerfile, frontend/Dockerfile, frontend/nginx.conf, frontend/vercel.json, frontend/.env.example, docker-compose.yml, render.yaml, scripts/start.ps1
+- Verification: Production frontend build passed; Docker Compose config validation passed. Docker image execution NOT tested: installed CLI cannot connect to stopped Docker Desktop Linux engine. Public hosting/PostgreSQL not tested.
+- Next: following numbered activity; external live verification remains pending until credentials.
