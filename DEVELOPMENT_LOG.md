@@ -113,3 +113,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: backend/tests/test_sessions.py
 - Verification: Two isolated session tests passed: queued execution, real timed events, persistent grounded chat history, invalid references rejected.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T20:04:32+05:30 — M6 / 6.1 — completed
+- Task/commit: feat(ui): build responsive workspace design system and themes
+- Implementation/files: frontend/src
+- Verification: Strict TypeScript and Vite production build passed for layout, navigation, light/dark/system themes, API client, accessible dialogs and shared components.
+- Next: following numbered activity; external live verification remains pending until credentials.
