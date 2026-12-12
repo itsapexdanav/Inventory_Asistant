@@ -167,3 +167,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: backend/app/main.py, backend/app/workflows/graph.py, backend/tests/test_api.py, frontend/src, frontend/tests/ui.test.tsx, frontend/nginx.conf, frontend/playwright.config.ts
 - Verification: Final backend suite 38 passed in 22.45s; six component tests including race regression passed; lint/build passed; expanded Chromium CSV/exam workflow passed in 58.9s. Final status/event/chat commit atomically. API docs links support deployment URLs.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T20:33:51+05:30 — M8 / 8.2 — completed
+- Task/commit: docs: document architecture setup API and live tracing workflow
+- Implementation/files: README.md, docs/ARCHITECTURE.md, docs/AGENT_DESIGN.md, docs/DATABASE_SCHEMA.md, docs/API_REFERENCE.md, docs/DEPLOYMENT.md, scripts/check_live.py
+- Verification: Verified nine populated documentation sections and 28 generated OpenAPI paths. Minimal live check correctly reports not configured without making a provider request. Setup/deployment docs distinguish prepared configs from verified hosting.
+- Next: following numbered activity; external live verification remains pending until credentials.

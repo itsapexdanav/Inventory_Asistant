@@ -96,3 +96,5 @@ No final academic report is requested. Known limitations will be updated as buil
   explicitly verifies minimal connectivity, a small live workflow and trace delivery.
 
 - Verified M7 / 7.3 follow-up: fix(observability): refresh fast workflow timelines on completion. Evidence: Final backend suite 38 passed in 22.45s; six component tests including race regression passed; lint/build passed; expanded Chromium CSV/exam workflow passed in 58.9s. Final status/event/chat commit atomically. API docs links support deployment URLs.
+
+- Verified M8 / 8.2: docs: document architecture setup API and live tracing workflow. Evidence: Verified nine populated documentation sections and 28 generated OpenAPI paths. Minimal live check correctly reports not configured without making a provider request. Setup/deployment docs distinguish prepared configs from verified hosting.

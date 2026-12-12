@@ -1,7 +1,114 @@
 # Inventory Assistant
 
-Multi-Agent Intelligent Inventory & Demand Planning — Agentic AI ESE project.
+**Multi-Agent Intelligent Inventory & Demand Planning** - an Agentic AI ESE project.
 
-Implementation is tracked in PROJECT_PLAN.md and DEVELOPMENT_LOG.md.
-Synthetic data is demonstration data, not real business records.
-Gemini and LangSmith credentials belong only in the ignored root `.env`.
+React/TypeScript + FastAPI + SQLAlchemy + LangGraph + Gemini, with optional LangSmith tracing. Eleven pages provide inventory operations, validated data imports, evaluated forecasts, purchasing drafts, agent execution evidence, chat, scenarios, reports and settings. Synthetic data is explicitly labelled. No final academic report is included.
+
+![Actual local application](docs/screenshots/01-overview-light.png)
+
+## Quick start (Windows PowerShell)
+
+Run from the repository root. Python 3.11/3.12, Node 22.12+ or 24, npm and Git are required. Development was verified with Python 3.11.9 / Node 24.15.0.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+# Only if .env does not already exist; never overwrite your configured secrets.
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m scripts.seed_database
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+- Frontend: http://127.0.0.1:5173
+- Backend health: http://127.0.0.1:8000/api/v1/health
+- Interactive API documentation: http://127.0.0.1:8000/docs
+- OpenAPI schema: http://127.0.0.1:8000/openapi.json
+
+The Python environment file and SQLite URL resolve relative to the repository root. When launching Python modules from elsewhere, set the repository on PYTHONPATH; importing modules still requires Python to locate `backend`. The convenience `scripts/start.ps1` switches to the correct directory.
+
+Linux/macOS equivalents use `.venv/bin/python`, `.venv/bin/ruff`, and forward slashes. `python -m scripts.generate_dataset` regenerates the committed fixed-seed samples; the seeder preserves existing products. Alternatively, confirm **Load demo dataset** in Data management. The seed contains 60 products, six categories, four suppliers and 43,800 daily sales records ending 2026-12-11. Seed data is synthetic observed sales, not true unconstrained demand.
+
+## Gemini and LangSmith
+
+Edit the ignored root `.env` locally. Never paste API keys into chat, source files, or frontend variables.
+
+```dotenv
+GEMINI_API_KEY=<your-local-key>
+GEMINI_MODEL=gemini-3.5-flash-lite
+AGENT_MODE=auto
+LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=<your-local-key>
+LANGSMITH_PROJECT=inventory-assistant
+LANGSMITH_ENDPOINT=https://api.smith.langchain.com
+```
+
+US LangSmith endpoint is preconfigured. If needed, set LANGSMITH_WORKSPACE_ID, and optional LANGSMITH_AGENT_ID / LANGSMITH_AGENT_ENVIRONMENT for named agent environments. Restart the backend after changing settings. Use **Settings -> Test connection** for one minimal Gemini request. Then run **Show low-stock products** and inspect your LangSmith project for **Inventory Assistant workflow**. Metadata includes `workflow_run_id` and `session_id`, correlated with the local Agent Control Center. Graph nodes, LangChain model calls and tools are instrumented through LangChain callbacks. Tracing can be used for fallback tool runs too; that does not make fallback a live AI run.
+
+Traces may contain user queries, recent conversation messages and business/tool data. Use synthetic data for the exam. Tracing is opt-in and disabled by default. The app never returns API keys in configuration responses. Live Gemini connectivity and remote trace delivery have not been verified without credentials. Do not enable billing without deciding that separately.
+
+The default Gemini model was checked against [Google's supported model capabilities](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite); it supports structured outputs and function calling. Model availability depends on your account. See [LangSmith's LangGraph tracing guide](https://docs.langchain.com/langsmith/trace-with-langgraph).
+
+## How the six agents work
+
+| Agent | Responsibility |
+|---|---|
+| Supervisor | Validated Gemini routing in live mode; conditional delegation and bounded completion |
+| Data Processing | Database completeness, date gaps and upload validation summaries |
+| Inventory Analysis | Actual stock, value, coverage, movement and risks |
+| Demand Forecasting | Invoke numerical forecast evaluation and model selection |
+| Restocking and Optimization | Calculate purchase drafts or what-if simulations |
+| Insights and Reporting | Select a grounded report tool to summarize referenced results |
+
+Live specialists select real allowlisted LangChain tools. Structured state is shared through LangGraph; the supervisor inspects prior results on each visit. The LLM does not calculate forecasts, write inventory, execute code/SQL or approve drafts. Explanations are deliberately generated by a deterministic report tool from numerical outputs, even in live mode; the model controls delegation and tool selection, not report arithmetic.
+
+With no key, explicit fallback selection, or a live provider error, the UI labels **fallback**. Fallback uses documented keyword routing and the same numerical tools, with no claim of live model reasoning. Purchase plans pause at a persisted application approval gate (`awaiting_approval`); explicit human decisions save local approved/rejected drafts. There is no supplier communication or external purchasing.
+
+## Forecasting and purchasing
+
+Moving average is the baseline. Holt-Winters evaluates additive weekly seasonality and trend. Random Forest uses lag 1/7/14, lagged rolling features and calendar features; future steps recursively consume predictions. Model selection uses chronological validation MAE, then RMSE. A separate test block is evaluated when history permits. All eligible models are evaluated; no fabricated accuracy or uncertainty intervals are shown.
+
+Missing dates are not filled with zero. Forecasting uses the latest contiguous complete daily segment and reports exclusions. Category forecasts require a complete daily observation from every active member. Forecasts start after the latest observed sales date, not automatically today.
+
+`ROP = expected daily sales -> lead time + fixed safety units`.
+`Target = daily sales -> (lead time + review period) + safety units`.
+`Order = max(0, ceil(target) -> inventory position)`.
+Incoming stock/backorders are assumed zero. The protection period counts lead time once. Stockout dates and coverage use mean forecasted daily sales and an explicit data reference date. Scenarios change no inventory and create no purchasing draft.
+
+## Verification
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\ruff.exe check backend scripts
+.\.venv\Scripts\ruff.exe format --check backend scripts
+cd frontend
+npm test
+npm run lint
+npm run build
+npx playwright install chromium
+npm run e2e
+```
+
+The browser test creates a unique ignored SQLite database, disables live services, starts backend port 8001 and frontend port 5174, then exercises the real application. Screenshots under `docs/screenshots/` are from that run. See [test evidence](docs/TESTING.md) for actual results and remaining manual checks.
+
+## Deployment and limitations
+
+Docker Compose, Vercel and Render configurations are provided. See [deployment instructions](docs/DEPLOYMENT.md). No public deployment has been performed. Docker Compose configuration was validated; image builds were not executed because Docker Desktop's engine was unavailable.
+
+Use persistent PostgreSQL on hosting without a persistent disk. Production requires APP_ACCESS_TOKEN, exact CORS origins, HTTPS and a private demonstration audience. Set the frontend's public VITE_API_BASE_URL to the backend `/api/v1` URL; never put a Gemini/LangSmith key in a VITE variable. Enter the shared application access token under Settings when using a protected deployment. This academic shared-token access is not a multi-user authentication system.
+
+The local queue has two threads and a four-run admission limit, is single-process, and does not resume interrupted jobs after restart; interrupted runs are marked failed. Do not run multiple workers. Broad agent forecasting/purchasing is deliberately limited to the five lowest-stock products and shows that scope; choose an explicit product for a focused run. API product/category forecasting has no five-product approximation. Recommendation snapshots can become stale after stock changes; review current stock before approving. See the project plan for unverified external criteria.
+
+## Documentation
+
+[Architecture](docs/ARCHITECTURE.md) -> [Agent design](docs/AGENT_DESIGN.md) -> [API](docs/API_REFERENCE.md) -> [Database](docs/DATABASE_SCHEMA.md) -> [Evidence](docs/EVIDENCE_INDEX.md) -> [Viva](docs/VIVA_GUIDE.md) -> [Exam practice](docs/EXAM_PRACTICE.md).
+
+Development history: [PROJECT_PLAN.md](PROJECT_PLAN.md), [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md), [CHANGELOG.md](CHANGELOG.md). Local commits follow numbered activities; nothing is automatically pushed.
