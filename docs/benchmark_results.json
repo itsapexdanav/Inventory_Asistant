@@ -1,0 +1,88 @@
+{
+  "recorded_at_utc": "2026-12-12T14:53:39.760473+00:00",
+  "python": "3.11.9",
+  "dataset": "Synthetic seed 42, through 2026-12-11",
+  "inventory": {
+    "total_products": 60,
+    "inventory_value": "20641309.76",
+    "low_stock": 8,
+    "out_of_stock": 5,
+    "at_risk": 16,
+    "data_as_of": "2026-12-11",
+    "synthetic": true
+  },
+  "forecast_runs": [
+    {
+      "id": "f91c708f-ecf0-465e-9ea4-093af9e3b3fb",
+      "product_id": 2,
+      "horizon": 7,
+      "model": "holt_winters",
+      "model_comparison": [
+        {
+          "model": "moving_average",
+          "mae": 1.8571,
+          "rmse": 2.6992,
+          "wape": 0.2167
+        },
+        {
+          "model": "holt_winters",
+          "mae": 1.8094,
+          "rmse": 2.0944,
+          "wape": 0.2111
+        },
+        {
+          "model": "random_forest",
+          "mae": 1.9243,
+          "rmse": 2.4016,
+          "wape": 0.2245
+        }
+      ],
+      "test_metrics": {
+        "mae": 1.264,
+        "rmse": 1.4208,
+        "wape": 0.145
+      },
+      "total_demand": 58.625,
+      "validation_days": 7,
+      "test_days": 7,
+      "duration_seconds": 1.2031
+    },
+    {
+      "id": "8cf7edb0-a4c6-4c01-9630-86a05c9a2b6b",
+      "product_id": 2,
+      "horizon": 30,
+      "model": "holt_winters",
+      "model_comparison": [
+        {
+          "model": "moving_average",
+          "mae": 3.6524,
+          "rmse": 5.4007,
+          "wape": 0.4509
+        },
+        {
+          "model": "holt_winters",
+          "mae": 3.5565,
+          "rmse": 5.1324,
+          "wape": 0.4391
+        },
+        {
+          "model": "random_forest",
+          "mae": 3.85,
+          "rmse": 5.3518,
+          "wape": 0.4753
+        }
+      ],
+      "test_metrics": {
+        "mae": 2.6246,
+        "rmse": 3.2493,
+        "wape": 0.3409
+      },
+      "total_demand": 255.405,
+      "validation_days": 30,
+      "test_days": 30,
+      "duration_seconds": 1.3389
+    }
+  ],
+  "live_gemini_verified": false,
+  "langsmith_delivery_verified": false
+}

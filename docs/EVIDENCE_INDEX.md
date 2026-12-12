@@ -1,3 +1,31 @@
-# Evidence Index
+# Evidence index
 
-Implementation evidence will be recorded during the corresponding milestone.
+This is implementation evidence for a future academic report, not the final report itself. All images below were captured from the real local application by Playwright against an isolated synthetic database. That browser run confirms one synthetic sales upload and adds one test product after the initial light overview; later screenshots may show 61 products. It does not change the user's normal local database.
+
+| Evidence | Location / reproducible check |
+|---|---|
+| System/data-flow diagram | ARCHITECTURE.md |
+| Agent interaction and live/fallback boundaries | AGENT_DESIGN.md; workflows/graph.py; agents/provider.py |
+| Relational schema and preservation policy | DATABASE_SCHEMA.md; models/entities.py; migration 0001 |
+| Full milestone/activity history | ../PROJECT_PLAN.md; ../DEVELOPMENT_LOG.md; local git log |
+| Setup, root .env, local ports | ../README.md; ../.env.example |
+| Three forecasting implementations | ../backend/app/forecasting/models.py |
+| Chronological selection and separate test | ../backend/app/forecasting/evaluation.py; tests/test_numerical.py |
+| Numerical benchmark and measured times | benchmark_results.json; ../scripts/measure_demo.py |
+| CSV preview and atomic confirmation | ../backend/app/services/imports.py; tests/test_imports.py |
+| Human approval and scenario safeguards | ../backend/app/services/restocking.py; tests/test_api.py |
+| Actual event/timing persistence | AgentRun/AgentEvent tables; Agent Control Center; tests/test_agents.py |
+| Live protocol test doubles, not live API proof | ../backend/tests/test_agents.py:FakeProvider |
+| Actual test/build outcomes and limitations | TESTING.md; DEVELOPMENT_LOG.md |
+| Browser automation | ../frontend/e2e/exam.spec.ts |
+| Actual overview, light theme | screenshots/01-overview-light.png |
+| Actual numerical forecast page | screenshots/02-forecast.png |
+| Actual agent timeline | screenshots/03-agent-timeline.png |
+| Actual dark overview | screenshots/04-overview-dark.png |
+| Actual mobile overview | screenshots/05-mobile.png |
+| Deployment configuration, unverified runtime limits | DEPLOYMENT.md; ../docker-compose.yml; ../render.yaml |
+| Viva/practical preparation | VIVA_GUIDE.md; EXAM_PRACTICE.md |
+
+Numerical evidence: synthetic dataset inventory value INR 20,641,309.76, 60 active products, eight low-stock (excluding out-of-stock), five out-of-stock, sixteen at stockout risk as of 2026-12-11. These are actual recorded outputs. The 7-day Wireless Mouse sample selected Holt-Winters with validation MAE 1.8094; consult JSON for complete model/test values. Never generalize one sample to overall accuracy.
+
+Missing external evidence is explicit: no real Gemini response, no verified LangSmith remote trace screenshot, no hosted PostgreSQL verification, no running Docker image and no verified public deployment. Add evidence only after executing those checks with configured services.

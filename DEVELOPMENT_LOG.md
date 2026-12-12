@@ -173,3 +173,20 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: README.md, docs/ARCHITECTURE.md, docs/AGENT_DESIGN.md, docs/DATABASE_SCHEMA.md, docs/API_REFERENCE.md, docs/DEPLOYMENT.md, scripts/check_live.py
 - Verification: Verified nine populated documentation sections and 28 generated OpenAPI paths. Minimal live check correctly reports not configured without making a provider request. Setup/deployment docs distinguish prepared configs from verified hosting.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## Final handover notes ? 2026-12-12, Asia/Kolkata
+- Full final backend check: 38 passed in 22.45s with two harmless statsmodels AIC/BIC constant-series warnings; Ruff check and format passed (35 Python files).
+- Final component check: 6 tests passed, including fast-run event refresh regression. ESLint and strict TypeScript/Vite production build passed.
+- Expanded Chromium workflow passed in 58.9s (test 18.8s): real CSV preview/confirmation, stock persistence, evaluated forecasts, local draft approval, graph events, grounded chat, scenarios, dark theme reload, mobile navigation and export.
+- Actual screenshot review confirmed complete data in light/dark/mobile views; five PNGs retained. Measured product-2 forecast benchmarks saved to docs/benchmark_results.json.
+- Security: production dependency npm audit found zero vulnerabilities; root .env and local databases/logs are ignored, not committed. Narrow user Git safe.directory exception resolves sandbox-owned metadata without wildcard trust.
+- Docker Compose config passed; Docker Desktop engine is stopped, so container builds/runtime NOT verified. Hosted PostgreSQL/public deployment NOT verified.
+- Minimal live-check script reports not configured and makes no API request when Gemini key is absent. Gemini routing/tool calls and LangSmith delivery remain NOT verified; user selected US region and must add local keys before those checks.
+- Started backend/frontend as hidden local processes bound to 127.0.0.1; runtime stdout/stderr logs remain ignored. No remote push, hosting activation, billing or external purchasing occurred.
+- Next required user action: configure GEMINI_API_KEY and LANGSMITH_API_KEY locally, LANGSMITH_TRACING=true, restart backend, then request live verification. Use README and docs/VIVA_GUIDE.md for the exam demo.
+
+## 2026-12-12T20:35:08+05:30 — M8 / 8.3 — completed
+- Task/commit: docs: capture real screenshots benchmarks and exam guidance
+- Implementation/files: CHANGELOG.md, docs/EVIDENCE_INDEX.md, docs/EXAM_PRACTICE.md, docs/TESTING.md, docs/VIVA_GUIDE.md, docs/benchmark_results.json, docs/screenshots, frontend/e2e/exam.spec.ts, scripts/measure_demo.py
+- Verification: Final local checks: 38 backend, six component and one expanded Chromium workflow passed; production build/lint passed; five real screenshots visually inspected; benchmark measured. Running local health/products/frontend/docs verified (60 products, HTTP 200). External live verification follows user credential setup.
+- Next: following numbered activity; external live verification remains pending until credentials.

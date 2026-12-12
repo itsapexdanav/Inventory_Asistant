@@ -7,6 +7,8 @@
 - M4: six roles, conditional supervisor graph, Gemini tool protocol, visible fallback, measured events and human draft review.
 - M5: versioned REST API, queued workflows, persistent chat and CSV reports.
 - M6: eleven responsive React pages, light/dark/system themes, data-connected charts and forms.
-- M7 in progress: backend and component tests pass; Chromium verification underway.
+- M7: 38 backend tests, six component tests, Chromium exam flow, quality checks and production build passed.
+
+- M8: deployment configs, setup/API/architecture docs, viva exercises and actual screenshots prepared.
 
 Milestone entries were consolidated during verification. Live service connectivity and public deployment are not yet verified.

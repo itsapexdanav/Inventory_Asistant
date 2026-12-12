@@ -16,7 +16,7 @@ supervisor routing; Gemini behind a provider boundary; deterministic fallback.
 | 5 APIs | 5.1 system/inventory/data; 5.2 forecasts/reports; 5.3 runs/chat/approval | documented validated API | Complete locally |
 | 6 Frontend | 6.1 layout/themes; 6.2 overview/inventory/data; 6.3 forecast/restock/alerts/scenarios; 6.4 agents/chat/reports/settings | browser workflows | Complete locally |
 | 7 Verification | 7.1 backend tests; 7.2 UI/E2E; 7.3 defects/security/evidence | critical checks pass | Complete locally |
-| 8 Readiness | 8.1 deployment/build; 8.2 docs/demo; 8.3 screenshots/viva | reproducible local demo | Prepared locally; external checks pending |
+| 8 Readiness | 8.1 deployment/build; 8.2 docs/demo; 8.3 screenshots/viva | reproducible local demo | Local evidence complete; external checks pending |
 
 Acceptance: persistent CRUD, confirmed CSV imports, 60 products/24 months synthetic
 sales, three evaluated models, safe restocking, six agents with bounded execution,
@@ -98,3 +98,7 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M7 / 7.3 follow-up: fix(observability): refresh fast workflow timelines on completion. Evidence: Final backend suite 38 passed in 22.45s; six component tests including race regression passed; lint/build passed; expanded Chromium CSV/exam workflow passed in 58.9s. Final status/event/chat commit atomically. API docs links support deployment URLs.
 
 - Verified M8 / 8.2: docs: document architecture setup API and live tracing workflow. Evidence: Verified nine populated documentation sections and 28 generated OpenAPI paths. Minimal live check correctly reports not configured without making a provider request. Setup/deployment docs distinguish prepared configs from verified hosting.
+
+Local implementation handover: eight milestones documented, real screenshots and benchmark evidence captured; frontend/backend started on 127.0.0.1:5173/8000. This is a verified local fallback demonstration, not complete live-service acceptance.
+
+- Verified M8 / 8.3: docs: capture real screenshots benchmarks and exam guidance. Evidence: Final local checks: 38 backend, six component and one expanded Chromium workflow passed; production build/lint passed; five real screenshots visually inspected; benchmark measured. Running local health/products/frontend/docs verified (60 products, HTTP 200). External live verification follows user credential setup.

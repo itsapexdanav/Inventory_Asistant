@@ -5,6 +5,11 @@ test('complete exam workflow against a real isolated backend',async({page,reques
  await page.getByRole('button',{name:'Load demo dataset'}).click();
  await page.getByRole('button',{name:'Confirm demo data load'}).click();
  await expect(page.getByRole('dialog')).toBeHidden();
+ await page.getByRole('combobox',{name:/^Dataset type/}).selectOption('sales');
+ await page.getByLabel('Upload CSV').setInputFiles({name:'browser-sales.csv',mimeType:'text/csv',buffer:Buffer.from('product_id,sale_date,quantity_sold,unit_price\n1,2026-12-12,3,100\n')});
+ await expect(page.getByText('Ready for review',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Confirm import of 1 rows'}).click();
+ await expect(page.getByText('confirmed',{exact:true})).toBeVisible();
  await page.goto('/');
  await expect(page.getByText('60',{exact:true})).toBeVisible();
  await page.screenshot({path:'../docs/screenshots/01-overview-light.png',fullPage:true});
@@ -52,8 +57,11 @@ test('complete exam workflow against a real isolated backend',async({page,reques
  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');await page.reload();
  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
  await page.goto('/');await expect(page.getByRole('heading',{name:'Inventory overview'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Sales performance',exact:true})).toBeVisible();
+ await expect(page.getByLabel('Loading data')).toHaveCount(0);
  await page.screenshot({path:'../docs/screenshots/04-overview-dark.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});
+ await expect(page.getByRole('heading',{name:'Sales performance',exact:true})).toBeVisible();
  await page.screenshot({path:'../docs/screenshots/05-mobile.png',fullPage:true});
  await page.getByRole('button',{name:'Open navigation'}).click();
  await page.getByRole('link',{name:'Reports',exact:true}).click();

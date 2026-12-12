@@ -1,3 +1,52 @@
-# Testing
+# Verification evidence
 
-Implementation evidence will be recorded during the corresponding milestone.
+All listed successful checks were executed locally on 2026-12-12 (Asia/Kolkata). Test doubles are explicitly separate from live services.
+
+| Check | Actual outcome |
+|---|---|
+| Backend `python -m pytest -q` | 38 passed in 22.45s; two statsmodels constant-series AIC/BIC warnings |
+| Targeted API suite after request-limit change | 5 passed in 10.53s |
+| Ruff check and format check | Passed (35 Python files at the final checkpoint) |
+| Vitest `npm test` | 6 passed; 1 suite (including final-event polling regression) |
+| ESLint `npm run lint` | Passed |
+| Strict TypeScript / Vite `npm run build` | Passed; lazy route chunks, largest chart chunk approximately 444.48 KB |
+| Playwright Chromium | 1 complete real-backend exam flow passed; latest expanded run 58.9s (test 18.8s), including browser CSV confirmation |
+| `npm audit --omit=dev --audit-level=high` | Found 0 vulnerabilities |
+| `docker compose config --quiet` | Passed (sandbox could not read user Docker config; elevated daemon check confirmed engine stopped) |
+| Actual Docker image builds / runtime | Not executed: Docker Desktop Linux engine unavailable |
+| Gemini live connectivity | Not executed: root key absent; opt-in script reports not configured |
+| LangSmith remote trace delivery | Not executed: key absent; tracing remains disabled |
+| Hosted PostgreSQL / public deployment | Not executed; hosting credentials/services not configured |
+
+## Commands
+
+From root: `.\.venv\Scripts\python.exe -m pytest -q`, `.\.venv\Scripts\ruff.exe check backend scripts`, `.\.venv\Scripts\ruff.exe format --check backend scripts`.
+From frontend: `npm test`, `npm run lint`, `npm run build`, `npm run e2e`.
+
+The API fixtures create a fresh temporary SQLite database with one product and 120 daily observations. Graph event sessions are redirected to the same isolated DB. Browser tests use a unique ignored runtime database, run migrations, start real FastAPI and Vite servers, and explicitly disable live services. They do not reset the user's local database. Chromium is installed by `npx playwright install chromium`.
+
+Meaningful coverage includes inventory movements and archive persistence, Decimal value, coverage/risk, chronological holdouts, no target leakage, recursive model behavior, constant/zero data, missing-date exclusion, model eligibility, typed CSV validation/duplicates/references, confirmation idempotence, explicit purchase review, non-mutating scenarios, fallback routing differences, live tool protocol through a deterministic double, tool allowlists, dependency rejection, step limits, failure events, session context, production access/CORS, request limits and oversized bodies.
+
+Component tests cover theme persistence, invalid product forms, loading/unavailable backend, forecast metrics/limitations and measured event duration. Browser flow covers seed confirmation -> CSV preview/confirmation -> inventory persistence across reload -> evaluated forecast -> recommendation approval -> real agent timeline -> grounded assistant forecast -> scenario comparison -> theme reload -> mobile navigation -> CSV export, with no uncaught page errors.
+
+## Observed issues and resolutions
+
+- Host DEBUG=WARN conflicted with a generic boolean setting; removed unused DEBUG parsing (DEBUG example is informational, not a switch that exposes tracebacks).
+- Windows UTF-8 BOM broke INI parsing; configuration was rewritten without a BOM.
+- Git sandbox ownership and metadata writes required a repository-scoped safe.directory option plus permitted Git operations; no global trust wildcard was set.
+- Initial Vite sandbox build could not read parent directories; permitted execution built successfully.
+- Vitest initially collected the Playwright test; `include` now selects component tests only.
+- Browser form locators initially matched both a sort option and a form label; selectors now use unambiguous semantic roles.
+- Screenshot captured during chart animation, and dark/mobile captures occurred before data loaded; animations were disabled and explicit data-ready waits added.
+- Expanded browser verification exposed fast-run polling returning zero events after completion. Final status/event/chat now commit atomically, and the UI refreshes the final event snapshot on terminal status; a regression component test and 13 targeted graph/session tests passed.
+- Loading 43,800 rows sometimes exceeded the default five-second browser assertion; waits were adjusted for the actual operation while preserving bounded test timeouts.
+- Dependency comments emit two benign Rollup annotation warnings. They do not fail builds.
+- Statsmodels can emit two divide-by-zero warnings while computing unused AIC/BIC for a perfectly constant series; forecasts and evaluated MAE/RMSE remain finite. The project never uses AIC/BIC to claim accuracy.
+
+## Measured numerical evidence
+
+`python -m scripts.measure_demo` recorded the actual results in `benchmark_results.json`. For synthetic Wireless Mouse (product 2): 7-day selected Holt-Winters validation MAE 1.8094, test MAE 1.264, total predicted units 58.625, measured 1.2031s. At 30 days: validation MAE 3.5565, test MAE 2.6246, total 255.405, measured 1.3389s. These are one local sample, not a general accuracy claim. Re-running on a changed dataset/hardware may differ.
+
+## Remaining manual acceptance
+
+Configure local keys, restart backend, explicitly run `python -m scripts.check_live` or Settings -> Test connection. Run a small workflow and verify live label, route/tool events and matching LangSmith trace metadata. Verify deployment persistence and protected access only after choosing hosting. Docker image builds require starting Docker Desktop. PostgreSQL compatibility is prepared but unverified at runtime. No public deployment is claimed.
