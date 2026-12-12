@@ -9,13 +9,13 @@ supervisor routing; Gemini behind a provider boundary; deterministic fallback.
 
 | Milestone | Activities | Checkpoint | Status |
 |---|---|---|---|
-| 1 Foundations | 1.1 inspection; 1.2 structure/docs; 1.3 frontend/backend/database | health + frontend start | In progress |
-| 2 Data & inventory | 2.1 schema/migrations; 2.2 synthetic seed; 2.3 CRUD/import | validated persistent data | Pending |
-| 3 Forecast & optimization | 3.1 algorithms; 3.2 evaluation; 3.3 restocking/scenarios | real metrics and formulas | Pending |
-| 4 Agents | 4.1 provider/tools; 4.2 specialists; 4.3 supervisor/graph; 4.4 events/fallback/approval | distinct observable paths | Pending |
-| 5 APIs | 5.1 system/inventory/data; 5.2 forecasts/reports; 5.3 runs/chat/approval | documented validated API | Pending |
-| 6 Frontend | 6.1 layout/themes; 6.2 overview/inventory/data; 6.3 forecast/restock/alerts/scenarios; 6.4 agents/chat/reports/settings | browser workflows | Pending |
-| 7 Verification | 7.1 backend tests; 7.2 UI/E2E; 7.3 defects/security/evidence | critical checks pass | Pending |
+| 1 Foundations | 1.1 inspection; 1.2 structure/docs; 1.3 frontend/backend/database | health + frontend start | Complete locally |
+| 2 Data & inventory | 2.1 schema/migrations; 2.2 synthetic seed; 2.3 CRUD/import | validated persistent data | Complete locally |
+| 3 Forecast & optimization | 3.1 algorithms; 3.2 evaluation; 3.3 restocking/scenarios | real metrics and formulas | Complete locally |
+| 4 Agents | 4.1 provider/tools; 4.2 specialists; 4.3 supervisor/graph; 4.4 events/fallback/approval | distinct observable paths | Complete locally |
+| 5 APIs | 5.1 system/inventory/data; 5.2 forecasts/reports; 5.3 runs/chat/approval | documented validated API | Complete locally |
+| 6 Frontend | 6.1 layout/themes; 6.2 overview/inventory/data; 6.3 forecast/restock/alerts/scenarios; 6.4 agents/chat/reports/settings | browser workflows | Complete locally |
+| 7 Verification | 7.1 backend tests; 7.2 UI/E2E; 7.3 defects/security/evidence | critical checks pass | In progress |
 | 8 Readiness | 8.1 deployment/build; 8.2 docs/demo; 8.3 screenshots/viva | reproducible local demo | Pending |
 
 Acceptance: persistent CRUD, confirmed CSV imports, 60 products/24 months synthetic
@@ -68,3 +68,5 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M6 / 6.4: feat(ui): add agent timeline assistant reports and settings. Evidence: All eleven routes compile; production build passed with lazy page splitting (largest chunk 444 KB); Prettier formatted all source. Live service delivery still pending.
 
 - Verified M7 / 7.1: test: cover numerical forecasts imports and agent safety. Evidence: 34 backend tests passed in 6.52s; two harmless statsmodels constant-series AIC warnings observed. Tests cover leakage boundaries, missing dates, typed imports, test-double live protocol, allowlists, failures and step limits. Froze initial migration schema explicitly.
+
+- Verified M7 / 7.2: test(ui): verify component behavior and full Chromium exam workflow. Evidence: Five UI tests and ESLint passed. Chromium end-to-end passed in 26.8s using isolated DB: demo load, persistent CRUD, forecast, approval, agents, chat, scenarios, theme persistence, mobile navigation and CSV export. Fixed test collection and ambiguous locators.
