@@ -66,3 +66,5 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M6 / 6.3: feat(ui): implement forecasting purchasing alerts and simulations. Evidence: Strict TypeScript and production build passed for actual forecast charts, model metrics, purchase draft review, risk filters and what-if comparisons.
 
 - Verified M6 / 6.4: feat(ui): add agent timeline assistant reports and settings. Evidence: All eleven routes compile; production build passed with lazy page splitting (largest chunk 444 KB); Prettier formatted all source. Live service delivery still pending.
+
+- Verified M7 / 7.1: test: cover numerical forecasts imports and agent safety. Evidence: 34 backend tests passed in 6.52s; two harmless statsmodels constant-series AIC warnings observed. Tests cover leakage boundaries, missing dates, typed imports, test-double live protocol, allowlists, failures and step limits. Froze initial migration schema explicitly.

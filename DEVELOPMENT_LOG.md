@@ -137,3 +137,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: frontend/src
 - Verification: All eleven routes compile; production build passed with lazy page splitting (largest chunk 444 KB); Prettier formatted all source. Live service delivery still pending.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T20:11:48+05:30 — M7 / 7.1 — completed
+- Task/commit: test: cover numerical forecasts imports and agent safety
+- Implementation/files: backend/tests, backend/migrations/versions/0001_initial.py
+- Verification: 34 backend tests passed in 6.52s; two harmless statsmodels constant-series AIC warnings observed. Tests cover leakage boundaries, missing dates, typed imports, test-double live protocol, allowlists, failures and step limits. Froze initial migration schema explicitly.
+- Next: following numbered activity; external live verification remains pending until credentials.

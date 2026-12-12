@@ -1,0 +1,108 @@
+import pytest
+from pydantic import ValidationError
+from sqlalchemy import select
+
+from backend.app.agents.provider import RouteDecision
+from backend.app.config import settings
+from backend.app.models.entities import AgentEvent, AgentRun
+from backend.app.workflows.graph import create_run, execute_run, validate_next
+
+
+@pytest.mark.parametrize(
+    "query,agents",
+    [
+        ("Show low-stock products", ["inventory", "insights"]),
+        ("Forecast Wireless Mouse demand for 7 days", ["forecasting", "insights"]),
+        ("Prepare purchasing plan", ["inventory", "forecasting", "restocking", "insights"]),
+        ("Validate dataset", ["data"]),
+    ],
+)
+def test_distinct_fallback_routes(db, monkeypatch, query, agents):
+    monkeypatch.setattr(settings, "agent_mode", "fallback")
+    rid = create_run(db, query, product_id=1, horizon=7)
+    execute_run(rid)
+    db.expire_all()
+    run = db.get(AgentRun, rid)
+    assert run.state["completed_agents"] == agents and run.mode == "fallback"
+    assert run.status in ["completed", "awaiting_approval"]
+    events = list(db.scalars(select(AgentEvent).where(AgentEvent.run_id == rid)))
+    assert any(e.duration_ms > 0 and e.event_type == "tool_completed" for e in events)
+
+
+class FakeProvider:
+    """Deterministic LLM test double; never described as real Gemini."""
+
+    calls = []
+
+    def route(self, state, catalog):
+        next_agent = "finish" if "inventory" in state["completed_agents"] else "inventory"
+        return RouteDecision(
+            next_agent=next_agent,
+            execution_plan=["inventory"],
+            product_id=1,
+            horizon=7,
+            action_summary="Test double selects inventory only",
+        )
+
+    def select_tools(self, agent, prompt, tools, context):
+        self.calls.append(agent)
+        return [{"name": "get_product_details", "args": {}}]
+
+
+def test_live_protocol_with_test_double(db, monkeypatch):
+    monkeypatch.setattr(settings, "agent_mode", "live")
+    monkeypatch.setattr(settings, "gemini_api_key", "test-double-only")
+    provider = FakeProvider()
+    rid = create_run(db, "Show this product", product_id=1, horizon=7)
+    execute_run(rid, provider_override=provider)
+    db.expire_all()
+    run = db.get(AgentRun, rid)
+    assert run.status == "completed" and run.mode == "live"
+    assert provider.calls and "get_product_details" in run.state["tool_results"]
+
+
+def test_tool_allowlist_violation_falls_back(db, monkeypatch):
+    monkeypatch.setattr(settings, "agent_mode", "live")
+    monkeypatch.setattr(settings, "gemini_api_key", "test-double-only")
+
+    class Bad(FakeProvider):
+        def select_tools(self, *args):
+            return [{"name": "execute_shell", "args": {}}]
+
+    rid = create_run(db, "show inventory")
+    execute_run(rid, provider_override=Bad())
+    db.expire_all()
+    run = db.get(AgentRun, rid)
+    assert run.mode == "fallback" and "execute_shell" not in run.state["tool_results"]
+    assert run.state["warnings"]
+
+
+def test_invalid_routing_dependency_rejected():
+    with pytest.raises(ValidationError):
+        RouteDecision(next_agent="shell", execution_plan=[], action_summary="invalid")
+    with pytest.raises(ValueError):
+        validate_next("restocking", {"completed_agents": ["inventory"]})
+    with pytest.raises(ValueError):
+        validate_next("inventory", {"completed_agents": ["inventory"]})
+
+
+def test_max_steps_enforced(db, monkeypatch):
+    monkeypatch.setattr(settings, "agent_mode", "fallback")
+    monkeypatch.setattr(settings, "max_agent_steps", 2)
+    rid = create_run(db, "prepare purchasing plan", product_id=1, horizon=7)
+    execute_run(rid)
+    db.expire_all()
+    run = db.get(AgentRun, rid)
+    assert run.status == "failed" and "Maximum" in run.state["errors"][0]
+
+
+def test_agent_failure_is_observable(db, monkeypatch):
+    monkeypatch.setattr(settings, "agent_mode", "fallback")
+    rid = create_run(db, "forecast demand", product_id=999)
+    execute_run(rid)
+    db.expire_all()
+    run = db.get(AgentRun, rid)
+    assert run.status == "failed" and run.state["errors"]
+    assert any(
+        not e.success for e in db.scalars(select(AgentEvent).where(AgentEvent.run_id == rid))
+    )
