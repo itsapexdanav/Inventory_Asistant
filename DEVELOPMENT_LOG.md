@@ -125,3 +125,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: frontend/src/App.tsx, frontend/src/charts.tsx, frontend/src/pages/Overview.tsx, frontend/src/pages/Inventory.tsx, frontend/src/pages/DataManagement.tsx
 - Verification: Strict TypeScript and production build passed; pages consume actual API data with validated forms, search, pagination, archive confirmation, preview imports and sample downloads. Browser validation follows M7.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T20:08:47+05:30 — M6 / 6.3 — completed
+- Task/commit: feat(ui): implement forecasting purchasing alerts and simulations
+- Implementation/files: frontend/src/App.tsx, frontend/src/pages/Forecasting.tsx, frontend/src/pages/Restocking.tsx, frontend/src/pages/Planning.tsx
+- Verification: Strict TypeScript and production build passed for actual forecast charts, model metrics, purchase draft review, risk filters and what-if comparisons.
+- Next: following numbered activity; external live verification remains pending until credentials.

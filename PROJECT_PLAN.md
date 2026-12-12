@@ -62,3 +62,5 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M6 / 6.1: feat(ui): build responsive workspace design system and themes. Evidence: Strict TypeScript and Vite production build passed for layout, navigation, light/dark/system themes, API client, accessible dialogs and shared components.
 
 - Verified M6 / 6.2: feat(ui): connect dashboard inventory forms and data imports. Evidence: Strict TypeScript and production build passed; pages consume actual API data with validated forms, search, pagination, archive confirmation, preview imports and sample downloads. Browser validation follows M7.
+
+- Verified M6 / 6.3: feat(ui): implement forecasting purchasing alerts and simulations. Evidence: Strict TypeScript and production build passed for actual forecast charts, model metrics, purchase draft review, risk filters and what-if comparisons.
