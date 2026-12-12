@@ -119,3 +119,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: frontend/src
 - Verification: Strict TypeScript and Vite production build passed for layout, navigation, light/dark/system themes, API client, accessible dialogs and shared components.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T20:06:34+05:30 — M6 / 6.2 — completed
+- Task/commit: feat(ui): connect dashboard inventory forms and data imports
+- Implementation/files: frontend/src/App.tsx, frontend/src/charts.tsx, frontend/src/pages/Overview.tsx, frontend/src/pages/Inventory.tsx, frontend/src/pages/DataManagement.tsx
+- Verification: Strict TypeScript and production build passed; pages consume actual API data with validated forms, search, pagination, archive confirmation, preview imports and sample downloads. Browser validation follows M7.
+- Next: following numbered activity; external live verification remains pending until credentials.

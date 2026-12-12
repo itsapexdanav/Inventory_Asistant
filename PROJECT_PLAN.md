@@ -60,3 +60,5 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M5 / 5.3: test(api): verify assistant sessions and observable workflow polling. Evidence: Two isolated session tests passed: queued execution, real timed events, persistent grounded chat history, invalid references rejected.
 
 - Verified M6 / 6.1: feat(ui): build responsive workspace design system and themes. Evidence: Strict TypeScript and Vite production build passed for layout, navigation, light/dark/system themes, API client, accessible dialogs and shared components.
+
+- Verified M6 / 6.2: feat(ui): connect dashboard inventory forms and data imports. Evidence: Strict TypeScript and production build passed; pages consume actual API data with validated forms, search, pagination, archive confirmation, preview imports and sample downloads. Browser validation follows M7.
