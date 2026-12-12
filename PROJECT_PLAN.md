@@ -23,8 +23,8 @@ sales, three evaluated models, safe restocking, six agents with bounded executio
 live tool selection, visible fallback, events, chat sessions, human draft approval,
 11 functional pages, exports, themes, meaningful tests and reproducible setup.
 
-Pending external verification: Gemini connectivity, LangSmith delivery and public
-hosting require local credentials. Public deployment is not part of local proof.
+Pending external verification: eligible Gemini inference access, Docker image runtime,
+PostgreSQL and public hosting. LangSmith remote trace delivery is now verified. Public deployment is not part of local proof.
 No final academic report is requested. Known limitations will be updated as built.
 
 - Verified M1 / 1.2: chore: establish modular project configuration. Evidence: Health smoke returned 200 after resolving host DEBUG=WARN collision; .env ignored; isolated dependencies installed.
@@ -83,8 +83,8 @@ No final academic report is requested. Known limitations will be updated as buil
   measured events, persisted chat/product follow-ups, explicit draft approval, eleven pages,
   theme persistence, CSV export, strict build, backend/component/browser tests.
 - Prepared: Docker Compose, Vercel/Render configuration and PostgreSQL dialect support.
-- NOT verified: real Gemini routing/tool calls, LangSmith delivery, Docker image execution,
-  real PostgreSQL connection and public deployment. Root service keys are absent; Docker
+- NOT verified: real Gemini routing/tool calls, Docker image execution,
+  real PostgreSQL connection and public deployment. Gemini keys are configured but inference is denied by the provider; Docker
   Desktop's Linux engine is stopped. These acceptance items must not be marked achieved.
 - Numeric limitations: forecast observed sales, fixed-unit safety stock, no calibrated
   intervals, weekly models, latest complete contiguous history, five-product broad agent
@@ -92,8 +92,8 @@ No final academic report is requested. Known limitations will be updated as buil
 - Operational limitations: single-process bounded local thread queue; restart fails rather
   than resumes unfinished runs. Shared deployment token is academic access protection,
   not user identity or role authorization. No external purchase actions exist.
-- Next external activity: user adds local Gemini/LangSmith keys, restarts services and
-  explicitly verifies minimal connectivity, a small live workflow and trace delivery.
+- Next external activity: user resolves Gemini project inference access, then explicitly verifies
+  strict live routing/tool selection. LangSmith delivery and fallback traces are verified.
 
 - Verified M7 / 7.3 follow-up: fix(observability): refresh fast workflow timelines on completion. Evidence: Final backend suite 38 passed in 22.45s; six component tests including race regression passed; lint/build passed; expanded Chromium CSV/exam workflow passed in 58.9s. Final status/event/chat commit atomically. API docs links support deployment URLs.
 
@@ -102,3 +102,19 @@ No final academic report is requested. Known limitations will be updated as buil
 Local implementation handover: eight milestones documented, real screenshots and benchmark evidence captured; frontend/backend started on 127.0.0.1:5173/8000. This is a verified local fallback demonstration, not complete live-service acceptance.
 
 - Verified M8 / 8.3: docs: capture real screenshots benchmarks and exam guidance. Evidence: Final local checks: 38 backend, six component and one expanded Chromium workflow passed; production build/lint passed; five real screenshots visually inspected; benchmark measured. Running local health/products/frontend/docs verified (60 products, HTTP 200). External live verification follows user credential setup.
+
+## Credentialed verification update
+
+- Both keys are configured locally; no values are exposed or committed.
+- US LangSmith authentication and actual root/node/tool trace delivery verified for
+  four fallback workflows covering all six roles, including shared forecast reuse.
+- Gemini model discovery succeeded. Inference returned HTTP 403: project free tier
+  unavailable. No live AI run succeeded; live routing/collaboration remains unverified.
+- User explicitly chose to finish in labelled fallback mode. Root .env now selects
+  fallback with tracing enabled; backend restarted and status flags verified.
+- Strict live mode now fails explicitly rather than substituting fallback; auto mode
+  retains labelled recovery. Deterministic test environments clear real credentials.
+- Remaining external work: eligible Gemini inference access (or user-managed billing),
+  then strict live tests; Docker engine, PostgreSQL and public hosting still unverified.
+
+- Verified M7 / 7.3 credentialed-environment follow-up: fix(agents): enforce strict live mode and isolate test credentials. Evidence: 40 backend tests passed; six UI tests and ESLint passed; browser workflow passed (33.4s). Explicit live mode cannot become fallback. Optional LangSmith address config corrected and runtime errors sanitized. Offline tests clear real credentials.

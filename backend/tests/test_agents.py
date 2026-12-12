@@ -62,7 +62,7 @@ def test_live_protocol_with_test_double(db, monkeypatch):
 
 
 def test_tool_allowlist_violation_falls_back(db, monkeypatch):
-    monkeypatch.setattr(settings, "agent_mode", "live")
+    monkeypatch.setattr(settings, "agent_mode", "auto")
     monkeypatch.setattr(settings, "gemini_api_key", "test-double-only")
 
     class Bad(FakeProvider):
@@ -140,3 +140,38 @@ def test_what_if_query_creates_simulation_not_draft(db, monkeypatch):
     assert run.status == "completed", run.state
     assert "simulate_scenario" in run.state["tool_results"]
     assert db.scalar(select(func.count()).select_from(Recommendation)) == before
+
+
+def test_strict_live_failure_never_silently_falls_back(db, monkeypatch):
+    monkeypatch.setattr(settings, "agent_mode", "live")
+    monkeypatch.setattr(settings, "gemini_api_key", "test-double-only")
+
+    class Denied(FakeProvider):
+        def route(self, state, catalog):
+            raise RuntimeError(
+                "403 PERMISSION_DENIED: The Gemini API free tier is not available for this project."
+            )
+
+    rid = create_run(db, "show inventory")
+    execute_run(rid, provider_override=Denied())
+    db.expire_all()
+    run = db.get(AgentRun, rid)
+    assert run.mode == "live" and run.status == "failed"
+    assert not run.state["completed_agents"]
+    assert "no eligible free tier" in run.state["errors"][0]
+    assert not any(
+        e.event_type == "fallback"
+        for e in db.scalars(select(AgentEvent).where(AgentEvent.run_id == rid))
+    )
+
+
+def test_strict_live_without_key_fails_before_provider_creation(db, monkeypatch):
+    monkeypatch.setattr(settings, "agent_mode", "live")
+    monkeypatch.setattr(settings, "gemini_api_key", "")
+    rid = create_run(db, "show inventory")
+    execute_run(rid)
+    db.expire_all()
+    run = db.get(AgentRun, rid)
+    assert run.mode == "live" and run.status == "failed"
+    assert "requires GEMINI_API_KEY" in run.state["errors"][0]
+    assert not run.state["completed_agents"]

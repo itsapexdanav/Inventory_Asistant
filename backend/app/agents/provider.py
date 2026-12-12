@@ -25,7 +25,8 @@ class GeminiProvider:
         self.model = ChatGoogleGenerativeAI(
             model=settings.gemini_model,
             api_key=settings.gemini_api_key,
-            temperature=0,
+            temperature=None,
+            vertexai=False,
             request_timeout=settings.llm_timeout_seconds,
             retries=0,
             max_tokens=1500,
@@ -70,3 +71,23 @@ class GeminiProvider:
         if not result.tool_calls:
             raise ValueError("Agent returned no tool calls")
         return result.tool_calls
+
+
+class LiveModeError(RuntimeError):
+    """Explicit live execution cannot be replaced with deterministic reasoning."""
+
+
+def provider_error_summary(error: Exception) -> str:
+    """Map provider details to safe actionable text without echoing credentials."""
+    if isinstance(error, LiveModeError):
+        return str(error)
+    message = str(error).lower()
+    if "free tier is not available" in message:
+        return "Gemini inference denied: this project has no eligible free tier. Configure eligible access or billing yourself before testing live agents."
+    if "resource_exhausted" in message or "quota" in message:
+        return "Gemini quota exhausted. Retry later or review your provider quota."
+    if "permission_denied" in message or "api key not valid" in message:
+        return "Gemini permission or credential check failed. Review local provider access."
+    if "timeout" in message or "timed out" in message:
+        return "Gemini request timed out. Check connectivity and retry."
+    return "Live provider or validated action failed. Inspect configuration and retry; credentials and provider error bodies were withheld."

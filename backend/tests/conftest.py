@@ -1,5 +1,6 @@
 """Meaningful isolated API and calculation verification fixtures."""
 
+import os
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -7,12 +8,18 @@ import pytest
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
 
-from backend.app.database import Base, get_db
-from backend.app.models.entities import Category, Product, Sale, Supplier
+# Offline test doubles must never use credentials from a developer's root .env.
+os.environ["LANGSMITH_TRACING"] = "false"
+os.environ["LANGSMITH_API_KEY"] = ""
+os.environ["GEMINI_API_KEY"] = ""
+os.environ["AGENT_MODE"] = "fallback"
 
 
 @pytest.fixture
 def db_factory(tmp_path, monkeypatch):
+    from backend.app.database import Base
+    from backend.app.models.entities import Category, Product, Sale, Supplier
+
     engine = create_engine(
         "sqlite:///" + str(tmp_path / "test.db"), connect_args={"check_same_thread": False}
     )
@@ -73,6 +80,7 @@ def db(db_factory):
 def client(db_factory):
     from fastapi.testclient import TestClient
 
+    from backend.app.database import get_db
     from backend.app.main import app
 
     def override():

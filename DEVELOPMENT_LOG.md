@@ -190,3 +190,22 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: CHANGELOG.md, docs/EVIDENCE_INDEX.md, docs/EXAM_PRACTICE.md, docs/TESTING.md, docs/VIVA_GUIDE.md, docs/benchmark_results.json, docs/screenshots, frontend/e2e/exam.spec.ts, scripts/measure_demo.py
 - Verification: Final local checks: 38 backend, six component and one expanded Chromium workflow passed; production build/lint passed; five real screenshots visually inspected; benchmark measured. Running local health/products/frontend/docs verified (60 products, HTTP 200). External live verification follows user credential setup.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T20:47:06+05:30 ? Credentialed verification follow-up
+- User configured both root keys and selected US LangSmith. Kept all secret values out of output/source.
+- Gemini model listing succeeded. Direct and LangChain inference both returned HTTP 403: free tier unavailable for this project, provider requires billing. No inference succeeded; no live routing/tool-calling success is claimed.
+- Asked user for the access decision; user explicitly chose labelled fallback. Set local AGENT_MODE=fallback and LANGSMITH_TRACING=true; did not activate billing.
+- Corrected optional agent-environment configuration so ordinary project tracing does not require an agent ID. LangSmith authentication and received traces verified.
+- Added strict live failure semantics: explicit live mode fails on missing keys/provider denial instead of substituting fallback; auto retains labelled fallback. Provider diagnostics use safe fixed messages.
+- Initial tests loaded developer tracing config after keys were added; restricted network prevented trace ingestion. Updated fixtures and browser-test server to clear real keys and disable tracing before importing the app. Subsequent tests made no external provider requests.
+- Final backend suite: 40 passed in 7.47s; Ruff check/format passed. Six component tests and ESLint passed. Expanded Chromium exam test passed in 33.4s (test 24.0s), including CSV, inventory persistence, forecast, review, graph events, chat, scenarios, themes and mobile navigation.
+- Ran four real fallback workflows against the seeded local DB: inventory, forecast, purchasing, validation. Covered supervisor and all five specialists. Purchasing reused the preceding forecast ID and remained awaiting human approval; no purchase approval was automated.
+- Flushed traces and verified remote root IDs, node names, tool spans and workflow metadata through LangSmith's supported selective Runs API. All four trace trees matched local runs. Saved safe evidence in docs/service_verification.json and docs/provider_status.json.
+- Restarted only the project backend created during this task; health and config confirm fallback, keys configured, tracing enabled and project inventory-assistant. Actual running Settings page reviewed and captured as screenshot 06.
+- Remaining external limitations: Gemini live inference/routing, Docker engine runtime, hosted PostgreSQL and public hosting. All other local implementation milestones are complete. No remote push or paid-service activation.
+
+## 2026-12-12T20:47:11+05:30 — M7 / 7.3 credentialed-environment follow-up — completed
+- Task/commit: fix(agents): enforce strict live mode and isolate test credentials
+- Implementation/files: .env.example, backend/app/agents/provider.py, backend/app/config.py, backend/app/routes/api.py, backend/app/workflows/graph.py, backend/tests/conftest.py, backend/tests/test_agents.py, scripts/e2e_server.py
+- Verification: 40 backend tests passed; six UI tests and ESLint passed; browser workflow passed (33.4s). Explicit live mode cannot become fallback. Optional LangSmith address config corrected and runtime errors sanitized. Offline tests clear real credentials.
+- Next: following numbered activity; external live verification remains pending until credentials.

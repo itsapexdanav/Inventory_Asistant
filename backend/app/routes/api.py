@@ -104,7 +104,8 @@ def config_status():
         "version": "0.1.0",
         "currency": "INR",
         "agent_mode": "live"
-        if settings.gemini_api_key and settings.agent_mode != "fallback"
+        if settings.agent_mode == "live"
+        or (settings.gemini_api_key and settings.agent_mode == "auto")
         else "fallback",
         "gemini_configured": bool(settings.gemini_api_key),
         "gemini_model": settings.gemini_model,
@@ -123,16 +124,13 @@ def llm_check():
             "connected": False,
             "message": "Configure GEMINI_API_KEY in root .env and restart backend.",
         }
-    from backend.app.agents.provider import GeminiProvider
+    from backend.app.agents.provider import GeminiProvider, provider_error_summary
 
     try:
         response = GeminiProvider().model.invoke("Reply with OK only. This is a connectivity test.")
         return {"connected": bool(response.content), "message": "Gemini responded successfully."}
-    except Exception:
-        return {
-            "connected": False,
-            "message": "Gemini check failed. Check credentials, model, quota and connectivity locally.",
-        }
+    except Exception as error:
+        return {"connected": False, "message": provider_error_summary(error)}
 
 
 @router.get("/catalog")

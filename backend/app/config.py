@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     langsmith_endpoint: str = "https://api.smith.langchain.com"
     langsmith_workspace_id: str = ""
     langsmith_agent_id: str = ""
-    langsmith_agent_environment: str = "local"
+    langsmith_agent_environment: str = ""
     app_access_token: str = ""
 
     @property
@@ -52,8 +52,12 @@ for name in (
     "langsmith_agent_id",
     "langsmith_agent_environment",
 ):
-    os.environ[name.upper()] = (
-        str(getattr(settings, name)).lower()
-        if name.endswith("tracing")
-        else str(getattr(settings, name))
-    )
+    value = getattr(settings, name)
+    # An environment without an agent ID invalidates ordinary project-based tracing.
+    if name.startswith("langsmith_agent_") and not settings.langsmith_agent_id:
+        os.environ.pop(name.upper(), None)
+        continue
+    if value or name == "langsmith_tracing":
+        os.environ[name.upper()] = str(value).lower() if isinstance(value, bool) else str(value)
+    else:
+        os.environ.pop(name.upper(), None)

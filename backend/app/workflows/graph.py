@@ -4,14 +4,14 @@ import json
 import logging
 import re
 from time import perf_counter
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from langgraph.errors import GraphRecursionError
 from langgraph.graph import END, START, StateGraph
 from sqlalchemy import select
 
 from backend.app.agents.definitions import DEFINITIONS
-from backend.app.agents.provider import GeminiProvider
+from backend.app.agents.provider import GeminiProvider, LiveModeError, provider_error_summary
 from backend.app.config import settings
 from backend.app.database import SessionLocal
 from backend.app.models.entities import AgentEvent, AgentRun, ChatMessage, Product
@@ -90,7 +90,11 @@ def validate_next(agent, state):
 
 
 def build_graph(db, provider=None):
-    def switch_fallback(state, agent):
+    def switch_fallback(state, agent, error):
+        if settings.agent_mode == "live":
+            summary = provider_error_summary(error)
+            emit(state["run_id"], agent, "provider_failed", summary, success=False)
+            raise LiveModeError(summary) from None
         state["mode"] = "fallback"
         state["warnings"].append(
             f"Live {agent} unavailable or invalid; deterministic fallback is active. No live reasoning claimed."
@@ -132,9 +136,8 @@ def build_graph(db, provider=None):
                 state["current_agent"] = decision.next_agent
                 emit(state["run_id"], "supervisor", "routing", decision.action_summary, started)
                 return state
-            except Exception:
-                # External provider errors may contain credentials; never persist the exception text.
-                switch_fallback(state, "supervisor")
+            except Exception as error:
+                switch_fallback(state, "supervisor", error)
         state["execution_plan"] = fallback_plan(state["user_query"])
         remaining = [a for a in state["execution_plan"] if a not in state["completed_agents"]]
         state["current_agent"] = remaining[0] if remaining else "finish"
@@ -172,8 +175,8 @@ def build_graph(db, provider=None):
                     for call in calls:
                         if call["name"] not in allowed or call.get("args"):
                             raise ValueError("Tool allowlist or schema violation")
-                except Exception:
-                    switch_fallback(state, agent)
+                except Exception as error:
+                    switch_fallback(state, agent, error)
                     calls = []
             else:
                 calls = []
@@ -281,7 +284,10 @@ def execute_run(run_id, provider_override=None):
         run.status = "running"
         db.commit()
         mode = (
-            "live" if settings.agent_mode != "fallback" and settings.gemini_api_key else "fallback"
+            "live"
+            if settings.agent_mode == "live"
+            or (settings.agent_mode == "auto" and settings.gemini_api_key)
+            else "fallback"
         )
         initial = run.state
         products = list(db.scalars(select(Product).where(Product.archived.is_(False))))
@@ -348,8 +354,12 @@ def execute_run(run_id, provider_override=None):
         )
         try:
             try:
+                if mode == "live" and not settings.gemini_api_key and not provider_override:
+                    raise LiveModeError("Live mode requires GEMINI_API_KEY in the root .env.")
                 provider = provider_override or (GeminiProvider() if mode == "live" else None)
-            except Exception:
+            except Exception as error:
+                if settings.agent_mode == "live":
+                    raise LiveModeError(provider_error_summary(error)) from None
                 provider = None
                 state["mode"] = "fallback"
                 state["warnings"].append(
@@ -361,6 +371,7 @@ def execute_run(run_id, provider_override=None):
                 config={
                     "recursion_limit": settings.max_agent_steps * 2 + 3,
                     "run_name": "Inventory Assistant workflow",
+                    "run_id": UUID(run_id),
                     "tags": [mode, "inventory-assistant"],
                     "metadata": {"workflow_run_id": run_id, "session_id": run.session_id},
                 },
@@ -373,6 +384,10 @@ def execute_run(run_id, provider_override=None):
                 if state["errors"]
                 else ("awaiting_approval" if state["approval_status"] == "pending" else "completed")
             )
+        except LiveModeError as error:
+            db.rollback()
+            state["errors"].append(str(error))
+            run.status = "failed"
         except GraphRecursionError:
             state["errors"].append("Graph execution limit exceeded")
             run.status = "failed"
