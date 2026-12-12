@@ -35,3 +35,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: frontend/package-lock.json, docs
 - Verification: Health and SELECT 1 passed; frontend production build executed; document sections established.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T19:50:15+05:30 — M2 / 2.1 — completed
+- Task/commit: feat(database): implement inventory audit and workflow models
+- Implementation/files: backend/app/models, backend/migrations, alembic.ini, .gitignore
+- Verification: Alembic upgrade succeeded; inspected 17 tables including version table. Fixed Windows BOM in INI. M1 Vite build passed with permitted parent directory access.
+- Next: following numbered activity; external live verification remains pending until credentials.
