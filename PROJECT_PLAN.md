@@ -48,3 +48,5 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M4 / 4.1: feat(agents): add Gemini provider and typed allowlisted tools. Evidence: Inspected installed Gemini APIs; provider import and typed route schema validated; eight typed tools constructed.
 
 - Verified M4 / 4.2: feat(agents): define five specialists and supervisor contracts. Evidence: Exactly six role definitions verified; specialist prompts define objectives and dedicated allowlists.
+
+- Verified M4 / 4.3: feat(agents): orchestrate bounded conditional LangGraph workflows. Evidence: Executed low-stock query: completed fallback inventory and insights only, ten persisted real events.

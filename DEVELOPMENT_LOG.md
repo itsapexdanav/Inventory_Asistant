@@ -83,3 +83,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: backend/app/agents/definitions.py
 - Verification: Exactly six role definitions verified; specialist prompts define objectives and dedicated allowlists.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T19:56:06+05:30 — M4 / 4.3 — completed
+- Task/commit: feat(agents): orchestrate bounded conditional LangGraph workflows
+- Implementation/files: backend/app/workflows
+- Verification: Executed low-stock query: completed fallback inventory and insights only, ten persisted real events.
+- Next: following numbered activity; external live verification remains pending until credentials.
