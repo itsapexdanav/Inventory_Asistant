@@ -1,0 +1,55 @@
+"""Root-relative configuration, independent of the process working directory."""
+
+import os
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
+    app_name: str = "Inventory Assistant"
+    app_env: str = "development"
+
+    database_url: str = "sqlite:///./inventory.db"
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+    agent_mode: Literal["auto", "live", "fallback"] = "auto"
+    max_agent_steps: int = Field(default=20, ge=2, le=50)
+    max_agent_retries: int = Field(default=2, ge=0, le=3)
+    llm_timeout_seconds: int = Field(default=60, ge=1, le=120)
+    langsmith_tracing: bool = False
+    langsmith_api_key: str = ""
+    langsmith_project: str = "inventory-assistant"
+    langsmith_endpoint: str = "https://api.smith.langchain.com"
+    langsmith_workspace_id: str = ""
+    app_access_token: str = ""
+
+    @property
+    def resolved_database_url(self) -> str:
+        if self.database_url.startswith("sqlite:///./"):
+            return "sqlite:///" + (ROOT / self.database_url.removeprefix("sqlite:///./")).as_posix()
+        return self.database_url.replace("postgres://", "postgresql+psycopg://", 1).replace(
+            "postgresql://", "postgresql+psycopg://", 1
+        )
+
+
+settings = Settings()
+# LangChain reads tracing configuration from environment, not Pydantic settings.
+for name in (
+    "langsmith_tracing",
+    "langsmith_api_key",
+    "langsmith_project",
+    "langsmith_endpoint",
+    "langsmith_workspace_id",
+):
+    os.environ[name.upper()] = (
+        str(getattr(settings, name)).lower()
+        if name.endswith("tracing")
+        else str(getattr(settings, name))
+    )

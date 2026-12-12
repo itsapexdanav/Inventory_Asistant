@@ -17,3 +17,15 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Created AGENTS.md, PROJECT_PLAN.md, DEVELOPMENT_LOG.md, CHANGELOG.md,
   .gitignore and placeholder-only .env.example. Root environment secrets ignored.
 - Documentation and foundation skeleton follow next. No secrets or live calls.
+
+## 2026-12-12T19:47:54+05:30 — M1 / 1.2 — completed
+- Task/commit: chore: establish modular project configuration
+- Implementation/files: pyproject.toml, backend, frontend/package.json, frontend/tsconfig.json, frontend/vite.config.ts, frontend/index.html, frontend/src/main.tsx, scripts/commit_activity.py
+- Verification: Health smoke returned 200 after resolving host DEBUG=WARN collision; .env ignored; isolated dependencies installed.
+- Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T19:48:10+05:30 — M1 / 1.2 — completed
+- Task/commit: chore: establish modular project configuration
+- Implementation/files: pyproject.toml, backend, frontend/package.json, frontend/tsconfig.json, frontend/vite.config.ts, frontend/index.html, frontend/src/main.tsx, scripts/commit_activity.py
+- Verification: Health 200; database SELECT 1 passed; Ruff formatted files; host DEBUG collision resolved.
+- Next: following numbered activity; external live verification remains pending until credentials.

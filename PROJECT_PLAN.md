@@ -26,3 +26,7 @@ live tool selection, visible fallback, events, chat sessions, human draft approv
 Pending external verification: Gemini connectivity, LangSmith delivery and public
 hosting require local credentials. Public deployment is not part of local proof.
 No final academic report is requested. Known limitations will be updated as built.
+
+- Verified M1 / 1.2: chore: establish modular project configuration. Evidence: Health smoke returned 200 after resolving host DEBUG=WARN collision; .env ignored; isolated dependencies installed.
+
+- Verified M1 / 1.2: chore: establish modular project configuration. Evidence: Health 200; database SELECT 1 passed; Ruff formatted files; host DEBUG collision resolved.
