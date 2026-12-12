@@ -107,3 +107,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: backend/tests/conftest.py, backend/tests/test_api.py
 - Verification: Three isolated API integration tests passed: CRUD/archive/audit, three-model forecast and CSV export, explicit approval and non-mutating scenario.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T20:01:59+05:30 — M5 / 5.3 — completed
+- Task/commit: test(api): verify assistant sessions and observable workflow polling
+- Implementation/files: backend/tests/test_sessions.py
+- Verification: Two isolated session tests passed: queued execution, real timed events, persistent grounded chat history, invalid references rejected.
+- Next: following numbered activity; external live verification remains pending until credentials.
