@@ -1,0 +1,53 @@
+def test_inventory_crud_and_archive(client):
+    payload = {
+        "sku": "NEW-1",
+        "name": "New product",
+        "category_id": 1,
+        "supplier_id": 1,
+        "current_stock": 20,
+        "minimum_stock": 5,
+        "safety_stock": 3,
+        "unit_cost": "50.25",
+        "selling_price": "75.50",
+        "supplier_lead_time_days": 4,
+    }
+    response = client.post("/api/v1/products", json=payload)
+    assert response.status_code == 201
+    pid = response.json()["id"]
+    payload["current_stock"] = 10
+    assert client.put(f"/api/v1/products/{pid}", json=payload).status_code == 200
+    assert client.get(f"/api/v1/products/{pid}/movements").json()[-1]["quantity"] == 20
+    assert client.delete(f"/api/v1/products/{pid}").status_code == 422
+    assert client.delete(f"/api/v1/products/{pid}?confirm=true").json()["archived"]
+    assert client.get("/api/v1/products").json()["total"] == 1
+
+
+def test_forecast_and_report(client):
+    r = client.post("/api/v1/forecasts", json={"product_id": 1, "horizon": 7})
+    assert r.status_code == 201, r.text
+    f = r.json()
+    assert len(f["forecast"]) == 7 and len(f["model_comparison"]) == 3
+    assert client.get(f"/api/v1/forecasts/{f['id']}/metrics").status_code == 200
+    assert client.get("/api/v1/reports/forecasts/csv").text.startswith("run_id,")
+    assert (
+        client.post("/api/v1/forecasts", json={"product_id": 1, "category_id": 1}).status_code
+        == 422
+    )
+
+
+def test_scenario_and_explicit_approval(client):
+    plan = client.post("/api/v1/restocking", json={"product_id": 1, "horizon": 7}).json()
+    endpoint = f"/api/v1/restocking/{plan['id']}/decision"
+    assert client.post(endpoint, json={"decision": "approved"}).status_code == 422
+    assert (
+        client.post(endpoint, json={"decision": "approved", "confirm": True}).json()["status"]
+        == "approved"
+    )
+    assert client.post(endpoint, json={"decision": "rejected", "confirm": True}).status_code == 422
+    before = client.get("/api/v1/products/1").json()["current_stock"]
+    result = client.post(
+        "/api/v1/scenarios", json={"product_id": 1, "horizon": 7, "demand_change": 20}
+    ).json()
+    assert result["simulation"] and not result["inventory_modified"]
+    assert result["adjusted"]["recommended_quantity"] >= result["original"]["recommended_quantity"]
+    assert client.get("/api/v1/products/1").json()["current_stock"] == before

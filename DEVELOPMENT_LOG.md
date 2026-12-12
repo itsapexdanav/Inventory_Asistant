@@ -101,3 +101,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: backend/app/routes, backend/app/main.py
 - Verification: Seven system/data/report smoke endpoints returned 200; generated OpenAPI has 28 paths; structured request logging and safe errors wired.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T19:58:56+05:30 — M5 / 5.2 — completed
+- Task/commit: test(api): verify forecasting exports and purchase review
+- Implementation/files: backend/tests/conftest.py, backend/tests/test_api.py
+- Verification: Three isolated API integration tests passed: CRUD/archive/audit, three-model forecast and CSV export, explicit approval and non-mutating scenario.
+- Next: following numbered activity; external live verification remains pending until credentials.

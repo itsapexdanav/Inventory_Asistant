@@ -54,3 +54,5 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M4 / 4.4: feat(observability): persist execution events and human review outcomes. Evidence: Verified three distinct fallback paths, measured persisted events, awaiting_approval state and explicit approval of a local draft. Live Gemini and LangSmith remain untested without credentials.
 
 - Verified M5 / 5.1: feat(api): expose inventory data and system endpoints. Evidence: Seven system/data/report smoke endpoints returned 200; generated OpenAPI has 28 paths; structured request logging and safe errors wired.
+
+- Verified M5 / 5.2: test(api): verify forecasting exports and purchase review. Evidence: Three isolated API integration tests passed: CRUD/archive/audit, three-model forecast and CSV export, explicit approval and non-mutating scenario.
