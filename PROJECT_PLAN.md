@@ -40,3 +40,5 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M2 / 2.3: feat(inventory): add validated CRUD and confirmed CSV imports. Evidence: Inventory summary verified 60 persisted products; malformed CSV rejected; Ruff passed. Corrected initial migration table count evidence to 15.
 
 - Verified M3 / 3.1: feat(forecasting): implement three numerical forecasting algorithms. Evidence: All three models forecast constant series as 4 for seven steps; nonnegative recursive forecasts verified.
+
+- Verified M3 / 3.2: feat(forecasting): evaluate chronological models and persist results. Evidence: Product 2 seven-day forecast evaluated all models; selected Holt-Winters validation MAE 1.8094; separate test MAE 1.264; persisted forecast.

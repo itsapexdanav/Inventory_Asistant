@@ -59,3 +59,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: backend/app/forecasting/models.py
 - Verification: All three models forecast constant series as 4 for seven steps; nonnegative recursive forecasts verified.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T19:53:33+05:30 — M3 / 3.2 — completed
+- Task/commit: feat(forecasting): evaluate chronological models and persist results
+- Implementation/files: backend/app/forecasting/evaluation.py, backend/app/services/forecasting.py
+- Verification: Product 2 seven-day forecast evaluated all models; selected Holt-Winters validation MAE 1.8094; separate test MAE 1.264; persisted forecast.
+- Next: following numbered activity; external live verification remains pending until credentials.
