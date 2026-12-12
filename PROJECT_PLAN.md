@@ -44,3 +44,5 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M3 / 3.2: feat(forecasting): evaluate chronological models and persist results. Evidence: Product 2 seven-day forecast evaluated all models; selected Holt-Winters validation MAE 1.8094; separate test MAE 1.264; persisted forecast.
 
 - Verified M3 / 3.3: feat(restocking): calculate safe purchase drafts and scenarios. Evidence: Formula assertion ROP=45 target=195 order=175 passed; zero-demand coverage None verified.
+
+- Verified M4 / 4.1: feat(agents): add Gemini provider and typed allowlisted tools. Evidence: Inspected installed Gemini APIs; provider import and typed route schema validated; eight typed tools constructed.

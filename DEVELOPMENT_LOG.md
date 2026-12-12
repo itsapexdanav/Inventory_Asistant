@@ -71,3 +71,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: backend/app/services/restocking.py
 - Verification: Formula assertion ROP=45 target=195 order=175 passed; zero-demand coverage None verified.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T19:55:42+05:30 — M4 / 4.1 — completed
+- Task/commit: feat(agents): add Gemini provider and typed allowlisted tools
+- Implementation/files: backend/app/agents/provider.py, backend/app/tools
+- Verification: Inspected installed Gemini APIs; provider import and typed route schema validated; eight typed tools constructed.
+- Next: following numbered activity; external live verification remains pending until credentials.
