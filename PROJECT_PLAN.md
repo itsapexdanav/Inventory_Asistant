@@ -64,3 +64,5 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M6 / 6.2: feat(ui): connect dashboard inventory forms and data imports. Evidence: Strict TypeScript and production build passed; pages consume actual API data with validated forms, search, pagination, archive confirmation, preview imports and sample downloads. Browser validation follows M7.
 
 - Verified M6 / 6.3: feat(ui): implement forecasting purchasing alerts and simulations. Evidence: Strict TypeScript and production build passed for actual forecast charts, model metrics, purchase draft review, risk filters and what-if comparisons.
+
+- Verified M6 / 6.4: feat(ui): add agent timeline assistant reports and settings. Evidence: All eleven routes compile; production build passed with lazy page splitting (largest chunk 444 KB); Prettier formatted all source. Live service delivery still pending.

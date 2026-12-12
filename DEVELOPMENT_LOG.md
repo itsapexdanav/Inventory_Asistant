@@ -131,3 +131,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: frontend/src/App.tsx, frontend/src/pages/Forecasting.tsx, frontend/src/pages/Restocking.tsx, frontend/src/pages/Planning.tsx
 - Verification: Strict TypeScript and production build passed for actual forecast charts, model metrics, purchase draft review, risk filters and what-if comparisons.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T20:10:15+05:30 — M6 / 6.4 — completed
+- Task/commit: feat(ui): add agent timeline assistant reports and settings
+- Implementation/files: frontend/src
+- Verification: All eleven routes compile; production build passed with lazy page splitting (largest chunk 444 KB); Prettier formatted all source. Live service delivery still pending.
+- Next: following numbered activity; external live verification remains pending until credentials.
