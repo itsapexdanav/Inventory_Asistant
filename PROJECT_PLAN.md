@@ -1,0 +1,28 @@
+# Inventory Assistant project plan
+
+Objective: an explainable, exam-ready inventory and demand planning system with
+six cooperating agents, numerical tools, human oversight and optional LangSmith.
+
+Architecture: React strict TypeScript/Vite; FastAPI/Pydantic; SQLAlchemy/Alembic;
+SQLite locally, PostgreSQL deployment; LangGraph shared state and conditional
+supervisor routing; Gemini behind a provider boundary; deterministic fallback.
+
+| Milestone | Activities | Checkpoint | Status |
+|---|---|---|---|
+| 1 Foundations | 1.1 inspection; 1.2 structure/docs; 1.3 frontend/backend/database | health + frontend start | In progress |
+| 2 Data & inventory | 2.1 schema/migrations; 2.2 synthetic seed; 2.3 CRUD/import | validated persistent data | Pending |
+| 3 Forecast & optimization | 3.1 algorithms; 3.2 evaluation; 3.3 restocking/scenarios | real metrics and formulas | Pending |
+| 4 Agents | 4.1 provider/tools; 4.2 specialists; 4.3 supervisor/graph; 4.4 events/fallback/approval | distinct observable paths | Pending |
+| 5 APIs | 5.1 system/inventory/data; 5.2 forecasts/reports; 5.3 runs/chat/approval | documented validated API | Pending |
+| 6 Frontend | 6.1 layout/themes; 6.2 overview/inventory/data; 6.3 forecast/restock/alerts/scenarios; 6.4 agents/chat/reports/settings | browser workflows | Pending |
+| 7 Verification | 7.1 backend tests; 7.2 UI/E2E; 7.3 defects/security/evidence | critical checks pass | Pending |
+| 8 Readiness | 8.1 deployment/build; 8.2 docs/demo; 8.3 screenshots/viva | reproducible local demo | Pending |
+
+Acceptance: persistent CRUD, confirmed CSV imports, 60 products/24 months synthetic
+sales, three evaluated models, safe restocking, six agents with bounded execution,
+live tool selection, visible fallback, events, chat sessions, human draft approval,
+11 functional pages, exports, themes, meaningful tests and reproducible setup.
+
+Pending external verification: Gemini connectivity, LangSmith delivery and public
+hosting require local credentials. Public deployment is not part of local proof.
+No final academic report is requested. Known limitations will be updated as built.

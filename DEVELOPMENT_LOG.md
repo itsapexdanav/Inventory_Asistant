@@ -1,0 +1,19 @@
+# Development log
+
+Times use Asia/Kolkata. Evidence is recorded only after execution.
+
+## 2026-12-12 — M1 / Activity 1.1 — completed
+- Objective: inspect and preserve the workspace and supplied repository.
+- Findings: empty workspace; no Git repository or existing files; remote
+  `git ls-remote` succeeded with no refs (empty repository).
+- Python 3.11.9, Node 24.15.0, npm 11.12.1, Git 2.55.0.windows.5 available.
+- Git identity configured. Initial restricted network request failed; permitted
+  network request succeeded. Initialized main and configured supplied origin.
+- Created isolated .venv; no user changes to preserve. No tests applicable yet.
+- Decision: build in current root, no nested clone. Next: tracking and foundations.
+- Related commit: chore: inspect workspace and establish development tracking.
+
+## 2026-12-12 — M1 / Activity 1.2 — in progress
+- Created AGENTS.md, PROJECT_PLAN.md, DEVELOPMENT_LOG.md, CHANGELOG.md,
+  .gitignore and placeholder-only .env.example. Root environment secrets ignored.
+- Documentation and foundation skeleton follow next. No secrets or live calls.
