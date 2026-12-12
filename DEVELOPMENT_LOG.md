@@ -65,3 +65,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: backend/app/forecasting/evaluation.py, backend/app/services/forecasting.py
 - Verification: Product 2 seven-day forecast evaluated all models; selected Holt-Winters validation MAE 1.8094; separate test MAE 1.264; persisted forecast.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T19:53:34+05:30 — M3 / 3.3 — completed
+- Task/commit: feat(restocking): calculate safe purchase drafts and scenarios
+- Implementation/files: backend/app/services/restocking.py
+- Verification: Formula assertion ROP=45 target=195 order=175 passed; zero-demand coverage None verified.
+- Next: following numbered activity; external live verification remains pending until credentials.

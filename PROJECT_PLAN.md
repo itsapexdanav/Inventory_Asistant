@@ -42,3 +42,5 @@ No final academic report is requested. Known limitations will be updated as buil
 - Verified M3 / 3.1: feat(forecasting): implement three numerical forecasting algorithms. Evidence: All three models forecast constant series as 4 for seven steps; nonnegative recursive forecasts verified.
 
 - Verified M3 / 3.2: feat(forecasting): evaluate chronological models and persist results. Evidence: Product 2 seven-day forecast evaluated all models; selected Holt-Winters validation MAE 1.8094; separate test MAE 1.264; persisted forecast.
+
+- Verified M3 / 3.3: feat(restocking): calculate safe purchase drafts and scenarios. Evidence: Formula assertion ROP=45 target=195 order=175 passed; zero-demand coverage None verified.
