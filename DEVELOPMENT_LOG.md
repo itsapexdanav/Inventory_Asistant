@@ -95,3 +95,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: backend/app/core
 - Verification: Verified three distinct fallback paths, measured persisted events, awaiting_approval state and explicit approval of a local draft. Live Gemini and LangSmith remain untested without credentials.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-12T19:58:30+05:30 — M5 / 5.1 — completed
+- Task/commit: feat(api): expose inventory data and system endpoints
+- Implementation/files: backend/app/routes, backend/app/main.py
+- Verification: Seven system/data/report smoke endpoints returned 200; generated OpenAPI has 28 paths; structured request logging and safe errors wired.
+- Next: following numbered activity; external live verification remains pending until credentials.

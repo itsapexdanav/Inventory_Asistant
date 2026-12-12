@@ -1,17 +1,82 @@
-from fastapi import FastAPI
+import secrets
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy import select, text
+from sqlalchemy.exc import IntegrityError
 
 from backend.app.config import settings
+from backend.app.core.logging import configure_logging, request_logging
+from backend.app.database import SessionLocal, engine
+from backend.app.models.entities import AgentRun
+from backend.app.routes.api import router
 
-app = FastAPI(title=settings.app_name, version="0.1.0")
+
+@asynccontextmanager
+async def lifespan(app):
+    if settings.app_env == "production" and not settings.app_access_token:
+        raise RuntimeError("Production requires APP_ACCESS_TOKEN")
+    configure_logging()
+    with SessionLocal() as db:
+        for run in db.scalars(select(AgentRun).where(AgentRun.status.in_(["queued", "running"]))):
+            run.status = "failed"
+            run.state = {**run.state, "errors": ["Backend restarted; submit the workflow again."]}
+        db.commit()
+    yield
+
+
+app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins.split(","),
     allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["Content-Type", "Authorization"],
 )
+app.middleware("http")(request_logging)
+
+
+@app.middleware("http")
+async def protect_api(request: Request, call_next):
+    if (
+        request.url.path.startswith("/api/v1")
+        and request.url.path != "/api/v1/health"
+        and settings.app_access_token
+    ):
+        if not secrets.compare_digest(
+            request.headers.get("authorization", ""), "Bearer " + settings.app_access_token
+        ):
+            return JSONResponse(status_code=401, content={"detail": "Valid access token required"})
+    return await call_next(request)
+
+
+@app.exception_handler(ValueError)
+async def invalid_value(request, exc):
+    return JSONResponse(status_code=422, content={"detail": str(exc)[:200]})
+
+
+@app.exception_handler(IntegrityError)
+async def conflict(request, exc):
+    return JSONResponse(
+        status_code=409,
+        content={"detail": "Record conflicts with existing data or database constraints."},
+    )
+
+
+@app.exception_handler(Exception)
+async def safe_error(request, exc):
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Operation failed safely. Check local service configuration."},
+    )
 
 
 @app.get("/api/v1/health")
 def health():
+    with engine.connect() as connection:
+        connection.execute(text("SELECT 1"))
     return {"status": "ok", "app": settings.app_name}
+
+
+app.include_router(router)
