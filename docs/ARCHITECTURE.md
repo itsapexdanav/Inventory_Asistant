@@ -37,3 +37,13 @@ Security boundaries: read-only business tools except creation of forecast and pe
 Explicit live mode fails on provider errors; auto mode permits labelled fallback. Backend tests and isolated browser servers explicitly clear real provider keys and disable tracing so configured developer credentials cannot be consumed by deterministic tests. Current credentialed verification confirmed LangSmith graph/tool delivery for all six roles in fallback; Gemini inference was blocked by project free-tier access and is not verified.
 
 Current local provider is Ollama/Qwen, with Gemini retained behind create_provider(). Full native local model calls are traced through ChatOllama/LangChain. The local provider first asks the model for its required-role plan, then uses separate model next-step decisions subject to graph dependencies. Small-model context is bounded by agents/context.py without deleting full shared results. Strict live execution, all six roles and remote model/tool traces are now verified.
+
+## Active Groq deployment path
+
+The provider factory now selects Groq by default. FastAPI/LangGraph call the hosted
+Groq API over HTTPS; Docker and cloud deployments no longer require a Windows
+host or Ollama model server. Gemini/Ollama remain optional provider choices.
+The graph, database contracts, six agents, numerical tools, approval gate and
+LangSmith instrumentation are unchanged. Quota controls are process-local and
+must not be treated as distributed account-wide enforcement.
+See [Groq configuration](GROQ_SETUP.md).

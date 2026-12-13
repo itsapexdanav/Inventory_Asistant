@@ -2,7 +2,7 @@
 
 **Multi-Agent Intelligent Inventory & Demand Planning** - an Agentic AI ESE project.
 
-React/TypeScript + FastAPI + SQLAlchemy + LangGraph + local Ollama/Qwen (Gemini retained), with optional LangSmith tracing. Eleven pages provide inventory operations, validated data imports, evaluated forecasts, purchasing drafts, agent execution evidence, chat, scenarios, reports and settings. Synthetic data is explicitly labelled. No final academic report is included.
+React/TypeScript + FastAPI + SQLAlchemy + LangGraph + Groq (optional Ollama/Qwen and Gemini retained), with optional LangSmith tracing. Eleven pages provide inventory operations, validated data imports, evaluated forecasts, purchasing drafts, agent execution evidence, chat, scenarios, reports and settings. Synthetic data is explicitly labelled. No final academic report is included.
 
 ![Actual local application](docs/screenshots/01-overview-light.png)
 
@@ -37,38 +37,53 @@ The Python environment file and SQLite URL resolve relative to the repository ro
 
 Linux/macOS equivalents use `.venv/bin/python`, `.venv/bin/ruff`, and forward slashes. `python -m scripts.generate_dataset` regenerates the committed fixed-seed samples; the seeder preserves existing products. Alternatively, confirm **Load demo dataset** in Data management. The seed contains 60 products, six categories, four suppliers and 43,800 daily sales records ending 2026-12-11. Seed data is synthetic observed sales, not true unconstrained demand.
 
-## Local Qwen, Gemini and LangSmith
+## Groq free-tier LLM and LangSmith
 
-The approved live provider is your installed local Qwen model through Ollama. No cloud inference key or billing is required. Start Ollama and confirm `ollama list` contains the exact tag below. Edit only the ignored root `.env`; never paste keys into chat or frontend variables.
+The active provider is Groq using `openai/gpt-oss-20b`. No local Ollama service or
+GPU is needed. This is an open-weight model hosted by Groq; an OpenAI API key is
+not required. Keep your Groq account on its free plan. Put credentials only in
+the ignored root `.env` or the deployment backend environment:
 
 ```dotenv
-LLM_PROVIDER=ollama
-OLLAMA_BASE_URL=http://127.0.0.1:11434
-OLLAMA_MODEL=qwen3:4b-instruct-2507-q4_K_M
-OLLAMA_NUM_CTX=8192
+LLM_PROVIDER=groq
+GROQ_API_KEY=<your-private-Groq-key>
+GROQ_MODEL=openai/gpt-oss-20b
+GROQ_MAX_TOKENS=512
+GROQ_MAX_CALLS_PER_WORKFLOW=12
+GROQ_REQUEST_INTERVAL_SECONDS=10
 AGENT_MODE=live
-LLM_TIMEOUT_SECONDS=120
 LANGSMITH_TRACING=true
-LANGSMITH_API_KEY=<your-local-key>
+LANGSMITH_API_KEY=<your-private-LangSmith-key>
 LANGSMITH_PROJECT=inventory-assistant
 LANGSMITH_ENDPOINT=https://api.smith.langchain.com
 ```
 
-`AGENT_MODE=live` is strict: provider failures do not become deterministic fallback. Set `AGENT_MODE=fallback` explicitly for a deterministic exam backup; `auto` permits labelled recovery. Restart the backend after changing the environment.
+Strict live mode fails visibly on missing credentials, quota, provider or validation
+errors; it never silently substitutes fallback. Groq has zero SDK retries or route
+repair calls, a shared per-process pacing limiter and a per-workflow request cap.
+Limits apply across your Groq organization; use one active backend for inference
+when conserving quota. No application limiter guarantees the remaining account
+quota or modifies billing. **Test connection** consumes one inference request.
 
-Gemini remains selectable with `LLM_PROVIDER=gemini`, GEMINI_API_KEY and GEMINI_MODEL. The previously configured Gemini project still denies inference (403, no eligible free tier); local Qwen works independently of that restriction. No billing was enabled.
+Most tests use offline doubles. The opt-in small live verifier is
+`python -m scripts.verify_groq_smoke --confirm-live`: one stock workflow, at most
+six requests, with actual LangSmith span checks. Avoid repeatedly running live
+benchmarks. See [Groq setup and deployment](docs/GROQ_SETUP.md) for evidence,
+free-tier limits, deployment configuration and explicit fallback options.
 
-US LangSmith endpoint is preconfigured. If needed, set LANGSMITH_WORKSPACE_ID, and optional LANGSMITH_AGENT_ID / LANGSMITH_AGENT_ENVIRONMENT for named agent environments. Restart the backend after changing settings. Use **Settings -> Test connection** for one minimal request to the selected provider. Then run **Show low-stock products** and inspect your LangSmith project for **Inventory Assistant workflow**. Metadata includes `workflow_run_id` and `session_id`, correlated with the local Agent Control Center. Graph nodes, LangChain model calls and tools are instrumented through LangChain callbacks. Tracing can be used for fallback tool runs too; that does not make fallback a live AI run.
-
-Traces may contain user queries, recent conversation messages and business/tool data. Use synthetic data for the exam. Tracing is opt-in and disabled by default. The app never returns API keys in configuration responses. LangSmith authentication and full graph/tool trace delivery were verified after local keys were configured. Gemini model discovery succeeded, but inference returned HTTP 403: the free tier is unavailable for this project. You selected labelled fallback mode; no billing was enabled. Real Gemini routing/tool selection remains unverified. Do not enable billing without deciding that separately.
-
-The default Gemini model was checked against [Google's supported model capabilities](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite); it supports structured outputs and function calling. Model availability depends on your account. See [LangSmith's LangGraph tracing guide](https://docs.langchain.com/langsmith/trace-with-langgraph).
+LangSmith remains optional; traces can contain queries and inventory/tool data.
+Never expose keys in frontend variables, logs or screenshots. Restart native
+backend after env changes; recreate Docker services to reload container env.
+Optional Qwen: `LLM_PROVIDER=ollama` with the existing model and native endpoint;
+Docker overrides that endpoint to `host.docker.internal:11434`. Optional Gemini
+requires eligible project access; the previous project denied free-tier inference.
+Explicit `AGENT_MODE=fallback` retains the deterministic examination backup.
 
 ## How the six agents work
 
 | Agent | Responsibility |
 |---|---|
-| Supervisor | Validated Gemini routing in live mode; conditional delegation and bounded completion |
+| Supervisor | Validated selected-provider routing in live mode; conditional delegation and bounded completion |
 | Data Processing | Database completeness, date gaps and upload validation summaries |
 | Inventory Analysis | Actual stock, value, coverage, movement and risks |
 | Demand Forecasting | Invoke numerical forecast evaluation and model selection |
@@ -106,7 +121,7 @@ npm run e2e
 
 The browser test creates a unique ignored SQLite database, disables live services, starts backend port 8001 and frontend port 5174, then exercises the real application. Screenshots under `docs/screenshots/` are from that run. See [test evidence](docs/TESTING.md) for actual results and remaining manual checks.
 
-## Verified Docker demonstration
+## Verified Docker demonstration (Qwen evidence before Groq migration)
 
 Run `docker compose up -d --build --wait --wait-timeout 120` from the root with
 Docker Desktop and native Ollama running. Open http://127.0.0.1:5175; API docs are
@@ -115,15 +130,16 @@ The existing native database was copied safely; Docker and native data are now
 independent. Do not remove the volume or repeat the initial database installation.
 
 Actual Docker tests passed: CRUD, CSV preview/confirmation, three forecast models,
-approval, scenarios, assistant, six live agent roles and shared state. Four Qwen
+approval, scenarios, assistant, six live agent roles and shared state. Four historical Qwen
 objectives produced 32 received LangSmith LLM spans without errors or fallback.
+Current Groq evidence and quota-limited testing are recorded in [Groq setup](docs/GROQ_SETUP.md).
 All database tables survived restart and container recreation. Backend: 49 tests;
 frontend: seven component tests and three Docker browser checks passed.
 See [measured results and screenshots](docs/DOCKER_VERIFICATION.md).
 
 ## Deployment and limitations
 
-Docker Compose runs the frontend on http://127.0.0.1:5175 and backend on http://127.0.0.1:8002, using native Windows Ollama through `host.docker.internal:11434`. Both images and container health are verified. SQLite uses a persistent named volume; the original native database is preserved separately. Run `docker compose up -d --build --wait --wait-timeout 120`; stop with `docker compose down` (retain the volume). See [deployment instructions](docs/DEPLOYMENT.md) for first-time database copying, architecture, live verification and troubleshooting. Native startup above remains available. No public deployment has been performed.
+Docker Compose runs the frontend on http://127.0.0.1:5175 and backend on http://127.0.0.1:8002, using the selected Groq provider (optional Windows Ollama uses `host.docker.internal:11434`). Both images and container health are verified. SQLite uses a persistent named volume; the original native database is preserved separately. Run `docker compose up -d --build --wait --wait-timeout 120`; stop with `docker compose down` (retain the volume). See [deployment instructions](docs/DEPLOYMENT.md) for first-time database copying, architecture, live verification and troubleshooting. Native startup above remains available. No public deployment has been performed.
 
 Use persistent PostgreSQL on hosting without a persistent disk. Production requires APP_ACCESS_TOKEN, exact CORS origins, HTTPS and a private demonstration audience. Set the frontend's public VITE_API_BASE_URL to the backend `/api/v1` URL; never put a Gemini/LangSmith key in a VITE variable. Enter the shared application access token under Settings when using a protected deployment. This academic shared-token access is not a multi-user authentication system.
 

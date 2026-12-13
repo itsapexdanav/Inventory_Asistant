@@ -270,3 +270,14 @@ On this machine the four verified runs took approximately 27 seconds (inventory)
 ## Running the same project in Docker
 
 The verified Docker version uses the same six agents, API routes and React pages. Frontend: http://127.0.0.1:5175; API docs: http://127.0.0.1:8002/docs. The backend calls Windows Ollama at `host.docker.internal:11434`; native model weights stay on Windows. SQLite persists in a Docker volume, independently from the preserved native database. See [Docker handover](DOCKER_VERIFICATION.md) for startup commands, actual live traces, measured tests and screenshots.
+
+## Current provider: Groq
+
+Groq is now selected instead of local Qwen. The six agents and all pages described
+above stay the same. The supervisor sends structured routing requests to Groq;
+specialists select the existing safe tools using Groq native tool calling. The
+backend performs all calculations and preserves shared state. Settings and the
+top badge show **Groq - Live mode**; a configured key is separate from verified
+connectivity. No OpenAI key, Ollama install or GPU is needed for the selected
+Groq-hosted open-weight model. See [Groq setup and limits](GROQ_SETUP.md).
+Historical Qwen screenshots/traces describe earlier verified runs, not Groq tests.

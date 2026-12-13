@@ -344,3 +344,18 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: backend/app/agents/provider.py, backend/tests/test_groq.py, scripts/verify_groq_smoke.py, scripts/verify_workflows.py, frontend/e2e-docker/groq.spec.ts, docs/groq_initial_smoke_attempt.json, docs/groq_smoke_verification.json, docs/groq_browser_verification.json, docs/screenshots/groq-01-settings.png, docs/screenshots/groq-02-live-result.png, docs/screenshots/groq-03-mobile-dark.png, CHANGELOG.md
 - Verification: 54 Linux backend tests passed; corrected live inventory/insights run completed in 40.8342s with four real ChatGroq spans, zero LLM errors/fallback. Initial invalid tool argument was rejected honestly. Six total test requests; read-only Docker browser passed with zero extra inference.
 - Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.
+
+- Final Groq Linux suite: 54 passed in 10.99 s, two known statsmodels constant-series warnings; Ruff check/format passed (42 files). Eight UI tests, ESLint and production builds passed. Final full Docker build is applying the exact source state; no more inference calls made.
+- Current Groq setup/deployment/walkthrough/architecture/agent/testing docs updated; historical Qwen evidence explicitly marked. Secret-value and Groq-key-pattern scans passed; 32 local documentation links resolve. Cloud deployment still needs user-hosted persistent DB, private backend keys, app access token and exact CORS; no paid service or GitHub push was configured.
+
+## Groq migration final handover (2026-12-13)
+- Final native 8000, Docker API 8002 and nginx API 5175 health/config checks passed: provider Groq, GPT-OSS 20B, strict live and tracing enabled. Both Docker containers healthy after final exact-source build; completed live result survived recreation.
+- Native all-table digests unchanged. Nine Docker business tables (products, sales, forecasts/predictions, recommendations, movements, categories, suppliers, imports) unchanged from the preserved baseline; only the two intended agent attempts added workflow/event evidence.
+- Configured secret values absent from image metadata/history and source scans. Current documentation includes private key/deployment instructions, quotas, actual six-request testing account, screenshots and honest limited live coverage. No additional inference was used; all non-blocked migration work is complete.
+- Local commits retained; no push, public deployment, paid plan, billing or database reset. Cloud setup still requires the user to configure hosting secrets, persistent DB, app token and exact frontend CORS.
+
+## 2026-12-13T19:30:35+05:30 — M8 / 8.1-8.2 Groq deployment and documentation handover — completed
+- Task/commit: docs(groq): document free-tier deployment and verified request usage
+- Implementation/files: README.md, docs/GROQ_SETUP.md, docs/AGENT_DESIGN.md, docs/ARCHITECTURE.md, docs/DEPLOYMENT.md, docs/DOCKER_VERIFICATION.md, docs/EVIDENCE_INDEX.md, docs/PROJECT_WALKTHROUGH.md, docs/TESTING.md, docs/groq_deployment_verification.json
+- Verification: Final native/Docker health and Groq/live/tracing flags passed; containers healthy; preserved run and database record digests verified; no image/source secrets; 54 Linux and eight UI tests, builds/lint, four-span live proof and zero-inference browser evidence recorded. Exactly six total inference requests; no push or billing.
+- Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.

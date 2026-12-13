@@ -2,26 +2,29 @@
 
 Native local execution is verified. Docker runtime verification is recorded below. Public hosting and hosted PostgreSQL remain unverified.
 
-## Docker with native Windows Ollama
+## Docker with Groq (optional native Windows Ollama)
 
-Docker Desktop runs two Linux containers. Ollama and the existing
-`qwen3:4b-instruct-2507-q4_K_M` model stay on Windows; no model container,
-model download, GPU passthrough or paid inference is needed.
+Docker Desktop runs two Linux containers. The active backend calls Groq over
+HTTPS using `openai/gpt-oss-20b`; no local Ollama, model download or GPU is needed.
+Keep your Groq account on the free plan. Optional Ollama/Qwen remains supported.
+See [Groq setup](GROQ_SETUP.md) for the quota-limited verification and cloud configuration.
 
 ```mermaid
 flowchart LR
     Browser[Browser: localhost:5175] --> Nginx[Frontend nginx:80]
     Nginx -->|/api/v1| API[Backend FastAPI:8000]
     API --> Graph[Six-agent LangGraph]
-    Graph -->|host.docker.internal:11434| Ollama[Windows Ollama / existing Qwen]
+    Graph -->|HTTPS| Groq[Groq / GPT-OSS 20B]
+    Graph -.->|optional host.docker.internal:11434| Ollama[Windows Ollama]
     API --> Volume[(inventory-data / SQLite)]
     Graph -->|HTTPS / real model spans| LangSmith[US LangSmith]
 ```
 
 Compose reads the ignored root `.env` at container creation, then overrides only
-Docker-specific settings: strict live Ollama, the host endpoint, the existing
-model, 8192 context, 120-second model timeout, tracing, database path and CORS.
-Native `.env` keeps `http://127.0.0.1:11434` and native startup is unchanged.
+Docker-specific settings: strict live mode, 120-second model timeout, tracing,
+database path and CORS. The selected provider/model come from root `.env`, with
+Groq defaults. The private Windows host endpoint applies only if you explicitly
+select Ollama. Native startup remains available with the same Groq settings.
 API keys are not build arguments or image layers. Only the backend receives
 runtime secrets; Docker administrators can inspect runtime environment, so do
 not share full `docker inspect` or `docker compose config` output.
@@ -32,7 +35,8 @@ Published ports bind only to `127.0.0.1`; the native app can remain on 5173/8000
 |---|---|---|---|
 | Frontend | inventory-assistant-frontend-1 | 5175 | 80 |
 | Backend | inventory-assistant-backend-1 | 8002 | 8000 |
-| Ollama (native Windows) | none | 11434, existing loopback listener | n/a |
+| Groq | external HTTPS service | none published | 443 outbound |
+| Optional native Ollama | none | 11434, existing loopback listener | n/a |
 
 The frontend uses relative `/api/v1` URLs and nginx forwards them to
 `backend:8000` on the Compose network. CORS permits the two local frontend
@@ -45,7 +49,7 @@ and rotating logs under `/app/runtime` in the persistent named volume
 
 ### Start, stop and rebuild
 
-Run these from the repository root with Docker Desktop and native Ollama running:
+Run these from the repository root with Docker Desktop running and GROQ_API_KEY configured:
 
 ```powershell
 docker compose config --quiet
@@ -99,20 +103,20 @@ products and never runs automatically. Samples are included in the backend image
 
 ```powershell
 docker compose exec -T backend python -m alembic current
-docker compose exec -T backend python -m scripts.verify_docker --live
-docker compose cp backend:/app/runtime/docker_functional_verification.json runtime/docker-verification.json
+docker compose exec -T backend python -m scripts.verify_groq_smoke --confirm-live
+docker compose cp backend:/app/runtime/groq_smoke_verification.json docs/groq_smoke_verification.json
 docker stats --no-stream inventory-assistant-backend-1 inventory-assistant-frontend-1
 docker compose logs --tail 50 backend frontend
 cd frontend
-npx playwright test --config playwright.docker.config.ts
+npx playwright test --config playwright.docker.config.ts groq.spec.ts
 ```
 
-The verifier writes labelled test products/imports, forecasts and approved LOCAL
-drafts to the Docker database only. It asserts strict live mode, different routes,
-all six roles, actual tools, shared forecast IDs and received LangSmith LLM spans.
-It does not send purchase orders. Browser tests use the running Docker services;
-they do not start test servers or substitute fallback. See the measured Docker
-evidence files and screenshots for actual outcomes.
+The Groq verifier explicitly spends up to six requests on one focused read-only
+inventory workflow and verifies received LangSmith model spans. Do not repeatedly
+run it. The Groq browser check reads that persisted result and makes no inference
+requests. The original full Docker live benchmark is blocked for Groq to preserve
+quota; historical Qwen live browser tests require explicit opt-in. Ordinary offline
+tests clear real credentials and retain numerical/CRUD/import/approval coverage.
 
 Docker Desktop's `host.docker.internal` reaches the Windows host
 ([Docker networking](https://docs.docker.com/desktop/features/networking/networking-how-tos/)).
@@ -120,12 +124,11 @@ The actual container probe reached this machine's loopback-bound Ollama without
 changing `OLLAMA_HOST` or firewall rules. Keep that binding; do not set
 `0.0.0.0`, publish Ollama, or download the model again. If a different machine
 cannot reach it, inspect Docker networking/firewall privately before changing
-bindings. A stopped native Ollama service causes live requests to fail explicitly;
-it never triggers silent fallback in this Compose configuration.
+bindings. When Ollama is explicitly selected, a stopped native service causes live requests to fail explicitly. Groq does not depend on that native service. Neither provider silently falls back in strict live mode.
 
 ## Vercel frontend
 
-Import this repository after you choose to push it. Set project Root Directory `frontend`, build `npm run build`, output `dist`. Set public `VITE_API_BASE_URL=https://YOUR-BACKEND/api/v1`. `frontend/vercel.json` preserves client-side routes. Rebuild after changing a VITE variable. No Gemini/LangSmith secrets belong on the frontend. See [Vercel Vite documentation](https://vercel.com/docs/frameworks/frontend/vite).
+Import this repository after you choose to push it. Set project Root Directory `frontend`, build `npm run build`, output `dist`. Set public `VITE_API_BASE_URL=https://YOUR-BACKEND/api/v1`. `frontend/vercel.json` preserves client-side routes. Rebuild after changing a VITE variable. No Groq/Gemini/LangSmith secrets belong on the frontend. See [Vercel Vite documentation](https://vercel.com/docs/frameworks/frontend/vite).
 
 ## Render backend
 
@@ -144,9 +147,13 @@ APP_ENV=production
 DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST/DATABASE
 APP_ACCESS_TOKEN=<a-long-random-shared-demo-token>
 CORS_ORIGINS=https://YOUR-FRONTEND.vercel.app
-AGENT_MODE=auto
-GEMINI_API_KEY=<server-only>
-GEMINI_MODEL=gemini-3.5-flash-lite
+LLM_PROVIDER=groq
+GROQ_API_KEY=<server-only>
+GROQ_MODEL=openai/gpt-oss-20b
+GROQ_MAX_TOKENS=512
+GROQ_MAX_CALLS_PER_WORKFLOW=12
+GROQ_REQUEST_INTERVAL_SECONDS=10
+AGENT_MODE=live
 LANGSMITH_TRACING=false
 LANGSMITH_PROJECT=inventory-assistant
 ```
@@ -163,8 +170,8 @@ Host sleep/restart interrupts queued jobs. On startup, unfinished runs are marke
 
 Verify health; authenticate frontend; load/confirm synthetic data only into an empty demo DB; generate a forecast; run a live graph; verify trace delivery in your selected LangSmith project; approve a local draft; restart the service and confirm records persist. Only after these steps can a public deployment be described as verified.
 
-Current inference status: native Windows Qwen is verified from both native and Docker
-backends in strict live mode. LangSmith received real Qwen model/node/tool spans.
+Current selection: Groq in strict live mode. Current Groq verification is recorded in
+[GROQ_SETUP.md](GROQ_SETUP.md); historical native/Docker Qwen verification is retained separately.
 The historical Gemini project still rejects inference with HTTP 403 (free tier
 unavailable). No billing was enabled; Gemini remains an optional provider.
 See [Docker verification](DOCKER_VERIFICATION.md) for measured results and limits.

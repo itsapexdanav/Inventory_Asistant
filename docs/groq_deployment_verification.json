@@ -1,0 +1,113 @@
+{
+  "recorded_at_utc": "2026-12-13T13:59:57.740318+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "http_checks": {
+    "http://127.0.0.1:8000": 200,
+    "http://127.0.0.1:8002": 200,
+    "http://127.0.0.1:5175": 200
+  },
+  "config_checks": {
+    "http://127.0.0.1:8000": {
+      "llm_provider": "groq",
+      "llm_model": "openai/gpt-oss-20b",
+      "agent_mode": "live",
+      "llm_configured": true,
+      "langsmith_tracing": true
+    },
+    "http://127.0.0.1:8002": {
+      "llm_provider": "groq",
+      "llm_model": "openai/gpt-oss-20b",
+      "agent_mode": "live",
+      "llm_configured": true,
+      "langsmith_tracing": true
+    },
+    "http://127.0.0.1:5175": {
+      "llm_provider": "groq",
+      "llm_model": "openai/gpt-oss-20b",
+      "agent_mode": "live",
+      "llm_configured": true,
+      "langsmith_tracing": true
+    }
+  },
+  "successful_run_preserved_after_final_rebuild": true,
+  "native_all_table_record_digests_unchanged": true,
+  "docker_business_table_record_digests_unchanged": {
+    "products": true,
+    "historical_sales": true,
+    "forecast_runs": true,
+    "forecast_predictions": true,
+    "restocking_recommendations": true,
+    "inventory_movements": true,
+    "categories": true,
+    "suppliers": true,
+    "import_history": true
+  },
+  "containers": [
+    {
+      "Command": "\"sh -c 'python -m al\u00e2\u20ac\u00a6\"",
+      "CreatedAt": "2026-12-13 19:28:57 +0530 IST",
+      "Engine": "",
+      "ExitCode": 0,
+      "Health": "healthy",
+      "ID": "3a399f962e29",
+      "Image": "inventory-assistant-backend:local",
+      "Labels": "com.docker.compose.version=5.7.0,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=a5775bdd222b00a49893109154ee50c0cacd24c2342558973301f7564c8124e3,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:ee683b5bcccff838ad595b8e8ec2402864eba5f1d132c46d2394bf646d49ecc1,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\nirma\\OneDrive\\Desktop\\AGENTIC_AI_ESE\\docker-compose.yml,com.docker.compose.replace=backend-1,desktop.docker.io/ports/8000/tcp=127.0.0.1:8002,com.docker.compose.project=inventory-assistant,com.docker.compose.project.working_dir=C:\\Users\\nirma\\OneDrive\\Desktop\\AGENTIC_AI_ESE,com.docker.compose.service=backend",
+      "LocalVolumes": "1",
+      "Mounts": "inventory-assi\u00e2\u20ac\u00a6",
+      "Name": "inventory-assistant-backend-1",
+      "Names": "inventory-assistant-backend-1",
+      "Networks": "inventory-assistant_default",
+      "Ports": "127.0.0.1:8002->8000/tcp",
+      "Project": "inventory-assistant",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 8000,
+          "PublishedPort": 8002,
+          "Protocol": "tcp"
+        }
+      ],
+      "RunningFor": "About a minute ago",
+      "Service": "backend",
+      "Size": "0B",
+      "State": "running",
+      "Status": "Up About a minute (healthy)"
+    },
+    {
+      "Command": "\"/docker-entrypoint.\u00e2\u20ac\u00a6\"",
+      "CreatedAt": "2026-12-13 19:28:59 +0530 IST",
+      "Engine": "",
+      "ExitCode": 0,
+      "Health": "healthy",
+      "ID": "fa8d7ec85778",
+      "Image": "inventory-assistant-frontend:local",
+      "Labels": "com.docker.compose.project=inventory-assistant,com.docker.compose.project.working_dir=C:\\Users\\nirma\\OneDrive\\Desktop\\AGENTIC_AI_ESE,com.docker.compose.replace=frontend-1,com.docker.compose.version=5.7.0,desktop.docker.io/ports/80/tcp=127.0.0.1:5175,maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>,com.docker.compose.config-hash=5bdb3804fe5dbb6fb71edd1cbf22692887557087ac29c4e1e0141ee0d68248be,com.docker.compose.depends_on=backend:service_healthy:false,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\nirma\\OneDrive\\Desktop\\AGENTIC_AI_ESE\\docker-compose.yml,com.docker.compose.service=frontend,desktop.docker.io/ports.scheme=v2,com.docker.compose.container-number=1,com.docker.compose.image=sha256:05a3dd647ef3b63dfd7f96c482a356e3de7b28c7a8f9250498e070647f372b08",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Name": "inventory-assistant-frontend-1",
+      "Names": "inventory-assistant-frontend-1",
+      "Networks": "inventory-assistant_default",
+      "Ports": "127.0.0.1:5175->80/tcp",
+      "Project": "inventory-assistant",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 80,
+          "PublishedPort": 5175,
+          "Protocol": "tcp"
+        }
+      ],
+      "RunningFor": "About a minute ago",
+      "Service": "frontend",
+      "Size": "0B",
+      "State": "running",
+      "Status": "Up 50 seconds (healthy)"
+    }
+  ],
+  "image_metadata_history_secret_checks_passed": true,
+  "groq_inference_requests_used_for_entire_task": 6,
+  "groq_smoke_input_tokens_total": 4891,
+  "groq_smoke_output_tokens_total": 309,
+  "public_hosting_verified": false
+}

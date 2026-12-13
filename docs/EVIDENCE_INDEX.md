@@ -41,3 +41,7 @@ Actual local live UI: live_browser_verification.json; screenshots/07-qwen-live-s
 ## Verified Docker evidence (2026-12-13)
 
 [Docker handover](DOCKER_VERIFICATION.md) documents actual running containers, architecture, commands, measurements and limits. Raw evidence: docker_runtime_verification.json, docker_functional_verification.json, docker_browser_verification.json, docker_assistant_browser_verification.json and docker_security_verification.json. Screenshots docker-01 through docker-07 show the actual Docker application and raw CLI container status. Four live workflows include all six roles, shared forecast reuse and 32 received LangSmith model spans, zero errors or fallback. All 15 database tables survive restarts/recreation; the native database was not modified. Test-only records are explicitly labelled in the Docker copy.
+
+## Active Groq migration evidence (2026-12-13)
+
+[GROQ_SETUP.md](GROQ_SETUP.md) is the current provider handover. groq_smoke_verification.json records one successful strict-live stock workflow with four ChatGroq spans and no fallback; groq_initial_smoke_attempt.json retains the initial two-request validation failure. Total testing: six inference requests, 5,200 reported tokens. groq_browser_verification.json and screenshots/groq-01 through groq-03 show actual Docker status and the persisted result without any additional inference. Final regression: 54 Linux backend tests and eight UI tests passed; builds/lint passed. Historical six-role Qwen evidence is not presented as six-role Groq live proof.

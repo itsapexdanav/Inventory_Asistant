@@ -1,4 +1,6 @@
-# Verified Docker handover
+# Verified Docker handover (historical Qwen baseline)
+
+Current active provider has since changed to Groq. See [Groq setup and actual quota-limited evidence](GROQ_SETUP.md). This document preserves the earlier Qwen Docker verification.
 
 Verified on 2026-12-13 (Asia/Kolkata) against actual running Docker Desktop Linux
 containers on Windows. This is implementation/test evidence for the university
