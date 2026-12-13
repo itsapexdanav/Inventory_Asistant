@@ -8,6 +8,8 @@ class WorkflowState(TypedDict):
     user_query: str
     product_id: int | None
     horizon: int
+    llm_provider: str
+    llm_model: str
     mode: str
     execution_plan: list[str]
     completed_agents: list[str]

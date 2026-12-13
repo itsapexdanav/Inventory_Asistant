@@ -12,6 +12,7 @@ from alembic.config import Config
 ROOT = Path(__file__).resolve().parents[1]
 os.environ["DATABASE_URL"] = "sqlite:///" + (ROOT / "runtime" / f"e2e-{uuid4().hex}.db").as_posix()
 os.environ["AGENT_MODE"] = "fallback"
+os.environ["LLM_PROVIDER"] = "gemini"
 os.environ["LANGSMITH_TRACING"] = "false"
 os.environ["LANGSMITH_API_KEY"] = ""
 os.environ["GEMINI_API_KEY"] = ""

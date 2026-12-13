@@ -13,6 +13,7 @@ os.environ["LANGSMITH_TRACING"] = "false"
 os.environ["LANGSMITH_API_KEY"] = ""
 os.environ["GEMINI_API_KEY"] = ""
 os.environ["AGENT_MODE"] = "fallback"
+os.environ["LLM_PROVIDER"] = "gemini"
 
 
 @pytest.fixture

@@ -34,3 +34,11 @@ it('refreshes final events when a fast run completes between polls',async()=>{
  expect(await screen.findByText('Final snapshot available')).toBeInTheDocument();
  expect(eventCalls).toBeGreaterThanOrEqual(2);
 });
+
+it('shows local Qwen live mode without implying a Gemini key is required', async()=>{
+ mockApi(()=>({...config,agent_mode:'live',llm_provider:'ollama',llm_model:'qwen-local-test',llm_configured:true}));
+ wrap(<Settings/>);
+ expect(await screen.findByText('Local Qwen connection')).toBeInTheDocument();
+ expect(screen.getByText(/qwen-local-test.*Local Ollama service; no API key required/)).toBeInTheDocument();
+ expect(screen.getByText('live',{exact:true})).toBeInTheDocument();
+});

@@ -324,12 +324,18 @@ export function Settings() {
           <div className="settings-list">
             <div className="setting-row">
               <div>
-                <h3>Gemini connection</h3>
+                <h3>
+                  {config.data?.llm_provider === "ollama"
+                    ? "Local Qwen connection"
+                    : "Gemini connection"}
+                </h3>
                 <p>
-                  {config.data?.gemini_model} ·{" "}
-                  {config.data?.gemini_configured
-                    ? "API key configured; connectivity not implied"
-                    : "API key not configured"}
+                  {config.data?.llm_model ?? config.data?.gemini_model} ·{" "}
+                  {config.data?.llm_provider === "ollama"
+                    ? "Local Ollama service; no API key required"
+                    : config.data?.gemini_configured
+                      ? "API key configured; connectivity not implied"
+                      : "API key not configured"}
                 </p>
               </div>
               <Button busy={check.isPending} onClick={() => check.mutate()}>

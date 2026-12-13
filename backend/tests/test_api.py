@@ -95,3 +95,15 @@ def test_request_limit_and_size_safeguards(client, monkeypatch):
         ).status_code
         == 413
     )
+
+
+def test_local_provider_status_does_not_require_cloud_key(client, monkeypatch):
+    from backend.app.config import settings
+
+    monkeypatch.setattr(settings, "llm_provider", "ollama")
+    monkeypatch.setattr(settings, "agent_mode", "live")
+    monkeypatch.setattr(settings, "gemini_api_key", "")
+    data = client.get("/api/v1/config").json()
+    assert data["llm_provider"] == "ollama" and data["llm_model"] == settings.ollama_model
+    assert data["llm_configured"] and data["agent_mode"] == "live"
+    assert not data["gemini_configured"]

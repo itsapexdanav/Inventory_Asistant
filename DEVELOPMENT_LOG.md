@@ -229,3 +229,24 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: README.md, CHANGELOG.md, docs/PROJECT_WALKTHROUGH.md, docs/LIVE_INFERENCE_OPTIONS.md, docs/inference_investigation.json
 - Verification: Verified walkthrough local references and eleven page sections. Gemini discovery succeeds but two direct REST models return project-level 403. Existing Ollama/Qwen passed isolated structured routing (15.52s) and tool-call (2.86s) probes; cold request timed out. No application provider switch, billing change or live graph success claimed. Awaiting approval.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-13T12:44:06+05:30 - M4 / 4.1 approved Ollama integration - in progress
+- User explicitly approved local Qwen and requested a rebuild. Installed langchain-ollama 1.2.0 and ollama 0.6.5 in .venv; verified ChatOllama structured-output/tool APIs.
+- Added selected-provider settings/factory and Ollama adapter; Gemini remains available. Preserved graph, tools, mathematical services, state and human approvals.
+- Enabled local root LLM_PROVIDER=ollama, installed Qwen tag, strict AGENT_MODE=live, 8192-token context and 120-second request timeout without changing existing secret keys.
+- Added grounded model-context compaction; full results remain persisted. Added plan consistency checks and provider/model run metadata; frontend labels and Settings now identify the configured provider.
+- Existing 40 backend tests passed after initial adapter change. Actual LangChain/Ollama supervisor returned a typed decision. Tightened prompts/schema descriptions for complete plans before whole-workflow verification.
+- Production build, component tests and actual inventory graph/remote model spans are being verified. No fallback success will count as live inference.
+
+## 2026-12-13T12:56:19+05:30 - M4 / 4.3 local planning refinement - in progress
+- Actual live checks exposed an incomplete one-agent plan, confusion between future plan roles and currently eligible next roles, and a missing native tool call. Strict mode rejected failures; no fallback success was claimed.
+- Split local supervisor planning (LLM-generated required roles) from subsequent LLM next-step decisions. Native JSON constraints limit next-step permissions; deterministic graph dependency checks preserve scope and require final insights to wait for prior planned results. Both planning and next-step choices remain actual model calls.
+- Removed ambiguous extra human prompt, made actual user objective prominent, tightened specialist native tool instructions, and added bounded model-driven invalid-plan repair.
+- Purchase-planning live regression passed in 24.7799s: inventory/forecasting/restocking/insights, shared forecast ID verified, awaiting_approval, remote LangSmith LLM/tool spans received. Whole-case verification and final browser checks follow.
+- Provider-aware UI regression caught stale Gemini model text; fixed selected local model display. Seven frontend component tests now pass.
+
+## 2026-12-13T12:57:07+05:30 — M4 / 4.1-4.3 approved local provider — completed
+- Task/commit: feat(agents): integrate live local Qwen planning and tool calling
+- Implementation/files: AGENTS.md, .env.example, backend/requirements.txt, backend/app/agents/context.py, backend/app/agents/provider.py, backend/app/config.py, backend/app/workflows/graph.py, backend/app/workflows/state.py, backend/app/routes/api.py, backend/tests/conftest.py, backend/tests/test_providers.py, backend/tests/test_api.py, frontend/src/types.ts, frontend/src/Layout.tsx, frontend/src/pages/Workspace.tsx, frontend/src/pages/Agents.tsx, frontend/tests/ui.test.tsx, scripts/check_live.py, scripts/e2e_server.py, scripts/commit_activity.py
+- Verification: 48 backend tests passed; seven UI component tests, lint and production build passed. Actual Qwen purchase workflow succeeded with shared forecast reuse and received LangSmith model/tool spans. Gemini retained; full objective set and browser verification are in progress.
+- Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.

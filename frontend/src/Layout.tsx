@@ -135,7 +135,9 @@ export default function Layout() {
             <Badge tone={config?.agent_mode === "live" ? "green" : "amber"}>
               <i className="dot" />
               {config?.agent_mode === "live"
-                ? "Gemini configured"
+                ? config?.llm_provider === "ollama"
+                  ? "Local Qwen ? Live mode"
+                  : "Gemini ? Live mode"
                 : "Fallback mode"}
             </Badge>
             <a

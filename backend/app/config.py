@@ -17,6 +17,10 @@ class Settings(BaseSettings):
 
     database_url: str = "sqlite:///./inventory.db"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    llm_provider: Literal["gemini", "ollama"] = "gemini"
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen3:4b-instruct-2507-q4_K_M"
+    ollama_num_ctx: int = Field(default=8192, ge=2048, le=32768)
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.5-flash-lite"
     agent_mode: Literal["auto", "live", "fallback"] = "auto"
@@ -31,6 +35,18 @@ class Settings(BaseSettings):
     langsmith_agent_id: str = ""
     langsmith_agent_environment: str = ""
     app_access_token: str = ""
+
+    @property
+    def llm_model(self) -> str:
+        return self.ollama_model if self.llm_provider == "ollama" else self.gemini_model
+
+    @property
+    def provider_configured(self) -> bool:
+        return (
+            bool(self.ollama_model and self.ollama_base_url)
+            if self.llm_provider == "ollama"
+            else bool(self.gemini_api_key)
+        )
 
     @property
     def resolved_database_url(self) -> str:

@@ -136,3 +136,17 @@ Local implementation handover: eight milestones documented, real screenshots and
   strict-live routes, tools, shared state, multi-agent results, LangSmith model spans and UI.
 
 - Verified M8 / 8.2 walkthrough and inference investigation: docs: explain project workflows and investigate free live inference options. Evidence: Verified walkthrough local references and eleven page sections. Gemini discovery succeeds but two direct REST models return project-level 403. Existing Ollama/Qwen passed isolated structured routing (15.52s) and tool-call (2.86s) probes; cold request timed out. No application provider switch, billing change or live graph success claimed. Awaiting approval.
+
+## Approved local Qwen implementation (2026-12-13)
+
+- User approved Ollama/Qwen. Added selectable provider factory while retaining Gemini.
+- Root local configuration now requests strict live Ollama; no cloud billing enabled.
+- Complete live inventory workflow succeeded with real Qwen routing/tool calls and
+  received LangSmith model spans; full six-role verification is in progress.
+- Bounded model-context summaries preserve full tool outputs in shared state. Native
+  routing schemas constrain permissions and explicit scope; invalid plans are repaired
+  through bounded additional model calls, never deterministic fallback in live mode.
+- Existing suite plus provider/context tests: 46 backend tests passed. Frontend build,
+  six component tests and ESLint passed; provider-specific UI regression follows.
+
+- Verified M4 / 4.1-4.3 approved local provider: feat(agents): integrate live local Qwen planning and tool calling. Evidence: 48 backend tests passed; seven UI component tests, lint and production build passed. Actual Qwen purchase workflow succeeded with shared forecast reuse and received LangSmith model/tool spans. Gemini retained; full objective set and browser verification are in progress.

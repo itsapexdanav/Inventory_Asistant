@@ -40,7 +40,11 @@ export function RunDetails({ id }: { id: string }) {
             <Badge tone={run.data.mode === "live" ? "green" : "amber"}>
               {run.data.mode}
             </Badge>
-            <span>Run {id.slice(0, 8)}</span>
+            <span>
+              {run.data.state.llm_provider &&
+                `${run.data.state.llm_provider} ? ${run.data.state.llm_model} ? `}
+              Run {id.slice(0, 8)}
+            </span>
             {run.data.status === "awaiting_approval" && (
               <Link to="/restocking">Review purchase drafts →</Link>
             )}

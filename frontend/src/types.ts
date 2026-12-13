@@ -75,6 +75,8 @@ export type Run = {
   mode: string;
   created_at: string;
   state: {
+    llm_provider?: string;
+    llm_model?: string;
     completed_agents?: string[];
     tool_results?: Record<string, unknown>;
     final_response?: string;
@@ -97,6 +99,9 @@ export type AgentEvent = {
 export type Config = {
   app_name: string;
   agent_mode: string;
+  llm_provider?: string;
+  llm_model?: string;
+  llm_configured?: boolean;
   gemini_configured: boolean;
   gemini_model: string;
   langsmith_tracing: boolean;

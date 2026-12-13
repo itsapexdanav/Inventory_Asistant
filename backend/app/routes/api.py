@@ -105,8 +105,11 @@ def config_status():
         "currency": "INR",
         "agent_mode": "live"
         if settings.agent_mode == "live"
-        or (settings.gemini_api_key and settings.agent_mode == "auto")
+        or (settings.provider_configured and settings.agent_mode == "auto")
         else "fallback",
+        "llm_provider": settings.llm_provider,
+        "llm_model": settings.llm_model,
+        "llm_configured": settings.provider_configured,
         "gemini_configured": bool(settings.gemini_api_key),
         "gemini_model": settings.gemini_model,
         "langsmith_tracing": settings.langsmith_tracing,
@@ -119,18 +122,30 @@ def config_status():
 
 @router.post("/system/llm-check")
 def llm_check():
-    if not settings.gemini_api_key:
+    from backend.app.agents.provider import create_provider, provider_error_summary
+
+    if not settings.provider_configured:
         return {
             "connected": False,
-            "message": "Configure GEMINI_API_KEY in root .env and restart backend.",
+            "provider": settings.llm_provider,
+            "message": "Configure the selected provider in root .env and restart the backend.",
         }
-    from backend.app.agents.provider import GeminiProvider, provider_error_summary
-
     try:
-        response = GeminiProvider().model.invoke("Reply with OK only. This is a connectivity test.")
-        return {"connected": bool(response.content), "message": "Gemini responded successfully."}
+        response = create_provider().model.invoke(
+            "Reply with OK only. This is a connectivity test."
+        )
+        return {
+            "connected": bool(response.content),
+            "provider": settings.llm_provider,
+            "model": settings.llm_model,
+            "message": f"{settings.llm_provider} responded successfully.",
+        }
     except Exception as error:
-        return {"connected": False, "message": provider_error_summary(error)}
+        return {
+            "connected": False,
+            "provider": settings.llm_provider,
+            "message": provider_error_summary(error),
+        }
 
 
 @router.get("/catalog")

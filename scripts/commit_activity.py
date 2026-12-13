@@ -12,7 +12,7 @@ if result.returncode:
     raise SystemExit(result.stdout + result.stderr)
 with (ROOT / "DEVELOPMENT_LOG.md").open("a", encoding="utf-8") as f:
     f.write(
-        f"\n## {datetime.now(ZoneInfo('Asia/Kolkata')).isoformat(timespec='seconds')} — {activity} — completed\n- Task/commit: {message}\n- Implementation/files: {', '.join(paths)}\n- Verification: {evidence}\n- Next: following numbered activity; external live verification remains pending until credentials.\n"
+        f"\n## {datetime.now(ZoneInfo('Asia/Kolkata')).isoformat(timespec='seconds')} — {activity} — completed\n- Task/commit: {message}\n- Implementation/files: {', '.join(paths)}\n- Verification: {evidence}\n- Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.\n"
     )
 with (ROOT / "PROJECT_PLAN.md").open("a", encoding="utf-8") as f:
     f.write(f"\n- Verified {activity}: {message}. Evidence: {evidence}\n")

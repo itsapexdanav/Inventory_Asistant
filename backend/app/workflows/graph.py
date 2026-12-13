@@ -11,7 +11,7 @@ from langgraph.graph import END, START, StateGraph
 from sqlalchemy import select
 
 from backend.app.agents.definitions import DEFINITIONS
-from backend.app.agents.provider import GeminiProvider, LiveModeError, provider_error_summary
+from backend.app.agents.provider import LiveModeError, create_provider, provider_error_summary
 from backend.app.config import settings
 from backend.app.database import SessionLocal
 from backend.app.models.entities import AgentEvent, AgentRun, ChatMessage, Product
@@ -83,6 +83,12 @@ def validate_next(agent, state):
         raise ValueError("Restocking needs inventory and forecast results")
     if agent == "insights" and not state["completed_agents"]:
         raise ValueError("Insights needs a completed specialist")
+    if (
+        agent == "insights"
+        and state.get("execution_plan")
+        and not (set(state["execution_plan"]) - {"insights"}).issubset(state["completed_agents"])
+    ):
+        raise ValueError("Insights requires all planned business specialists to complete")
     if agent in state["completed_agents"]:
         raise ValueError("Repeated completed agent rejected")
     if agent == "finish" and not state["completed_agents"]:
@@ -132,7 +138,18 @@ def build_graph(db, provider=None):
                         raise ValueError("Cannot change requested product scope")
                     state["product_id"] = decision.product_id
                 # Explicit horizon is established by the request; the model cannot silently override it.
-                state["execution_plan"] = decision.execution_plan
+                plan = state["execution_plan"] or decision.execution_plan
+                if not plan or len(plan) != len(set(plan)):
+                    raise ValueError("A nonempty nonrepeating execution plan is required")
+                if "restocking" in plan and not {"inventory", "forecasting"}.issubset(plan):
+                    raise ValueError("Purchasing plan lacks required specialists")
+                if decision.next_agent == "finish" and not set(plan).issubset(
+                    state["completed_agents"]
+                ):
+                    raise ValueError("Cannot finish before planned specialists complete")
+                if decision.next_agent != "finish" and decision.next_agent not in plan:
+                    raise ValueError("Selected agent is outside the execution plan")
+                state["execution_plan"] = plan
                 state["current_agent"] = decision.next_agent
                 emit(state["run_id"], "supervisor", "routing", decision.action_summary, started)
                 return state
@@ -286,7 +303,7 @@ def execute_run(run_id, provider_override=None):
         mode = (
             "live"
             if settings.agent_mode == "live"
-            or (settings.agent_mode == "auto" and settings.gemini_api_key)
+            or (settings.agent_mode == "auto" and settings.provider_configured)
             else "fallback"
         )
         initial = run.state
@@ -339,13 +356,17 @@ def execute_run(run_id, provider_override=None):
             product_id=pid,
             horizon=horizon,
             mode=mode,
+            llm_provider=settings.llm_provider,
+            llm_model=settings.llm_model,
             execution_plan=[],
             completed_agents=[],
             current_agent="supervisor",
             tool_results={},
             warnings=[]
             if mode == "live"
-            else ["Deterministic fallback: Gemini is not configured or fallback was selected."],
+            else [
+                "Deterministic fallback: the provider is not configured or fallback was selected."
+            ],
             errors=[],
             iteration_count=0,
             retry_count=0,
@@ -354,16 +375,16 @@ def execute_run(run_id, provider_override=None):
         )
         try:
             try:
-                if mode == "live" and not settings.gemini_api_key and not provider_override:
+                if mode == "live" and not settings.provider_configured and not provider_override:
                     raise LiveModeError("Live mode requires GEMINI_API_KEY in the root .env.")
-                provider = provider_override or (GeminiProvider() if mode == "live" else None)
+                provider = provider_override or (create_provider() if mode == "live" else None)
             except Exception as error:
                 if settings.agent_mode == "live":
                     raise LiveModeError(provider_error_summary(error)) from None
                 provider = None
                 state["mode"] = "fallback"
                 state["warnings"].append(
-                    "Gemini initialization failed; deterministic fallback is active."
+                    "Provider initialization failed; deterministic fallback is active."
                 )
             graph = build_graph(db, provider)
             state = graph.invoke(
@@ -373,7 +394,12 @@ def execute_run(run_id, provider_override=None):
                     "run_name": "Inventory Assistant workflow",
                     "run_id": UUID(run_id),
                     "tags": [mode, "inventory-assistant"],
-                    "metadata": {"workflow_run_id": run_id, "session_id": run.session_id},
+                    "metadata": {
+                        "workflow_run_id": run_id,
+                        "session_id": run.session_id,
+                        "llm_provider": settings.llm_provider,
+                        "llm_model": settings.llm_model,
+                    },
                 },
             )
             if not state["final_response"]:
