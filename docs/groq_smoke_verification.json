@@ -1,0 +1,58 @@
+{
+  "recorded_at_utc": "2026-12-13T13:53:49.974811+00:00",
+  "llm_provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "request_limit": 4,
+  "runs": [
+    {
+      "run_id": "6d1a34f7-0310-4d5b-8dc8-eaac2a4f905e",
+      "case": "focused_inventory",
+      "mode": "live",
+      "status": "completed",
+      "execution_plan": [
+        "inventory",
+        "insights"
+      ],
+      "execution_path": [
+        "inventory",
+        "insights"
+      ],
+      "tool_calls": [
+        "get_low_stock_products",
+        "build_business_report"
+      ],
+      "fallback_event_count": 0,
+      "duration_seconds": 40.8342,
+      "passed": true,
+      "trace_received": true,
+      "remote_llm_names": [
+        "ChatGroq"
+      ],
+      "remote_llm_call_count": 4,
+      "remote_llm_error_count": 0,
+      "remote_tool_names": [
+        "build_business_report",
+        "get_low_stock_products"
+      ],
+      "remote_node_names": [
+        "insights",
+        "inventory",
+        "supervisor"
+      ],
+      "trace_url": "https://smith.langchain.com/o/3fc2e5e1-52c2-4fe0-9276-93ed77418968/projects/p/00971b77-67f1-41e1-a342-ee4d21bac778/trace/6d1a34f7-0310-4d5b-8dc8-eaac2a4f905e/run/6d1a34f7-0310-4d5b-8dc8-eaac2a4f905e"
+    }
+  ],
+  "covered_roles": [
+    "insights",
+    "inventory",
+    "supervisor"
+  ],
+  "limitations": [
+    "One focused stock workflow only to conserve free quota. All six Groq agent roles and public hosting were not live-benchmarked."
+  ],
+  "request_attempts": 4,
+  "input_tokens": 3995,
+  "output_tokens": 213,
+  "langsmith_delivery_verified": true,
+  "live_llm_verified": true
+}

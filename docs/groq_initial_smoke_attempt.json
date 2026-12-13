@@ -1,0 +1,31 @@
+{
+  "recorded_at_utc": "2026-12-13T13:48:53.457071+00:00",
+  "llm_provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "request_limit": 6,
+  "runs": [
+    {
+      "run_id": "3ddb60b9-e3eb-4c4d-9b3c-ee064c857206",
+      "case": "focused_inventory",
+      "mode": "live",
+      "status": "failed",
+      "execution_plan": [],
+      "execution_path": [],
+      "tool_calls": [],
+      "fallback_event_count": 0,
+      "duration_seconds": 20.4637,
+      "passed": false
+    }
+  ],
+  "covered_roles": [
+    "inventory",
+    "supervisor"
+  ],
+  "limitations": [
+    "One focused stock workflow only to conserve free quota. All six Groq agent roles and public hosting were not live-benchmarked."
+  ],
+  "request_attempts": 2,
+  "input_tokens": 896,
+  "output_tokens": 96,
+  "live_llm_verified": false
+}

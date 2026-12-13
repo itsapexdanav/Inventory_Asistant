@@ -99,6 +99,10 @@ def main():
     parser.add_argument("--trace", action="store_true")
     parser.add_argument("--case", choices=[name for name, _, _ in CASES])
     args = parser.parse_args()
+    if settings.llm_provider == "groq" and settings.agent_mode != "fallback" and not args.case:
+        raise SystemExit(
+            "Full Groq live benchmark is disabled to conserve quota. Use python -m scripts.verify_groq_smoke --confirm-live for one capped workflow."
+        )
     expected_mode = "live" if settings.agent_mode == "live" else "fallback"
     if expected_mode == "fallback" and settings.agent_mode != "fallback":
         raise SystemExit("Choose AGENT_MODE=fallback or live explicitly before verification.")

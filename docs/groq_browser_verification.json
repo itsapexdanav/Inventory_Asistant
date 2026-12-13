@@ -1,0 +1,12 @@
+{
+  "recorded_at_utc": "2026-12-13T13:55:26.510Z",
+  "passed": true,
+  "run_id": "6d1a34f7-0310-4d5b-8dc8-eaac2a4f905e",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "mode": "live",
+  "additional_inference_calls": 0,
+  "unexpected_posts": [],
+  "page_errors": [],
+  "theme_and_mobile_checked": true
+}

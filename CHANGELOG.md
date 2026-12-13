@@ -51,3 +51,6 @@ Milestone entries were consolidated during verification. Live service connectivi
 - Added zero automatic provider/route-repair retries, process-local request pacing, per-workflow request cap, output cap and no returned reasoning. Strict live errors never become silent fallback.
 - Updated UI provider status, Docker selection, Render free-plan template and backend-only env placeholders. Existing database records, six roles, numerical tools, LangSmith, fallback and optional Qwen/Gemini are preserved.
 - Offline verification: 53 backend and eight frontend tests passed, lint and production build passed. Live Groq smoke remains pending; no full live benchmark was run.
+
+- Corrected Groq zero-argument tool schemas after the first real attempt was rejected for an extra horizon argument; preserved strict validation rather than stripping arguments. Completed-plan closure now avoids a redundant API call.
+- Final verification: 54 Linux tests passed; eight UI tests/build/lint passed; live Groq stock workflow completed with four real LangSmith LLM spans and no fallback. Six total inference requests including the initial failed attempt; 5,200 reported tokens. Read-only Docker browser proof added with zero extra calls.

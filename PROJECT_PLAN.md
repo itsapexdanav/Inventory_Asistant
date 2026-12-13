@@ -193,3 +193,9 @@ Final running application: native local Qwen in strict live mode, LangSmith enab
 - M8 / 8.1-8.2: update Docker/Render/env/docs, rebuild runtime, preserve databases, verify real trace and browser status without further inference; no automatic push or paid service.
 
 - Verified M4 / 4.1 and M6 / 6.4 Groq provider migration: feat(agents): switch active LLM to quota-conscious Groq provider. Evidence: 53 offline backend tests and eight frontend tests passed; lint and production build passed; native Groq wire protocol and strict 429/no-retry behavior verified using mocked HTTP only. Docker build and capped live smoke continue.
+
+- Groq M4 / 4.1 and M6 / 6.4 complete: active cloud provider, generic status UI, native tool schemas and strict no-retry/no-fallback behavior.
+- Groq M7 / 7.3 complete: 54 Linux tests, eight UI tests, lint/build, one corrected live inventory/insights workflow and real LangSmith trace proof; six total inference requests including initial validation failure. No broader Groq live-role benchmark was claimed.
+- Groq M8 / 8.1-8.2: rebuilt healthy Docker images, restarted native backend, cloud template updated and Groq setup/evidence documentation prepared. No push or paid service; user must configure hosting secrets, persistent DB and exact CORS when choosing to deploy.
+
+- Verified M7 / 7.3 Groq schema correction and capped live proof: fix(agents): constrain Groq tool arguments and avoid redundant inference. Evidence: 54 Linux backend tests passed; corrected live inventory/insights run completed in 40.8342s with four real ChatGroq spans, zero LLM errors/fallback. Initial invalid tool argument was rejected honestly. Six total test requests; read-only Docker browser passed with zero extra inference.

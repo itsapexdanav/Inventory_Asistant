@@ -114,6 +114,8 @@ def test_groq_structured_routing_and_native_tools_use_correct_wire_protocol(groq
     assert requests[1]["tools"][0]["function"]["name"] == "stock_check"
     assert all(r["include_reasoning"] is False and r["max_tokens"] == 512 for r in requests)
     assert provider.model.max_retries == 0 and provider.budget.calls == 2
+    assert requests[1]["tools"][0]["function"]["parameters"]["additionalProperties"] is False
+    assert provider.budget.input_tokens == 20 and provider.budget.output_tokens == 10
 
 
 def test_groq_budget_blocks_before_another_http_request(groq_factory):
@@ -170,3 +172,20 @@ def test_groq_missing_key_cannot_select_another_provider(monkeypatch):
     assert not settings.provider_configured
     with pytest.raises(LiveModeError, match="GROQ_API_KEY"):
         create_provider()
+
+
+def test_groq_completed_validated_plan_closes_without_another_request(groq_factory):
+    def handler(request):
+        raise AssertionError("Completed-plan closure must not use inference")
+
+    provider = groq_factory(handler)
+    decision = provider.route(
+        {
+            "execution_plan": ["inventory", "insights"],
+            "completed_agents": ["inventory", "insights"],
+            "product_id": 2,
+            "horizon": 7,
+        },
+        [],
+    )
+    assert decision.next_agent == "finish" and provider.budget.calls == 0

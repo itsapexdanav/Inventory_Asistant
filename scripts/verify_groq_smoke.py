@@ -27,6 +27,7 @@ def main():
         "--confirm-live", action="store_true", help="Explicitly spend up to six inference requests"
     )
     parser.add_argument("--product-id", type=int, default=2)
+    parser.add_argument("--request-limit", type=int, choices=range(1, 7), default=6)
     parser.add_argument("--output", type=Path, default=Path("runtime/groq_smoke_verification.json"))
     args = parser.parse_args()
     if not args.confirm_live:
@@ -34,7 +35,7 @@ def main():
     if settings.llm_provider != "groq" or settings.agent_mode != "live":
         raise SystemExit("Requires LLM_PROVIDER=groq and AGENT_MODE=live.")
     provider = create_provider()
-    provider.budget.limit = min(6, settings.groq_max_calls_per_workflow)
+    provider.budget.limit = min(args.request_limit, settings.groq_max_calls_per_workflow)
     report = {
         "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
         "llm_provider": "groq",
