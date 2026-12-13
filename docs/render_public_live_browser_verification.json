@@ -1,0 +1,11 @@
+{
+  "recorded_at_utc": "2026-12-13T14:57:26.955Z",
+  "passed": true,
+  "base_url": "https://inventory-assistant-e55b.onrender.com",
+  "public_access_without_token": true,
+  "all_eleven_routes": true,
+  "groq_inference_requests": 0,
+  "page_errors": [],
+  "blocked_posts": [],
+  "duration_seconds": 30.989
+}

@@ -221,3 +221,7 @@ Final running application: native local Qwen in strict live mode, LangSmith enab
 - User explicitly authorized public access for sharing. Remove app token requirement/UI/config while keeping private provider keys, existing rate/quota controls, six agents and human approval. Anonymous production GET/POST regression and clean-browser public checks required before handover.
 
 - Verified M8 / 8.2 owner-requested open demo access: feat(demo): remove deployment-token requirement for public access. Evidence: 56 backend and eight frontend tests passed; production anonymous reads and writes verified in isolation; lint/production build passed; provider secrets, rate/size limits, Groq budgets and human approval preserved. Public redeployment and clean-browser proof follow.
+
+- Open-access update complete:9d14366 live on existing Render URL; clean-browser and anonymous API checks passed, no token field/config remains. Provider keys and rate/quota/approval controls retained. Zero inference calls added.
+
+- Verified M8 / 8.2 anonymous public demo verified: docs(demo): record verified token-free public access. Evidence: Live anonymous API reads return200; token environment absent; fresh browser passed all11 pages/mobile in31.2s with no token form and zero inference calls; private provider secrets/env paths protected.

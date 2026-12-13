@@ -1,0 +1,29 @@
+{
+  "service_id": "srv-dcfaoputlv9c73cv0iq0",
+  "url": "https://inventory-assistant-e55b.onrender.com",
+  "deploy_id": "dep-dcfb32o473hc73a2gbog",
+  "source_commit": "9d143664fce515c51bd9a6ad2bb7c097376471da",
+  "token_environment_removed": true,
+  "status": "build_in_progress",
+  "groq_inference_calls": 0,
+  "latest": {
+    "id": "dep-dcfb32o473hc73a2gbog",
+    "status": "live",
+    "createdAt": "2026-12-13T14:54:03.539904Z",
+    "updatedAt": "2026-12-13T14:55:20.217535Z",
+    "finishedAt": "2026-12-13T14:55:20.217372Z"
+  },
+  "verified_at_utc": "2026-12-13T14:57:09.403303+00:00",
+  "anonymous_api_checks": {
+    "/api/v1/health": 200,
+    "/api/v1/config": 200,
+    "/api/v1/products": 200,
+    "/api/v1/agents/definitions": 200,
+    "/api/v1/assistant/sessions": 200,
+    "/api/v1/reports/inventory/csv": 200,
+    "/.env": 404,
+    "/.env.render": 404
+  },
+  "access_token_environment_absent": true,
+  "provider_credentials_not_exposed": true
+}

@@ -128,3 +128,15 @@ environment variable are removed. Earlier protected-deployment JSON/screenshots
 remain historical evidence; current anonymous checks are recorded separately.
 Anonymous users can also mutate demo data and spend the shared Groq quota. No
 provider secret is exposed, and strict live mode/rate limits/human approvals stay.
+
+Open access was deployed on commit `9d14366`. A fresh browser with no credentials
+passed all eleven pages and theme/mobile checks in 31.2 seconds; the token field
+was absent. Anonymous config/products/agent definitions/chat sessions/CSV reads
+returned 200. The Render token variable is absent; provider secrets and private
+env-file paths remain protected. No inference requests were made during checks.
+
+- [Anonymous public API evidence](render_public_access_verification.json)
+- [Fresh-browser anonymous evidence](render_public_live_browser_verification.json)
+- [Settings without the token form](screenshots/render-public-live-01-settings.png)
+- [Open public overview](screenshots/render-public-live-02-overview.png)
+- [Open public mobile view](screenshots/render-public-live-03-mobile.png)

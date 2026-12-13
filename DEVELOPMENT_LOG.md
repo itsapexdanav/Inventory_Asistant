@@ -405,3 +405,15 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: .env.example, backend/app/config.py, backend/app/main.py, backend/tests/test_api.py, backend/tests/test_render.py, frontend/src/Layout.tsx, frontend/src/api.ts, frontend/src/pages/Workspace.tsx, frontend/e2e-render/render.spec.ts, render.yaml, scripts/e2e_server.py, scripts/verify_docker.py, docs/API_REFERENCE.md, docs/PROJECT_WALKTHROUGH.md, docs/RENDER_DEPLOYMENT.md, docs/DEPLOYMENT.md, docs/GROQ_SETUP.md, README.md, CHANGELOG.md
 - Verification: 56 backend and eight frontend tests passed; production anonymous reads and writes verified in isolation; lint/production build passed; provider secrets, rate/size limits, Groq budgets and human approval preserved. Public redeployment and clean-browser proof follow.
 - Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.
+
+- Verified 56 backend tests (35.61 s), eight frontend tests, Ruff/ESLint and production build after access removal. Added anonymous production POST proof in the isolated suite and reran eight focused API/Render checks successfully.
+- Committed/pushed 9d14366 as the requested deployment update; deleted APP_ACCESS_TOKEN from Render service configuration and triggered dep-dcfb32o473hc73a2gbog. Existing private provider keys and PostgreSQL remain; rollout monitoring underway.
+
+- Open-access Render deployment reached live on9d14366. Anonymous health/config/products/definitions/sessions/CSV all returned200; env-file paths remain404; Render APP_ACCESS_TOKEN is absent and no provider credential appeared in public responses.
+- Fresh browser with no credentials passed all eleven pages and dark/mobile checks in31.2s (33.5s runner); token UI absent, all POST requests blocked, zero Groq calls. Saved actual public screenshots and evidence; database contents were not modified by verification.
+
+## 2026-12-13T20:28:25+05:30 — M8 / 8.2 anonymous public demo verified — completed
+- Task/commit: docs(demo): record verified token-free public access
+- Implementation/files: docs/RENDER_DEPLOYMENT.md, docs/render_resources.json, docs/render_public_access_verification.json, docs/render_public_live_browser_verification.json, docs/screenshots/render-public-live-01-settings.png, docs/screenshots/render-public-live-02-overview.png, docs/screenshots/render-public-live-03-mobile.png, CHANGELOG.md
+- Verification: Live anonymous API reads return200; token environment absent; fresh browser passed all11 pages/mobile in31.2s with no token form and zero inference calls; private provider secrets/env paths protected.
+- Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.

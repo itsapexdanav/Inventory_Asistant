@@ -19,11 +19,20 @@
     "url": "https://inventory-assistant-e55b.onrender.com",
     "plan": "free",
     "region": "singapore",
-    "deploy_id": "dep-dcfaoq6tlv9c73cv0kh0",
+    "deploy_id": "dep-dcfb32o473hc73a2gbog",
     "dashboard_url": "https://dashboard.render.com/web/srv-dcfaoputlv9c73cv0iq0"
   },
-  "source_commit": "7893a29",
+  "source_commit": "9d143664fce515c51bd9a6ad2bb7c097376471da",
   "deployment": {
+    "id": "dep-dcfb32o473hc73a2gbog",
+    "status": "live",
+    "createdAt": "2026-12-13T14:54:03.539904Z",
+    "updatedAt": "2026-12-13T14:55:20.217535Z",
+    "finishedAt": "2026-12-13T14:55:20.217372Z"
+  },
+  "public_verified": true,
+  "verified_at_utc": "2026-12-13T14:38:14.093106+00:00",
+  "initial_deployment": {
     "id": "dep-dcfaoq6tlv9c73cv0kh0",
     "status": "live",
     "createdAt": "2026-12-13T14:32:08.858236Z",
@@ -31,6 +40,5 @@
     "finishedAt": "2026-12-13T14:34:30.344722Z",
     "commit_id": "7893a29fa3ac7993dc6667ab7f1c3c99023bc776"
   },
-  "public_verified": true,
-  "verified_at_utc": "2026-12-13T14:38:14.093106+00:00"
+  "access_mode": "open public demo; no app token"
 }

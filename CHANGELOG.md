@@ -69,3 +69,5 @@ Milestone entries were consolidated during verification. Live service connectivi
 ## Open public demo (2026-12-13)
 - Removed deployment-token middleware, production token requirement, Settings token form, browser authorization-header handling and Blueprint token generation at the owner request.
 - Public visitors can read/edit demo data and run AI workflows; provider keys, API request/size limits, Groq pacing/budgets and human purchase approval remain.
+
+- Verified the live open-access deployment from an anonymous browser: all eleven pages, CSV/API reads and mobile theme passed; token environment/UI removed, credentials remain private, no additional Groq calls.
