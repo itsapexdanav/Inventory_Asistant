@@ -14,7 +14,7 @@ Three different things work together:
 
 A prediction on a chart comes from a numerical forecasting algorithm, not from a language model guessing a number.
 
-**Current status:** the existing app works in explicitly labelled fallback mode. Gemini model discovery succeeds, but the configured project's inference requests return HTTP 403 because its free tier is unavailable. LangSmith graph/tool trace delivery has been verified. Live Gemini supervisor intelligence has not been verified. An isolated test of another provider is not the same as a fully integrated live application.
+**Current status:** local Ollama/Qwen is integrated and verified in strict live mode. Four actual objectives exercised all six roles, different paths and shared forecast reuse. LangSmith received actual Qwen model calls and tool spans. Gemini remains selectable but its previous project still returns HTTP 403 (free tier unavailable). Fallback remains available explicitly; its deterministic behavior must not be called live intelligence.
 
 ## 2. The main building blocks
 
@@ -186,7 +186,7 @@ Use: `Prepare a purchasing plan for Wireless Mouse for 7 days.`
 1. [Assistant.tsx](../frontend/src/pages/Assistant.tsx) sends the question and session ID through the shared [API client](../frontend/src/api.ts).
 2. [api.py:enqueue](../backend/app/routes/api.py) validates references, persists a queued `AgentRun`, and submits work to the bounded local thread queue.
 3. [graph.py:execute_run](../backend/app/workflows/graph.py) loads the query, product, horizon and recent session messages into `WorkflowState`.
-4. `build_graph()` runs the supervisor. In live mode, `GeminiProvider.route()` requests a structured decision from the LLM. In fallback, `fallback_plan()` supplies an explicitly labelled deterministic plan.
+4. `build_graph()` runs the supervisor. In live mode, the selected provider requests a structured decision from the LLM. Local `OllamaProvider.route()` first obtains an LLM-generated plan, then the shared routing protocol asks the model to choose an eligible next specialist. In fallback, `fallback_plan()` supplies an explicitly labelled deterministic plan.
 5. Conditional graph edges invoke the selected specialist. Live specialists call `select_tools()`; returned real tool calls must pass that role's allowlist.
 6. Inventory returns observed records. Forecasting evaluates actual numerical models and persists a forecast. Their outputs enter `state['tool_results']`.
 7. Restocking requires completed inventory and forecasting agents. It reuses the matching persisted forecast and calculates a pending draft. The verifier checks that the recommendation references the preceding forecast ID.
@@ -231,7 +231,7 @@ This is a hand-calculated teaching example, not a fabricated database result. [c
 | `auto` | Attempts live when configured; failures can switch visibly to fallback. | Convenience/recovery; inspect each run's actual mode |
 | `live` | Requires working inference; provider/route/tool-protocol errors fail clearly instead of switching to fallback. | Genuine AI only when the run succeeds with actual LLM/tool spans |
 
-A real local model also qualifies as live LLM inference if integrated and verified. Local execution is different from deterministic fallback. However, a provider change requires approval, implementation and full graph validation; having a model installed is not sufficient.
+A real local model also qualifies as live LLM inference if integrated and verified. Local execution is different from deterministic fallback. The approved Ollama/Qwen integration has now passed full graph validation; the earlier installed-model probes alone were not sufficient.
 
 ## 9. LangSmith and proof for your examination
 
@@ -260,3 +260,9 @@ For a short demo: show the mode badge; search inventory; preview an invalid CSV;
 Tests are in [backend/tests](../backend/tests), [frontend/tests](../frontend/tests) and [frontend/e2e/exam.spec.ts](../frontend/e2e/exam.spec.ts). The backend suite covers numerical correctness, import safety, agent routing/allowlists and strict-live failure. Browser tests use an isolated database and disable real credentials/tracing.
 
 Known practical limits: one backend process, a two-thread/four-admission local queue, no durable job resume, broad agent forecasting/purchasing limited to five lowest-stock products, fixed-unit safety stock, and forecast snapshots that can become stale after record edits. See [TESTING.md](TESTING.md), [AGENT_DESIGN.md](AGENT_DESIGN.md) and [VIVA_GUIDE.md](VIVA_GUIDE.md) for more detail.
+
+## 11. Local live demonstration now available
+
+Root `.env` selects LLM_PROVIDER=ollama and AGENT_MODE=live. Settings identifies local Qwen and no cloud key is required for inference. See [ollama_live_verification.json](ollama_live_verification.json) for actual model-call counts, timings and trace URLs. Local planning and next-agent selection are separate model calls; eligible next choices obey dependencies, while full numerical outputs remain in shared state and bounded summaries enter the model context. Invalid plans have bounded model-driven repair; strict mode never substitutes a keyword plan.
+
+On this machine the four verified runs took approximately 27 seconds (inventory), 112 seconds (forecast with extra context agents), 37 seconds (purchasing) and 13 seconds (data). These are measured examples, not latency guarantees. Keep Ollama running, allow cold-load time, and avoid concurrent model generation and browser tests during the demonstration. Fallback mode is the offline deterministic backup; local Qwen itself is genuine LLM inference.

@@ -1,0 +1,215 @@
+{
+  "recorded_at_utc": "2026-12-13T07:24:37.357675+00:00",
+  "execution_mode": "live",
+  "llm_provider": "ollama",
+  "llm_model": "qwen3:4b-instruct-2507-q4_K_M",
+  "live_llm_verified": true,
+  "live_gemini_verified": false,
+  "langsmith_delivery_verified": true,
+  "runs": [
+    {
+      "case": "inventory",
+      "run_id": "0c4b7a32-792d-402c-9e96-401381e56db1",
+      "mode": "live",
+      "status": "completed",
+      "completed_agents": [
+        "insights",
+        "inventory"
+      ],
+      "tool_calls": [
+        "get_low_stock_products",
+        "build_business_report"
+      ],
+      "event_count": 10,
+      "duration_seconds": 27.2456,
+      "shared_forecast_verified": null,
+      "passed": true,
+      "trace_received": true,
+      "remote_llm_names": [
+        "ChatOllama"
+      ],
+      "remote_llm_call_count": 6,
+      "remote_llm_error_count": 0,
+      "remote_tool_names": [
+        "build_business_report",
+        "get_low_stock_products"
+      ],
+      "remote_node_names": [
+        "insights",
+        "inventory",
+        "supervisor"
+      ],
+      "trace_url": "https://smith.langchain.com/o/3fc2e5e1-52c2-4fe0-9276-93ed77418968/projects/p/00971b77-67f1-41e1-a342-ee4d21bac778/trace/0c4b7a32-792d-402c-9e96-401381e56db1/run/0c4b7a32-792d-402c-9e96-401381e56db1",
+      "execution_plan": [
+        "inventory",
+        "insights"
+      ],
+      "execution_path": [
+        "inventory",
+        "insights"
+      ]
+    },
+    {
+      "case": "forecast",
+      "run_id": "090b9d85-4c7a-4292-84ff-0a203370d121",
+      "mode": "live",
+      "status": "completed",
+      "completed_agents": [
+        "data",
+        "forecasting",
+        "insights",
+        "inventory"
+      ],
+      "tool_calls": [
+        "inspect_dataset",
+        "forecast_demand",
+        "get_product_details",
+        "build_business_report"
+      ],
+      "event_count": 18,
+      "duration_seconds": 111.6011,
+      "shared_forecast_verified": null,
+      "passed": true,
+      "trace_received": true,
+      "remote_llm_names": [
+        "ChatOllama"
+      ],
+      "remote_llm_call_count": 10,
+      "remote_llm_error_count": 0,
+      "remote_tool_names": [
+        "build_business_report",
+        "forecast_demand",
+        "get_product_details",
+        "inspect_dataset"
+      ],
+      "remote_node_names": [
+        "data",
+        "forecasting",
+        "insights",
+        "inventory",
+        "supervisor"
+      ],
+      "trace_url": "https://smith.langchain.com/o/3fc2e5e1-52c2-4fe0-9276-93ed77418968/projects/p/00971b77-67f1-41e1-a342-ee4d21bac778/trace/090b9d85-4c7a-4292-84ff-0a203370d121/run/090b9d85-4c7a-4292-84ff-0a203370d121",
+      "execution_plan": [
+        "forecasting",
+        "inventory",
+        "data",
+        "insights"
+      ],
+      "execution_path": [
+        "data",
+        "forecasting",
+        "inventory",
+        "insights"
+      ]
+    },
+    {
+      "case": "purchasing",
+      "run_id": "4a3715bf-b974-4033-b966-70b2971c642d",
+      "mode": "live",
+      "status": "awaiting_approval",
+      "completed_agents": [
+        "forecasting",
+        "insights",
+        "inventory",
+        "restocking"
+      ],
+      "tool_calls": [
+        "get_product_details",
+        "forecast_demand",
+        "calculate_restocking",
+        "build_business_report"
+      ],
+      "event_count": 18,
+      "duration_seconds": 37.4966,
+      "shared_forecast_verified": true,
+      "passed": true,
+      "trace_received": true,
+      "remote_llm_names": [
+        "ChatOllama"
+      ],
+      "remote_llm_call_count": 10,
+      "remote_llm_error_count": 0,
+      "remote_tool_names": [
+        "build_business_report",
+        "calculate_restocking",
+        "forecast_demand",
+        "get_product_details"
+      ],
+      "remote_node_names": [
+        "forecasting",
+        "insights",
+        "inventory",
+        "restocking",
+        "supervisor"
+      ],
+      "trace_url": "https://smith.langchain.com/o/3fc2e5e1-52c2-4fe0-9276-93ed77418968/projects/p/00971b77-67f1-41e1-a342-ee4d21bac778/trace/4a3715bf-b974-4033-b966-70b2971c642d/run/4a3715bf-b974-4033-b966-70b2971c642d",
+      "execution_plan": [
+        "inventory",
+        "forecasting",
+        "restocking",
+        "insights"
+      ],
+      "execution_path": [
+        "inventory",
+        "forecasting",
+        "restocking",
+        "insights"
+      ]
+    },
+    {
+      "case": "data",
+      "run_id": "05b589b5-b06a-40af-8dd3-c1d576cbb055",
+      "mode": "live",
+      "status": "completed",
+      "completed_agents": [
+        "data",
+        "insights"
+      ],
+      "tool_calls": [
+        "inspect_dataset",
+        "inspect_imports",
+        "build_business_report"
+      ],
+      "event_count": 11,
+      "duration_seconds": 12.6095,
+      "shared_forecast_verified": null,
+      "passed": true,
+      "trace_received": true,
+      "remote_llm_names": [
+        "ChatOllama"
+      ],
+      "remote_llm_call_count": 6,
+      "remote_llm_error_count": 0,
+      "remote_tool_names": [
+        "build_business_report",
+        "inspect_dataset",
+        "inspect_imports"
+      ],
+      "remote_node_names": [
+        "data",
+        "insights",
+        "supervisor"
+      ],
+      "trace_url": "https://smith.langchain.com/o/3fc2e5e1-52c2-4fe0-9276-93ed77418968/projects/p/00971b77-67f1-41e1-a342-ee4d21bac778/trace/05b589b5-b06a-40af-8dd3-c1d576cbb055/run/05b589b5-b06a-40af-8dd3-c1d576cbb055",
+      "execution_plan": [
+        "data",
+        "insights"
+      ],
+      "execution_path": [
+        "data",
+        "insights"
+      ]
+    }
+  ],
+  "covered_roles": [
+    "data",
+    "forecasting",
+    "insights",
+    "inventory",
+    "restocking",
+    "supervisor"
+  ],
+  "limitations": [],
+  "workflow_checks_passed": true
+}

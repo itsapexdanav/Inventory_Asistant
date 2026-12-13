@@ -37,7 +37,7 @@ async def verify_remote_traces(client, report):
         report["limitations"].append("LangSmith project not found after trace flush.")
         return
     project_id = str(projects[0].id)
-    fields = ["ID", "NAME", "RUN_TYPE", "METADATA", "END_TIME", "TRACE_ID"]
+    fields = ["ID", "NAME", "RUN_TYPE", "METADATA", "END_TIME", "TRACE_ID", "ERROR"]
     for result in report["runs"]:
         remote = None
         tree = []
@@ -61,6 +61,11 @@ async def verify_remote_traces(client, report):
             remote
             and remote.end_time
             and (remote.metadata or {}).get("workflow_run_id") == result["run_id"]
+        )
+        result["remote_llm_names"] = sorted({run.name for run in tree if run.run_type == "llm"})
+        result["remote_llm_call_count"] = sum(run.run_type == "llm" for run in tree)
+        result["remote_llm_error_count"] = sum(
+            run.run_type == "llm" and bool(run.error) for run in tree
         )
         result["remote_tool_names"] = sorted({run.name for run in tree if run.run_type == "tool"})
         result["remote_node_names"] = sorted(
@@ -92,6 +97,7 @@ async def verify_remote_traces(client, report):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--trace", action="store_true")
+    parser.add_argument("--case", choices=[name for name, _, _ in CASES])
     args = parser.parse_args()
     expected_mode = "live" if settings.agent_mode == "live" else "fallback"
     if expected_mode == "fallback" and settings.agent_mode != "fallback":
@@ -99,6 +105,9 @@ def main():
     report = {
         "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
         "execution_mode": expected_mode,
+        "llm_provider": settings.llm_provider,
+        "llm_model": settings.llm_model,
+        "live_llm_verified": False,
         "live_gemini_verified": False,
         "langsmith_delivery_verified": False,
         "runs": [],
@@ -107,6 +116,8 @@ def main():
     }
     roles = set()
     for name, query, required in CASES:
+        if args.case and name != args.case:
+            continue
         with SessionLocal() as db:
             identifier = create_run(db, query, product_id=2, horizon=7)
         started = perf_counter()
@@ -136,6 +147,8 @@ def main():
                 "mode": run.mode,
                 "status": run.status,
                 "completed_agents": sorted(completed),
+                "execution_plan": run.state.get("execution_plan", []),
+                "execution_path": run.state.get("completed_agents", []),
                 "tool_calls": [e.tool for e in events if e.event_type == "tool_completed"],
                 "event_count": len(events),
                 "duration_seconds": round(perf_counter() - started, 4),
@@ -145,8 +158,13 @@ def main():
             report["runs"].append(entry)
             print(json.dumps(entry))
     report["covered_roles"] = sorted(roles)
-    report["workflow_checks_passed"] = all(r["passed"] for r in report["runs"]) and len(roles) == 6
-    report["live_gemini_verified"] = expected_mode == "live" and report["workflow_checks_passed"]
+    report["workflow_checks_passed"] = all(r["passed"] for r in report["runs"]) and (
+        bool(args.case) or len(roles) == 6
+    )
+    report["live_llm_verified"] = expected_mode == "live" and report["workflow_checks_passed"]
+    report["live_gemini_verified"] = (
+        settings.llm_provider == "gemini" and report["live_llm_verified"]
+    )
     wait_for_all_tracers()
     if args.trace:
         from langsmith import Client
@@ -157,7 +175,25 @@ def main():
         report["limitations"].append(
             "Fallback workflow evidence only. This script did not attempt Gemini inference; live supervisor reasoning is NOT verified."
         )
-    output = ROOT / "docs/service_verification.json"
+    if args.trace and expected_mode == "live":
+        report["live_llm_verified"] = (
+            report["live_llm_verified"]
+            and report["langsmith_delivery_verified"]
+            and all(
+                run.get("remote_llm_call_count", 0) > 0
+                and run.get("remote_llm_error_count", 0) == 0
+                for run in report["runs"]
+            )
+        )
+    report["live_gemini_verified"] = (
+        settings.llm_provider == "gemini" and report["live_llm_verified"]
+    )
+    destination = ROOT / ("runtime" if args.case else "docs")
+    destination.mkdir(exist_ok=True)
+    output = (
+        destination
+        / f"{settings.llm_provider}_{expected_mode}{'_' + args.case if args.case else ''}_verification.json"
+    )
     output.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(
         json.dumps(
@@ -167,6 +203,7 @@ def main():
                     "execution_mode",
                     "covered_roles",
                     "workflow_checks_passed",
+                    "live_llm_verified",
                     "live_gemini_verified",
                     "langsmith_delivery_verified",
                 ]
@@ -176,6 +213,7 @@ def main():
     return (
         0
         if report["workflow_checks_passed"]
+        and (expected_mode != "live" or report["live_llm_verified"])
         and (not args.trace or report["langsmith_delivery_verified"])
         else 1
     )

@@ -1,0 +1,15 @@
+{
+  "provider": "ollama",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "mode": "live",
+  "status": "completed",
+  "run_id": "bf1d65b9-fb17-43c8-a7e9-dfc40dc93c31",
+  "completed_agents": [
+    "inventory",
+    "insights"
+  ],
+  "no_fallback": true,
+  "actual_frontend_mode_verified": true,
+  "duration_seconds": 18.567,
+  "page_errors": []
+}

@@ -56,3 +56,10 @@ Host sleep/restart interrupts queued jobs. On startup, unfinished runs are marke
 Verify health; authenticate frontend; load/confirm synthetic data only into an empty demo DB; generate a forecast; run a live graph; verify trace delivery in your selected LangSmith project; approve a local draft; restart the service and confirm records persist. Only after these steps can a public deployment be described as verified.
 
 Service status after local credential configuration: US LangSmith authentication and received root/node/tool traces are verified. Gemini inference is blocked by HTTP 403 because this project has no eligible free tier. The user selected fallback; no billing was configured. To test live AI later, resolve project inference access yourself, set AGENT_MODE=live and restart the backend. Strict live mode fails clearly instead of substituting deterministic execution.
+
+
+## Local Qwen demonstration
+
+The verified native local setup uses Ollama on 127.0.0.1:11434 and the already installed qwen3:4b-instruct-2507-q4_K_M tag. Set LLM_PROVIDER=ollama, OLLAMA_MODEL to that exact tag, OLLAMA_NUM_CTX=8192, AGENT_MODE=live and LLM_TIMEOUT_SECONDS=120. No Gemini key is needed for this selection; leave existing cloud keys private and unchanged.
+
+Ollama is an external inference service, not bundled into the backend image. A Docker container's 127.0.0.1 is the container itself. Container/remote hosting needs an explicitly configured reachable private Ollama endpoint; do not expose an unauthenticated Ollama service publicly. This container-to-Ollama/hosted setup is unverified. The verified exam option is the native local backend plus local model. Hosted Gemini remains selectable only with working project inference access. No additional hosting or billing has been provisioned.

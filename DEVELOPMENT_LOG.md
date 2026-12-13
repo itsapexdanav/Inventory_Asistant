@@ -265,3 +265,9 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: .env.example, backend/app/config.py, backend/app/routes/api.py, backend/app/workflows/graph.py, backend/tests/test_providers.py, frontend/src/Layout.tsx, frontend/src/pages/Agents.tsx, frontend/src/styles.css
 - Verification: 49 backend tests passed; seven frontend tests, ESLint and final production build passed. Actual live browser workflow completed inventory/insights without fallback or page errors, with live status verified while queued/running. Reviewed desktop/mobile dark views and fixed history stretching.
 - Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.
+
+## 2026-12-13T13:07:58+05:30 — M8 / 8.3 actual local live evidence — completed
+- Task/commit: docs: record verified live Qwen workflows and LangSmith model traces
+- Implementation/files: CHANGELOG.md, README.md, docs/AGENT_DESIGN.md, docs/ARCHITECTURE.md, docs/DEPLOYMENT.md, docs/EVIDENCE_INDEX.md, docs/LIVE_INFERENCE_OPTIONS.md, docs/PROJECT_WALKTHROUGH.md, docs/TESTING.md, docs/VIVA_GUIDE.md, docs/ollama_live_verification.json, docs/live_browser_verification.json, docs/screenshots, scripts/verify_workflows.py
+- Verification: Four real strict-live objectives passed with all six roles and distinct paths, shared forecast reuse, human approval and 32 remote Qwen LLM spans with zero errors. Sequential isolated browser exam passed; actual live UI passed in 18.567s. Updated walkthrough/setup/limits, captured live screenshots and passed secret-value/link checks.
+- Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.

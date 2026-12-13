@@ -12,7 +12,7 @@ flowchart LR
     Specialists --> Tools[Allowlisted typed tools]
     Tools --> Services
     Services --> DB[(SQLAlchemy SQLite / PostgreSQL)]
-    Supervisor --> Gemini[Gemini provider]
+    Supervisor --> Gemini[Selected Gemini / local Ollama provider]
     Specialists --> Gemini
     Graph -. opt-in callbacks .-> Smith[LangSmith US]
     Graph --> Events[Persistent execution events]
@@ -35,3 +35,5 @@ Persistence includes final graph state, event history, forecast details, import 
 Security boundaries: read-only business tools except creation of forecast and pending recommendation artifacts; no inventory mutations or approval tools. User writes use explicit APIs, schema validation and confirmation gates. CSV values are untrusted; exports escape formula prefixes. Production uses a shared bearer token and a per-process 240-request/minute/IP limiter. Request size headers cap at 6 MB; CSV reads cap at 5 MB. Reverse proxies should impose body and connection limits too.
 
 Explicit live mode fails on provider errors; auto mode permits labelled fallback. Backend tests and isolated browser servers explicitly clear real provider keys and disable tracing so configured developer credentials cannot be consumed by deterministic tests. Current credentialed verification confirmed LangSmith graph/tool delivery for all six roles in fallback; Gemini inference was blocked by project free-tier access and is not verified.
+
+Current local provider is Ollama/Qwen, with Gemini retained behind create_provider(). Full native local model calls are traced through ChatOllama/LangChain. The local provider first asks the model for its required-role plan, then uses separate model next-step decisions subject to graph dependencies. Small-model context is bounded by agents/context.py without deleting full shared results. Strict live execution, all six roles and remote model/tool traces are now verified.

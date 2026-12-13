@@ -2,7 +2,7 @@
 
 **Multi-Agent Intelligent Inventory & Demand Planning** - an Agentic AI ESE project.
 
-React/TypeScript + FastAPI + SQLAlchemy + LangGraph + Gemini, with optional LangSmith tracing. Eleven pages provide inventory operations, validated data imports, evaluated forecasts, purchasing drafts, agent execution evidence, chat, scenarios, reports and settings. Synthetic data is explicitly labelled. No final academic report is included.
+React/TypeScript + FastAPI + SQLAlchemy + LangGraph + local Ollama/Qwen (Gemini retained), with optional LangSmith tracing. Eleven pages provide inventory operations, validated data imports, evaluated forecasts, purchasing drafts, agent execution evidence, chat, scenarios, reports and settings. Synthetic data is explicitly labelled. No final academic report is included.
 
 ![Actual local application](docs/screenshots/01-overview-light.png)
 
@@ -37,21 +37,28 @@ The Python environment file and SQLite URL resolve relative to the repository ro
 
 Linux/macOS equivalents use `.venv/bin/python`, `.venv/bin/ruff`, and forward slashes. `python -m scripts.generate_dataset` regenerates the committed fixed-seed samples; the seeder preserves existing products. Alternatively, confirm **Load demo dataset** in Data management. The seed contains 60 products, six categories, four suppliers and 43,800 daily sales records ending 2026-12-11. Seed data is synthetic observed sales, not true unconstrained demand.
 
-## Gemini and LangSmith
+## Local Qwen, Gemini and LangSmith
 
-Edit the ignored root `.env` locally. Never paste API keys into chat, source files, or frontend variables.
+The approved live provider is your installed local Qwen model through Ollama. No cloud inference key or billing is required. Start Ollama and confirm `ollama list` contains the exact tag below. Edit only the ignored root `.env`; never paste keys into chat or frontend variables.
 
 ```dotenv
-GEMINI_API_KEY=<your-local-key>
-GEMINI_MODEL=gemini-3.5-flash-lite
-AGENT_MODE=auto
+LLM_PROVIDER=ollama
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=qwen3:4b-instruct-2507-q4_K_M
+OLLAMA_NUM_CTX=8192
+AGENT_MODE=live
+LLM_TIMEOUT_SECONDS=120
 LANGSMITH_TRACING=true
 LANGSMITH_API_KEY=<your-local-key>
 LANGSMITH_PROJECT=inventory-assistant
 LANGSMITH_ENDPOINT=https://api.smith.langchain.com
 ```
 
-US LangSmith endpoint is preconfigured. If needed, set LANGSMITH_WORKSPACE_ID, and optional LANGSMITH_AGENT_ID / LANGSMITH_AGENT_ENVIRONMENT for named agent environments. Restart the backend after changing settings. Use **Settings -> Test connection** for one minimal Gemini request. Then run **Show low-stock products** and inspect your LangSmith project for **Inventory Assistant workflow**. Metadata includes `workflow_run_id` and `session_id`, correlated with the local Agent Control Center. Graph nodes, LangChain model calls and tools are instrumented through LangChain callbacks. Tracing can be used for fallback tool runs too; that does not make fallback a live AI run.
+`AGENT_MODE=live` is strict: provider failures do not become deterministic fallback. Set `AGENT_MODE=fallback` explicitly for a deterministic exam backup; `auto` permits labelled recovery. Restart the backend after changing the environment.
+
+Gemini remains selectable with `LLM_PROVIDER=gemini`, GEMINI_API_KEY and GEMINI_MODEL. The previously configured Gemini project still denies inference (403, no eligible free tier); local Qwen works independently of that restriction. No billing was enabled.
+
+US LangSmith endpoint is preconfigured. If needed, set LANGSMITH_WORKSPACE_ID, and optional LANGSMITH_AGENT_ID / LANGSMITH_AGENT_ENVIRONMENT for named agent environments. Restart the backend after changing settings. Use **Settings -> Test connection** for one minimal request to the selected provider. Then run **Show low-stock products** and inspect your LangSmith project for **Inventory Assistant workflow**. Metadata includes `workflow_run_id` and `session_id`, correlated with the local Agent Control Center. Graph nodes, LangChain model calls and tools are instrumented through LangChain callbacks. Tracing can be used for fallback tool runs too; that does not make fallback a live AI run.
 
 Traces may contain user queries, recent conversation messages and business/tool data. Use synthetic data for the exam. Tracing is opt-in and disabled by default. The app never returns API keys in configuration responses. LangSmith authentication and full graph/tool trace delivery were verified after local keys were configured. Gemini model discovery succeeded, but inference returned HTTP 403: the free tier is unavailable for this project. You selected labelled fallback mode; no billing was enabled. Real Gemini routing/tool selection remains unverified. Do not enable billing without deciding that separately.
 
@@ -68,7 +75,7 @@ The default Gemini model was checked against [Google's supported model capabilit
 | Restocking and Optimization | Calculate purchase drafts or what-if simulations |
 | Insights and Reporting | Select a grounded report tool to summarize referenced results |
 
-Live specialists select real allowlisted LangChain tools. Structured state is shared through LangGraph; the supervisor inspects prior results on each visit. The LLM does not calculate forecasts, write inventory, execute code/SQL or approve drafts. Explanations are deliberately generated by a deterministic report tool from numerical outputs, even in live mode; the model controls delegation and tool selection, not report arithmetic.
+Live specialists select real allowlisted LangChain tools. Local Qwen first generates a specialist plan in one model call, then chooses each eligible next agent in subsequent calls. Planning is separated from dependency-limited next-step decisions; it is not a deterministic routing template. Structured state is shared through LangGraph; the supervisor inspects prior results on each visit. The LLM does not calculate forecasts, write inventory, execute code/SQL or approve drafts. Explanations are deliberately generated by a deterministic report tool from numerical outputs, even in live mode; the model controls delegation and tool selection, not report arithmetic.
 
 In `AGENT_MODE=auto`, missing keys or provider failures switch visibly to fallback. `AGENT_MODE=fallback` never invokes Gemini. `AGENT_MODE=live` is strict: missing access, provider errors or invalid model actions fail the run clearly and never substitute fallback. Fallback uses documented keyword routing and the same numerical tools, with no claim of live model reasoning. Purchase plans pause at a persisted application approval gate (`awaiting_approval`); explicit human decisions save local approved/rejected drafts. There is no supplier communication or external purchasing.
 
@@ -105,7 +112,9 @@ Docker Compose, Vercel and Render configurations are provided. See [deployment i
 
 Use persistent PostgreSQL on hosting without a persistent disk. Production requires APP_ACCESS_TOKEN, exact CORS origins, HTTPS and a private demonstration audience. Set the frontend's public VITE_API_BASE_URL to the backend `/api/v1` URL; never put a Gemini/LangSmith key in a VITE variable. Enter the shared application access token under Settings when using a protected deployment. This academic shared-token access is not a multi-user authentication system.
 
-The local queue has two threads and a four-run admission limit, is single-process, and does not resume interrupted jobs after restart; interrupted runs are marked failed. Do not run multiple workers. Broad agent forecasting/purchasing is deliberately limited to the five lowest-stock products and shows that scope; choose an explicit product for a focused run. API product/category forecasting has no five-product approximation. Recommendation snapshots can become stale after stock changes; review current stock before approving. See the project plan for unverified external criteria.
+The local queue has two threads and a four-run admission limit, is single-process, and does not resume interrupted jobs after restart; interrupted runs are marked failed. Do not run multiple workers. The local 4B model may select extra data/inventory context agents and can be slow during cold loads or resource contention. Four verified workflows took about 13-112 seconds on this machine; keep the 120-second per-request timeout and avoid simultaneous heavy workloads during the exam.
+
+Broad agent forecasting/purchasing is deliberately limited to the five lowest-stock products and shows that scope; choose an explicit product for a focused run. API product/category forecasting has no five-product approximation. Recommendation snapshots can become stale after stock changes; review current stock before approving. See the project plan for unverified external criteria.
 
 ## Documentation
 
@@ -114,6 +123,9 @@ The local queue has two threads and a four-run admission limit, is single-proces
 Development history: [PROJECT_PLAN.md](PROJECT_PLAN.md), [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md), [CHANGELOG.md](CHANGELOG.md). Local commits follow numbered activities; nothing is automatically pushed.
 
 
-Current service verification: all six application roles were exercised through four explicitly labelled fallback graph paths. LangSmith received their root traces, node spans and tool calls; the purchasing path reused the preceding forecast and stopped for human approval. Reproduce with `python -m scripts.verify_workflows --trace` (creates analytical artifacts and pending local drafts). The verifier uses the supported selective LangSmith Runs API and records no credentials. See [service evidence](docs/service_verification.json) and [provider status](docs/provider_status.json).
+Earlier service verification: all six application roles were exercised through four explicitly labelled fallback graph paths. LangSmith received their root traces, node spans and tool calls; the purchasing path reused the preceding forecast and stopped for human approval. Reproduce with `python -m scripts.verify_workflows --trace` (creates analytical artifacts and pending local drafts). The verifier uses the supported selective LangSmith Runs API and records no credentials. See [service evidence](docs/service_verification.json) and [provider status](docs/provider_status.json).
 
 Beginner guide: [Project walkthrough](docs/PROJECT_WALKTHROUGH.md), with all eleven pages, six agents and a source-level purchase-planning example. Current provider access investigation and options: [Live inference options](docs/LIVE_INFERENCE_OPTIONS.md).
+
+
+Live local evidence: [ollama_live_verification.json](docs/ollama_live_verification.json) records four successful strict-live objectives covering all six roles, different paths, shared forecast reuse, 32 received Qwen LLM spans and zero LLM span errors. Run `python -m scripts.verify_workflows --trace` to repeat; this creates analytical artifacts and pending local drafts, never purchases or automatic approvals. Scoped diagnostics use `--case inventory` or `--case purchasing`. Historical Gemini/fallback evidence remains in the earlier files; it is not overwritten by local-model verification.

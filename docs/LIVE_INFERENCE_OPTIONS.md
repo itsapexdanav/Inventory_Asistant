@@ -80,3 +80,7 @@ Approval is needed before adding/switching an alternative application provider b
 Successful minimal inference is only the start. Run inventory, forecasting, purchasing and dataset-validation objectives in strict live mode. Verify all six role events, different selected paths, actual specialist tool calls, shared numerical results, pending human review, and remote LangSmith model-call spans plus tools. Confirm each frontend run shows its actual mode/provider rather than interpreting a configured key as verified connectivity.
 
 Until that succeeds, keep the claim narrow: business functionality and fallback graph/tool traces work; live supervisor intelligence is not yet verified.
+
+## Approved outcome
+
+The user selected existing local Qwen. The Ollama provider is implemented, Gemini and fallback are preserved, and four strict-live workflows covering all six roles have passed with actual LangSmith model/tool traces. See ollama_live_verification.json and PROJECT_WALKTHROUGH.md. The earlier investigation results remain historical evidence; no cloud billing was enabled.

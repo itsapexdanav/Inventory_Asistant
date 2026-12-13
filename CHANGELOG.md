@@ -24,3 +24,9 @@ Milestone entries were consolidated during verification. Live service connectivi
 - Reinvestigated Gemini free-tier access using model discovery and two direct REST probes; both inference calls remain project-denied.
 - Documented supported free inference options without changing providers or enabling billing.
 - Added a beginner walkthrough of all eleven pages, six agents and real source-level workflows.
+
+## Local Qwen live integration - 2026-12-13
+- Added approved Ollama/Qwen provider and factory; retained selectable Gemini and explicit fallback.
+- Added separate LLM planning/next-step decisions, native tool calls, bounded context and plan/dependency safeguards.
+- Verified all six roles, different strict-live paths, shared forecast reuse and actual LangSmith LLM/tool spans.
+- Added provider/model-aware frontend status without changing layout/themes; backend 48 tests and frontend seven component tests pass, with production build verified.

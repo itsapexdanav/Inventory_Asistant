@@ -40,3 +40,12 @@ Fallback routing is intentionally understandable: validation?data; purchasing?in
 Events store actual agent, tool, success, type, duration and timestamps. Local run IDs correlate with LangSmith `workflow_run_id` metadata. LangSmith tracing uses SDK environment variables loaded from the root .env; verify remote delivery separately. Stored snapshots describe the run's historical inputs and may differ from later edited stock.
 
 Credentialed verification: LangSmith received four full fallback trace trees covering supervisor plus all five specialists. Real Gemini model discovery succeeded, but inference was denied (HTTP 403, project free tier unavailable). User selected fallback; no inference success or live routing is claimed. See service_verification.json and provider_status.json.
+
+
+## Approved local Qwen provider
+
+`create_provider()` selects Gemini or `OllamaProvider` from validated settings. Both reuse `ModelProvider` prompts, tool validation and graph state. Local Qwen generates a complete specialist plan in a separate native JSON-schema model call; subsequent model calls select the eligible next agent. This avoids confusing a future required role with one whose dependencies permit immediate execution. The model selects plans, never fallback_plan(). All local plans include final reporting; no run executes every role by default.
+
+`agents/context.py` bounds the model-visible context while the graph/database retain full actual tool outputs. It retains all eight recent session messages, forecast references and numerical totals, and summarizes long lists/time series with explicit counts. Native tool calls still pass the role allowlist and zero-argument schema. Model output is non-thinking; only observable action summaries are persisted.
+
+Local verification succeeded for all six roles in strict live mode; remote LangSmith trace trees contain 32 ChatOllama LLM spans with zero LLM errors plus corresponding tools. See ollama_live_verification.json. Gemini's earlier account restriction remains a separate unresolved provider issue. Local 4B planning can add context agents; inspect actual paths and allow for measured latency. No mathematical service or human approval capability was moved into the LLM.
