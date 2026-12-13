@@ -1,4 +1,4 @@
-﻿import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -29,7 +29,10 @@ test('capture actual Docker container status and resource output', async ({ page
 });
 
 test('assistant submits a genuine live question after container recreation', async ({ page, request }) => {
+  test.skip(process.env.DOCKER_LIVE_TESTS !== '1', 'Live inference is opt-in; preserves free-tier quota.');
   const started = Date.now();
+  const selectedConfig = await (await request.get('/api/v1/config')).json();
+  test.skip(selectedConfig.llm_provider !== 'ollama', 'Historical Qwen test; use capped Groq smoke instead.');
   await page.goto('/assistant');
   await page.getByLabel('Ask an inventory question').fill('Show low-stock products');
   const queued = page.waitForResponse(response => response.url().endsWith('/api/v1/assistant/query') && response.request().method() === 'POST');

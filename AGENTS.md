@@ -6,7 +6,7 @@ Implement one numbered activity at a time; verify, update tracking, then commit.
 Use the eight milestones and activity numbers in PROJECT_PLAN.md.
 Keep React/TypeScript, FastAPI/SQLAlchemy and LangGraph layers separate.
 Exactly six primary application agents: supervisor, data, inventory, forecasting,
-restocking, insights. Live mode uses the configured Gemini or approved local Ollama/Qwen provider for routing and allowlisted tool calls;
+restocking, insights. Live mode uses the configured Groq, Gemini or approved local Ollama/Qwen provider for routing and allowlisted tool calls;
 fallback must be visibly labelled. Tools own all business calculations.
 Never record hidden reasoning, secrets or invented evidence. Root .env is ignored.
 Use chronological forecast validation; do not use future actuals as lag features.

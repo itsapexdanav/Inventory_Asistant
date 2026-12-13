@@ -185,3 +185,11 @@ Final running application: native local Qwen in strict live mode, LangSmith enab
 - All non-blocked Docker milestones complete. Public hosting, PostgreSQL and Gemini project eligibility remain optional external work. No push authorized for this task.
 
 - Verified M8 / 8.1b and 8.3 Docker final handover: docs(docker): record runtime evidence and complete deployment handover. Evidence: Three actual Docker browser checks passed; final HTTP/CORS and loopback checks passed; 15-table persistence and native-data preservation verified; 32 real LangSmith LLM spans; seven reviewed screenshots; secret and documentation-link checks passed; clean shutdown/startup measured.
+
+## Approved Groq migration (2026-12-13)
+- M4 / 4.1: add Groq structured supervisor routing, native specialist tool calls, quota controls and safe provider errors; retain Gemini/Ollama alternatives and fallback.
+- M6 / 6.4: show actual Groq provider/key status and explain connection-test quota use.
+- M7 / 7.3: offline provider/strict failure/budget regressions; existing numerical/UI suites; one six-request-maximum live smoke after private replacement key confirmation.
+- M8 / 8.1-8.2: update Docker/Render/env/docs, rebuild runtime, preserve databases, verify real trace and browser status without further inference; no automatic push or paid service.
+
+- Verified M4 / 4.1 and M6 / 6.4 Groq provider migration: feat(agents): switch active LLM to quota-conscious Groq provider. Evidence: 53 offline backend tests and eight frontend tests passed; lint and production build passed; native Groq wire protocol and strict 429/no-retry behavior verified using mocked HTTP only. Docker build and capped live smoke continue.

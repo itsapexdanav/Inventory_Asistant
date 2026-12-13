@@ -17,7 +17,12 @@ class Settings(BaseSettings):
 
     database_url: str = "sqlite:///./inventory.db"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
-    llm_provider: Literal["gemini", "ollama"] = "gemini"
+    llm_provider: Literal["groq", "gemini", "ollama"] = "groq"
+    groq_api_key: str = ""
+    groq_model: str = "openai/gpt-oss-20b"
+    groq_max_tokens: int = Field(default=512, ge=128, le=2048)
+    groq_max_calls_per_workflow: int = Field(default=12, ge=1, le=30)
+    groq_request_interval_seconds: float = Field(default=10, ge=1, le=60)
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen3:4b-instruct-2507-q4_K_M"
     ollama_num_ctx: int = Field(default=8192, ge=2048, le=32768)
@@ -46,15 +51,17 @@ class Settings(BaseSettings):
 
     @property
     def llm_model(self) -> str:
-        return self.ollama_model if self.llm_provider == "ollama" else self.gemini_model
+        return {"groq": self.groq_model, "ollama": self.ollama_model, "gemini": self.gemini_model}[
+            self.llm_provider
+        ]
 
     @property
     def provider_configured(self) -> bool:
-        return (
-            bool(self.ollama_model and self.ollama_base_url)
-            if self.llm_provider == "ollama"
-            else bool(self.gemini_api_key)
-        )
+        if self.llm_provider == "groq":
+            return bool(self.groq_api_key and self.groq_model)
+        if self.llm_provider == "ollama":
+            return bool(self.ollama_model and self.ollama_base_url)
+        return bool(self.gemini_api_key)
 
     @property
     def resolved_database_url(self) -> str:

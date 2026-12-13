@@ -45,3 +45,9 @@ Milestone entries were consolidated during verification. Live service connectivi
 
 - Final Docker handover includes seven actual screenshots, three browser checks, post-recreation live assistant proof and measured resources. Clean stop/start measured 3.18/18.72 seconds; native Ollama remains loopback-only and the native database is unchanged.
 - Corrected a documentation encoding issue while preserving the full historical development log. No GitHub push performed.
+
+## Groq free-tier provider migration (2026-12-13)
+- Added Groq GPT-OSS 20B structured routing and native tool calls through pinned LangChain/Groq SDKs.
+- Added zero automatic provider/route-repair retries, process-local request pacing, per-workflow request cap, output cap and no returned reasoning. Strict live errors never become silent fallback.
+- Updated UI provider status, Docker selection, Render free-plan template and backend-only env placeholders. Existing database records, six roles, numerical tools, LangSmith, fallback and optional Qwen/Gemini are preserved.
+- Offline verification: 53 backend and eight frontend tests passed, lint and production build passed. Live Groq smoke remains pending; no full live benchmark was run.

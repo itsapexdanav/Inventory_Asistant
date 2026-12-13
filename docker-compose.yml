@@ -8,7 +8,8 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: sqlite:///./runtime/inventory.db
-      LLM_PROVIDER: ollama
+      LLM_PROVIDER: ${LLM_PROVIDER:-groq}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
       AGENT_MODE: live
       OLLAMA_BASE_URL: http://host.docker.internal:11434
       OLLAMA_MODEL: qwen3:4b-instruct-2507-q4_K_M

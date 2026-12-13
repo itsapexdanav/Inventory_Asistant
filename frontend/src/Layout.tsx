@@ -1,3 +1,4 @@
+import { providerLabel } from "./provider";
 ﻿import { useState, useEffect } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -135,9 +136,7 @@ export default function Layout() {
             <Badge tone={config?.agent_mode === "live" ? "green" : "amber"}>
               <i className="dot" />
               {config?.agent_mode === "live"
-                ? config?.llm_provider === "ollama"
-                  ? "Local Qwen - Live mode"
-                  : "Gemini - Live mode"
+                ? `${providerLabel(config?.llm_provider)} - Live mode`
                 : "Fallback mode"}
             </Badge>
             <a

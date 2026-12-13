@@ -2,12 +2,13 @@ import { test, expect } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 
 test('Docker UI preserves workflows and displays genuine live Qwen', async ({ page, request }) => {
+  test.skip(process.env.DOCKER_LIVE_TESTS !== '1', 'Live inference is opt-in; preserves free-tier quota.');
   const started = Date.now();
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   const config = await (await request.get('/api/v1/config')).json();
   expect(config.agent_mode).toBe('live');
-  expect(config.llm_provider).toBe('ollama');
+  test.skip(config.llm_provider !== 'ollama', 'Historical full Qwen journey; use capped Groq smoke instead.');
   expect(config.langsmith_tracing).toBe(true);
   const suffix = Date.now().toString();
   await page.goto('/');

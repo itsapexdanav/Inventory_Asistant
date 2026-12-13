@@ -102,6 +102,7 @@ export type Config = {
   llm_provider?: string;
   llm_model?: string;
   llm_configured?: boolean;
+  groq_configured?: boolean;
   gemini_configured: boolean;
   gemini_model: string;
   langsmith_tracing: boolean;

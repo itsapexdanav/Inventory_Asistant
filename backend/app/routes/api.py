@@ -108,6 +108,7 @@ def config_status():
         "llm_model": settings.llm_model,
         "llm_configured": settings.provider_configured,
         "gemini_configured": bool(settings.gemini_api_key),
+        "groq_configured": bool(settings.groq_api_key),
         "gemini_model": settings.gemini_model,
         "langsmith_tracing": settings.langsmith_tracing,
         "langsmith_configured": bool(settings.langsmith_api_key),

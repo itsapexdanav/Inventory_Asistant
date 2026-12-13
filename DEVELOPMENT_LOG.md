@@ -317,3 +317,17 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: README.md, docs/DEPLOYMENT.md, docs/DOCKER_VERIFICATION.md, docs/EVIDENCE_INDEX.md, docs/PROJECT_WALKTHROUGH.md, docs/TESTING.md, docs/docker_assistant_browser_verification.json, docs/docker_runtime_verification.json, docs/screenshots/docker-07-assistant-live.png, CHANGELOG.md
 - Verification: Three actual Docker browser checks passed; final HTTP/CORS and loopback checks passed; 15-table persistence and native-data preservation verified; 32 real LangSmith LLM spans; seven reviewed screenshots; secret and documentation-link checks passed; clean shutdown/startup measured.
 - Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.
+
+## Groq migration started (2026-12-13)
+- User authorized switching the active provider from local Qwen to Groq free tier. User confirmed replacement key added privately to root .env after pasted-key rotation advice; no key value is recorded.
+- Researched current Groq model support: choosing openai/gpt-oss-20b, native structured schema routing and tool calls, no returned reasoning. Installing pinned langchain-groq 1.2.1 / groq 1.7.0.
+- Strict live mode, zero SDK/semantic repair retries for Groq, process-wide pacing and per-workflow request cap are implemented; offline verification follows.
+- Planned live test budget: no more than six inference HTTP requests for one focused workflow; no full six-role live benchmark rerun. No billing, push, data reset or Ollama exposure.
+
+- Groq migration offline checks: 53 backend tests passed in 11.43 s; eight UI tests passed; Ruff/ESLint and strict TypeScript/Vite production build passed. Four Groq-specific mocked-HTTP tests prove native structured/tool requests, request cap, missing-key failure, and one-attempt sanitized 429 failure with no fallback. No inference requests used during these checks.
+
+## 2026-12-13T19:18:02+05:30 — M4 / 4.1 and M6 / 6.4 Groq provider migration — completed
+- Task/commit: feat(agents): switch active LLM to quota-conscious Groq provider
+- Implementation/files: AGENTS.md, .env.example, backend/app/agents/provider.py, backend/app/config.py, backend/app/routes/api.py, backend/requirements.txt, backend/tests/conftest.py, backend/tests/test_groq.py, docker-compose.yml, frontend/src/Layout.tsx, frontend/src/pages/Workspace.tsx, frontend/src/provider.ts, frontend/src/types.ts, frontend/tests/ui.test.tsx, frontend/e2e-docker/docker.spec.ts, frontend/e2e-docker/runtime.spec.ts, render.yaml, scripts/e2e_server.py, scripts/verify_docker.py, scripts/verify_groq_smoke.py, CHANGELOG.md
+- Verification: 53 offline backend tests and eight frontend tests passed; lint and production build passed; native Groq wire protocol and strict 429/no-retry behavior verified using mocked HTTP only. Docker build and capped live smoke continue.
+- Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.

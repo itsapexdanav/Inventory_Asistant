@@ -1,7 +1,7 @@
 """Exercise real Docker HTTP workflows without resetting or overwriting records.
 
 Creates labelled verification records only in the selected running application.
-Use --live to add four genuine Qwen workflows and verify received LangSmith calls.
+Use --live to add four genuine selected-provider workflows and verify received LangSmith calls.
 """
 
 import argparse
@@ -68,7 +68,11 @@ def main():
     try:
         check("frontend_proxy_backend_health", lambda: request("GET", "/health"))
         config = request("GET", "/config")
-        assert config["agent_mode"] == "live" and config["llm_provider"] == "ollama"
+        assert config["agent_mode"] == "live" and config["llm_provider"] == settings.llm_provider
+        if args.live and config["llm_provider"] == "groq":
+            raise SystemExit(
+                "Full Groq live suite is disabled to conserve quota. Use scripts.verify_groq_smoke for a capped single workflow."
+            )
         assert config["langsmith_tracing"] and config["langsmith_configured"]
         check("strict_live_configuration", lambda: config)
         catalog = request("GET", "/catalog")

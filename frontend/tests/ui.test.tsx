@@ -42,3 +42,12 @@ it('shows local Qwen live mode without implying a Gemini key is required', async
  expect(screen.getByText(/qwen-local-test.*Local Ollama service; no API key required/)).toBeInTheDocument();
  expect(screen.getByText('live',{exact:true})).toBeInTheDocument();
 });
+
+it('shows Groq live settings with generic key status and quota guidance', async()=>{
+ mockApi(()=>({...config,agent_mode:'live',llm_provider:'groq',llm_model:'openai/gpt-oss-20b',llm_configured:true,gemini_configured:false}));
+ wrap(<Settings/>);
+ expect(await screen.findByText('Groq connection')).toBeInTheDocument();
+ expect(screen.getByText(/openai\/gpt-oss-20b.*API key configured/)).toBeInTheDocument();
+ expect(screen.getByText(/Test connection uses one API request/)).toBeInTheDocument();
+ expect(screen.getByText('live',{exact:true})).toBeInTheDocument();
+});

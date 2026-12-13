@@ -1,3 +1,4 @@
+import { providerLabel } from "../provider";
 ﻿import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Download, Printer, ShieldCheck } from "lucide-react";
@@ -325,15 +326,13 @@ export function Settings() {
             <div className="setting-row">
               <div>
                 <h3>
-                  {config.data?.llm_provider === "ollama"
-                    ? "Local Qwen connection"
-                    : "Gemini connection"}
+                  {providerLabel(config.data?.llm_provider)} connection
                 </h3>
                 <p>
                   {config.data?.llm_model ?? config.data?.gemini_model} ·{" "}
                   {config.data?.llm_provider === "ollama"
                     ? "Local Ollama service; no API key required"
-                    : config.data?.gemini_configured
+                    : (config.data?.llm_configured ?? config.data?.gemini_configured)
                       ? "API key configured; connectivity not implied"
                       : "API key not configured"}
                 </p>
@@ -342,6 +341,12 @@ export function Settings() {
                 Test connection
               </Button>
             </div>
+            {config.data?.llm_provider === "groq" && (
+              <p className="muted" style={{ fontSize: 12 }}>
+                Groq requests are paced and capped per workflow. Test connection uses one API request.
+                Free-tier quota failures stop live execution; they do not switch to fallback.
+              </p>
+            )}
             <ErrorBox error={check.error} />
             {check.data && (
               <div className={`notice ${check.data.connected ? "" : "error"}`}>

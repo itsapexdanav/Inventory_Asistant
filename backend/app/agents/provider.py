@@ -1,9 +1,13 @@
 """Selectable LLM boundary. Only structured routing and allowlisted tools."""
 
 import json
+from functools import lru_cache
+from threading import Lock
 from typing import Literal
 
+from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.rate_limiters import InMemoryRateLimiter
 from langchain_google_genai import ChatGoogleGenerativeAI
 from pydantic import BaseModel, Field
 
@@ -59,7 +63,8 @@ class ModelProvider:
                 + f"\nSelect the next step to complete this user objective: {state['user_query']}"
             ),
         ]
-        for attempt in range(settings.max_agent_retries + 1):
+        route_retries = getattr(self, "route_retries", settings.max_agent_retries)
+        for attempt in range(route_retries + 1):
             try:
                 decision = self.structured_route(messages, state, eligible)
                 plan = state.get("execution_plan") or decision.execution_plan
@@ -80,7 +85,7 @@ class ModelProvider:
                     raise ValueError("Choose next_agent from eligible_next_agents only.")
                 return decision
             except ValueError:
-                if attempt >= settings.max_agent_retries:
+                if attempt >= route_retries:
                     raise
                 state["retry_count"] = state.get("retry_count", 0) + 1
                 messages.append(
@@ -110,6 +115,76 @@ class ModelProvider:
         if not result.tool_calls:
             raise ValueError("Agent returned no tool calls")
         return result.tool_calls
+
+
+class GroqCallBudget(BaseCallbackHandler):
+    """Fail BEFORE a request exceeds this provider instance's workflow budget."""
+
+    raise_error = True
+
+    def __init__(self, limit):
+        self.limit = limit
+        self.calls = 0
+        self.input_tokens = 0
+        self.output_tokens = 0
+        self._lock = Lock()
+
+    def on_chat_model_start(self, serialized, messages, **kwargs):
+        with self._lock:
+            if self.calls >= self.limit:
+                raise LiveModeError(
+                    "Groq workflow call limit reached. No fallback was used; narrow the objective or adjust GROQ_MAX_CALLS_PER_WORKFLOW."
+                )
+            self.calls += 1
+
+    def on_llm_end(self, response, **kwargs):
+        usage = (response.llm_output or {}).get("token_usage", {})
+        with self._lock:
+            self.input_tokens += usage.get("prompt_tokens", 0)
+            self.output_tokens += usage.get("completion_tokens", 0)
+
+
+@lru_cache(maxsize=8)
+def groq_rate_limiter(interval):
+    # Shared across requests/workflows in THIS backend process, not per agent.
+    return InMemoryRateLimiter(
+        requests_per_second=1 / interval, check_every_n_seconds=0.1, max_bucket_size=1
+    )
+
+
+class GroqProvider(ModelProvider):
+    route_retries = 0  # No extra inference for validation repairs on the free profile.
+
+    def __init__(self):
+        from langchain_groq import ChatGroq
+
+        self.budget = GroqCallBudget(settings.groq_max_calls_per_workflow)
+        self.model = ChatGroq(
+            model=settings.groq_model,
+            api_key=settings.groq_api_key,
+            temperature=0,
+            timeout=settings.llm_timeout_seconds,
+            max_retries=0,
+            max_tokens=settings.groq_max_tokens,
+            reasoning_effort="low",
+            model_kwargs={"include_reasoning": False},
+            callbacks=[self.budget],
+            rate_limiter=groq_rate_limiter(settings.groq_request_interval_seconds),
+        )
+
+    def structured_route(self, messages, state, eligible):
+        schema = RouteDecision.model_json_schema()
+        schema["additionalProperties"] = False
+        schema["required"] = list(schema["properties"])
+        for field in schema["properties"].values():
+            field.pop("default", None)
+        schema["properties"]["next_agent"]["enum"] = eligible
+        result = self.model.with_structured_output(
+            schema, method="json_schema", strict=True
+        ).invoke(messages)
+        decision = RouteDecision.model_validate(result)
+        # The graph preserves the original validated plan and requested scope.
+        return decision
 
 
 class GeminiProvider(ModelProvider):
@@ -215,6 +290,12 @@ class OllamaProvider(ModelProvider):
 
 
 def create_provider():
+    if settings.llm_provider == "groq":
+        if not settings.groq_api_key:
+            raise LiveModeError(
+                "Live mode requires GROQ_API_KEY in the root .env or deployment backend environment."
+            )
+        return GroqProvider()
     if settings.llm_provider == "ollama":
         return OllamaProvider()
     if not settings.gemini_api_key:
@@ -231,6 +312,15 @@ def provider_error_summary(error: Exception) -> str:
     if isinstance(error, LiveModeError):
         return str(error)
     message = str(error).lower()
+    if settings.llm_provider == "groq":
+        status = getattr(error, "status_code", None)
+        if status == 429 or "rate_limit" in message or "quota" in message:
+            return "Groq free-tier rate/quota limit reached. No automatic retry or fallback in strict live mode; wait and check your Groq limits."
+        if status in (401, 403) or "invalid_api_key" in message:
+            return "Groq credential or model access check failed. Review GROQ_API_KEY and model permissions in your backend environment."
+        if status == 404 or "model_decommissioned" in message or "model_not_found" in message:
+            return "Groq model is unavailable. Review GROQ_MODEL against Groq's current supported models."
+
     if "free tier is not available" in message:
         return "Gemini inference denied: this project has no eligible free tier. Configure eligible access or billing yourself before testing live agents."
     if "resource_exhausted" in message or "quota" in message:
