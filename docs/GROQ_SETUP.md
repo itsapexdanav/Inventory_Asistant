@@ -98,7 +98,7 @@ and public `VITE_API_BASE_URL=https://YOUR-BACKEND/api/v1`. Set backend CORS_ORI
 to the exact frontend origin. Production requires a strong APP_ACCESS_TOKEN;
 enter it in frontend Settings for that browser tab. No LLM key belongs there.
 
-The Render Python/free-plan template still requires a user-configured persistent
+The Render full-stack Docker deployment now uses the approved free exam PostgreSQL database; see [actual hosted handover](RENDER_DEPLOYMENT.md). Additional deployments require a persistent
 DATABASE_URL. Preserve existing records with a backup/migration plan. Do not use
 SQLite on ephemeral hosting; select a persistent database/service whose plan you
 have checked. No database, paid disk, billing account, public deployment or GitHub
@@ -176,7 +176,7 @@ or `gemini` with eligible credentials. No automatic failover exists in strict
 live mode. Explicit `AGENT_MODE=fallback` retains the labelled deterministic
 backup for offline demonstrations.
 
-Public hosting and a real hosted PostgreSQL connection remain unverified. The
+Render public hosting and a real PostgreSQL connection have since been verified in [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md); hosted inference was not repeated during those checks. The
 queue is single-process and does not resume interrupted jobs. Free-tier quotas
 can stop workflows and are not a guarantee of production capacity. LangSmith
 traces can transmit queries and inventory/tool data; use synthetic exam data.

@@ -6,13 +6,21 @@ frontend requests use relative `/api/v1` URLs. No separate frontend domain, loca
 Ollama or GPU is required. Local native startup and the two-container Compose
 setup remain available independently.
 
-## Current publication status
+## Live application
 
-The free PostgreSQL database has been created and the explicitly approved native
-records copied with matching digests. Render validated `render.yaml`. The actual
-public web service is pending an approved source push and live runtime checks;
-no public application URL is claimed yet. This document will be updated after
-publication.
+**https://inventory-assistant-e55b.onrender.com**
+
+Verified live on 13 December 2026. Public health: `/api/v1/health`; API docs:
+`/docs`. Source commit `7893a29fa3ac7993dc6667ab7f1c3c99023bc776` deployed in
+141.486 seconds, including image build and rollout. Web service and PostgreSQL
+are both on the **Free** plan in Singapore; auto-deploy is off.
+
+Open **Settings** and paste the private APP_ACCESS_TOKEN from the ignored root
+`.env.render` (without its quotes) into **Deployment access token**, then click
+**Save tab access**. Do not paste a Groq/LangSmith/Render API key into that field.
+The token is not published in this repository or conversation.
+
+[Render service dashboard](https://dashboard.render.com/web/srv-dcfaoputlv9c73cv0iq0).
 
 ## Configuration
 
@@ -87,8 +95,33 @@ were used for this Render deployment preparation.
   forecasting models, explicit human approval, non-mutating scenario and
   preservation on repeated demo seed.
 - The migration helper's refusal of a populated PostgreSQL target was verified.
-- Public browser/API verification is pending deployment; no success is fabricated.
+- Actual public API checks passed: health/docs/SPA routes, 401 for unauthenticated
+  business requests, authenticated records, six role definitions and CSV export.
+- All 14 cloud table digests still matched after verification. Hidden env-file
+  paths and missing API/assets returned 404, never the SPA page.
+- Public browser check passed in 22.3 seconds (30.1 seconds with runner): token
+  entry, all eleven pages, SPA reload, Groq live flags and dark/mobile layout.
+  POST requests were blocked; zero extra Groq inference calls were used.
+- Groq and LangSmith are configured on Render; actual inference was deliberately
+  not repeated from the hosted service to conserve quota. Existing real Groq
+  model/trace evidence remains in GROQ_SETUP.md; hosted live inference is not
+  misrepresented as tested.
 
 No LLM request is needed to inspect settings or existing results. **Test
 connection** and **Run workflow** each consume live Groq quota. Existing verified
 Groq trace evidence is documented separately in [GROQ_SETUP.md](GROQ_SETUP.md).
+
+## Public evidence
+
+- [Live API verification](render_live_verification.json)
+- [Actual public browser verification](render_live_browser_verification.json)
+- [Resource and deployment IDs](render_resources.json)
+- [Live settings screenshot](screenshots/render-live-01-settings.png)
+- [Live overview screenshot](screenshots/render-live-02-overview.png)
+- [Live mobile screenshot](screenshots/render-live-03-mobile.png)
+
+The seven Docker/Groq/Render source commits and final verification documentation
+were pushed only after explicit user approval. Secrets and private env files stay
+ignored. The native database and prior two-container application were not reset.
+Future code changes require an explicit deploy because auto-deploy is disabled;
+use the Render dashboard's Manual Deploy action when ready.

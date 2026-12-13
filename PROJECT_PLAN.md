@@ -16,14 +16,14 @@ supervisor routing; selectable Gemini/Ollama behind a provider boundary; determi
 | 5 APIs | 5.1 system/inventory/data; 5.2 forecasts/reports; 5.3 runs/chat/approval | documented validated API | Complete locally |
 | 6 Frontend | 6.1 layout/themes; 6.2 overview/inventory/data; 6.3 forecast/restock/alerts/scenarios; 6.4 agents/chat/reports/settings | browser workflows | Complete locally |
 | 7 Verification | 7.1 backend tests; 7.2 UI/E2E; 7.3 defects/security/evidence | critical checks pass | Complete locally |
-| 8 Readiness | 8.1 deployment/build; 8.2 docs/demo; 8.3 screenshots/viva | reproducible local demo | Native and Docker runtime verified; hosting checks pending |
+| 8 Readiness | 8.1 deployment/build; 8.2 docs/demo; 8.3 screenshots/viva | reproducible local demo | Native, Docker and Render hosting verified |
 
 Acceptance: persistent CRUD, confirmed CSV imports, 60 products/24 months synthetic
 sales, three evaluated models, safe restocking, six agents with bounded execution,
 live tool selection, visible fallback, events, chat sessions, human draft approval,
 11 functional pages, exports, themes, meaningful tests and reproducible setup.
 
-Pending optional external verification: eligible Gemini inference access, PostgreSQL and public hosting. Docker image runtime is now verified with native Windows Qwen. LangSmith remote trace delivery is now verified. Public deployment is not part of local proof.
+Pending optional external work: eligible Gemini inference access and broader hosted LLM/capacity testing. Native/Docker Groq, actual Render publication, hosted PostgreSQL data preservation and prior real LangSmith model delivery are verified. Hosted LLM calls were not repeated during deployment to conserve quota.
 No final academic report is requested. Known limitations will be updated as built.
 
 - Verified M1 / 1.2: chore: establish modular project configuration. Evidence: Health smoke returned 200 after resolving host DEBUG=WARN collision; .env ignored; isolated dependencies installed.
@@ -82,7 +82,7 @@ No final academic report is requested. Known limitations will be updated as buil
   measured events, persisted chat/product follow-ups, explicit draft approval, eleven pages,
   theme persistence, CSV export, strict build, backend/component/browser tests.
 - Verified Docker runtime: built images, healthy containers, native Windows Qwen, real LangSmith model traces and persistent data. Prepared: Vercel/Render configuration and PostgreSQL dialect support.
-- NOT verified: real Gemini routing/tool calls, real PostgreSQL connection and public deployment. Gemini inference is denied by that provider project; approved local Qwen and Docker are verified.
+- NOT verified: real Gemini routing/tool calls and broad hosted LLM/capacity acceptance. PostgreSQL and Render publication are now verified; prior Groq live evidence remains valid and is distinguished from the zero-inference deployment checks.
 - Numeric limitations: forecast observed sales, fixed-unit safety stock, no calibrated
   intervals, weekly models, latest complete contiguous history, five-product broad agent
   scope. Review snapshots may be stale after inventory edits.
@@ -211,3 +211,8 @@ Final running application: native local Qwen in strict live mode, LangSmith enab
 - M8 / 8.2 actual public service awaits explicitly approved Git push; user requested deployment but earlier no-auto-push restriction remains in force. No Groq requests added.
 
 - Verified M8 / 8.1c-8.1d Render package and approved PostgreSQL transfer: feat(render): prepare protected full-stack deployment with persistent records. Evidence: Render Blueprint validated; full-stack image built; 56 backend and eight UI tests passed; local 512MB/0.1CPU API/browser checks passed without inference; approved cloud PostgreSQL transfer matched all 14 application tables; overwrite refusal and source preservation verified; secrets excluded.
+
+- M8 / 8.2 Render publication complete: approved push through 7893a29, free Singapore Docker service live at https://inventory-assistant-e55b.onrender.com, free PostgreSQL with all approved records, actual API/browser checks passed; all 14 cloud table digests unchanged afterward. Hosted source deployed in 141.486 seconds. No extra Groq calls or paid resources.
+- Public hosting/PostgreSQL are now verified; historical earlier unverified entries are superseded. Hosted LLM inference was intentionally not repeated to conserve quota. User must use private APP_ACCESS_TOKEN in Settings and back up new hosted data before the 12 January 2027 database expiry.
+
+- Verified M8 / 8.2 Render public deployment verified: docs(render): record live deployment and public browser verification. Evidence: Approved source7893a29 live at inventory-assistant-e55b.onrender.com in141.486s; public API/auth/export checks and all11 browser pages passed; all14 hosted digests match; actual public screenshots retained; no extra Groq inference or paid resource; private credentials excluded.

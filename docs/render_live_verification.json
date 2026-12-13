@@ -1,0 +1,58 @@
+{
+  "recorded_at_utc": "2026-12-13T14:36:07.142125+00:00",
+  "url": "https://inventory-assistant-e55b.onrender.com",
+  "deployment": {
+    "id": "dep-dcfaoq6tlv9c73cv0kh0",
+    "status": "live",
+    "createdAt": "2026-12-13T14:32:08.858236Z",
+    "updatedAt": "2026-12-13T14:34:30.345047Z",
+    "finishedAt": "2026-12-13T14:34:30.344722Z",
+    "commit_id": "7893a29fa3ac7993dc6667ab7f1c3c99023bc776"
+  },
+  "deployment_seconds": 141.486,
+  "checks": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "path": "/docs",
+      "status": 200
+    },
+    {
+      "path": "/.env",
+      "status": 404
+    },
+    {
+      "path": "/.env.render",
+      "status": 404
+    },
+    {
+      "path": "/assets/missing.js",
+      "status": 404
+    }
+  ],
+  "unauthenticated_business_api_status": 401,
+  "authenticated_products": 60,
+  "preserved_forecasts": 40,
+  "preserved_recommendations": 26,
+  "preserved_chat_sessions": 3,
+  "agent_definitions": 6,
+  "provider_flags": {
+    "llm_provider": "groq",
+    "llm_model": "openai/gpt-oss-20b",
+    "agent_mode": "live",
+    "llm_configured": true,
+    "langsmith_tracing": true,
+    "langsmith_configured": true
+  },
+  "missing_api_status": 404,
+  "csv_export_verified": true,
+  "groq_inference_requests_added": 0,
+  "public_api_passed": true,
+  "all_14_cloud_table_digests_unchanged_after_public_verification": true
+}

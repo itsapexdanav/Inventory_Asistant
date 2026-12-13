@@ -45,3 +45,7 @@ Actual local live UI: live_browser_verification.json; screenshots/07-qwen-live-s
 ## Active Groq migration evidence (2026-12-13)
 
 [GROQ_SETUP.md](GROQ_SETUP.md) is the current provider handover. groq_smoke_verification.json records one successful strict-live stock workflow with four ChatGroq spans and no fallback; groq_initial_smoke_attempt.json retains the initial two-request validation failure. Total testing: six inference requests, 5,200 reported tokens. groq_browser_verification.json and screenshots/groq-01 through groq-03 show actual Docker status and the persisted result without any additional inference. Final regression: 54 Linux backend tests and eight UI tests passed; builds/lint passed. Historical six-role Qwen evidence is not presented as six-role Groq live proof.
+
+## Actual Render publication (2026-12-13)
+
+[Live Render handover](RENDER_DEPLOYMENT.md): https://inventory-assistant-e55b.onrender.com. render_live_verification.json, render_live_browser_verification.json and render_resources.json record actual public checks and deployed source. All 14 PostgreSQL record digests match the explicitly approved native snapshot; originals unchanged. Public token protection, all eleven pages, CSV export, SPA/error handling and dark/mobile views passed with zero new Groq inference calls. Screenshots render-live-01 through render-live-03 are actual public-site captures. Both hosted resources are Free; database expires 12 January 2027. Earlier unverified-hosting statements are superseded by this evidence.

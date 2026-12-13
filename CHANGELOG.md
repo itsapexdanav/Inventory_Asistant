@@ -60,3 +60,8 @@ Milestone entries were consolidated during verification. Live service connectivi
 - Added PostgreSQL-only startup guard on Render and a snapshot-to-empty-PostgreSQL migration helper with real Alembic migrations, atomic inserts, serial sequence repair and per-table digest checks.
 - User approved copying existing records to free Render PostgreSQL in Singapore; transfer matched all 14 table digests. Database expires 12 January 2027.
 - 56 backend and eight UI tests passed; Render Blueprint API validation passed. Public application deployment still pending source push approval and runtime verification.
+
+## Render publication verified (2026-12-13)
+- Deployed the approved source to https://inventory-assistant-e55b.onrender.com on a free Singapore Docker service with free PostgreSQL. User explicitly approved source and verification pushes.
+- Verified actual public health, token protection, preserved records, exports, six role definitions, all eleven browser pages and dark/mobile layout; zero extra Groq inference requests.
+- All 14 copied application table digests still match; native records remain intact. Added public screenshots and measured deployment/API/browser evidence. Database expires 12 January 2027.

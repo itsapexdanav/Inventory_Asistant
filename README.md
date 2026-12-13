@@ -139,11 +139,11 @@ See [measured results and screenshots](docs/DOCKER_VERIFICATION.md).
 
 ## Render deployment
 
-A single-service full-stack Docker deployment and free PostgreSQL exam database are prepared. See [Render deployment instructions](docs/RENDER_DEPLOYMENT.md) for access, data preservation, actual publication status and the 12 January 2027 database expiry. Public web deployment is not claimed until its runtime checks finish.
+**Live application: https://inventory-assistant-e55b.onrender.com**. Open Settings and enter the private APP_ACCESS_TOKEN from your ignored `.env.render` to access data. See [Render deployment instructions](docs/RENDER_DEPLOYMENT.md) for verified public/browser checks, data preservation and the **12 January 2027** free PostgreSQL expiry. Groq/LangSmith are configured; no additional hosted LLM calls were spent during deployment checks.
 
 ## Deployment and limitations
 
-Docker Compose runs the frontend on http://127.0.0.1:5175 and backend on http://127.0.0.1:8002, using the selected Groq provider (optional Windows Ollama uses `host.docker.internal:11434`). Both images and container health are verified. SQLite uses a persistent named volume; the original native database is preserved separately. Run `docker compose up -d --build --wait --wait-timeout 120`; stop with `docker compose down` (retain the volume). See [deployment instructions](docs/DEPLOYMENT.md) for first-time database copying, architecture, live verification and troubleshooting. Native startup above remains available. No public deployment has been performed.
+Docker Compose runs the frontend on http://127.0.0.1:5175 and backend on http://127.0.0.1:8002, using the selected Groq provider (optional Windows Ollama uses `host.docker.internal:11434`). Both images and container health are verified. SQLite uses a persistent named volume; the original native database is preserved separately. Run `docker compose up -d --build --wait --wait-timeout 120`; stop with `docker compose down` (retain the volume). See [deployment instructions](docs/DEPLOYMENT.md) for first-time database copying, architecture, live verification and troubleshooting. Native startup above remains available. Render publication is now verified; see the current Render handover.
 
 Use persistent PostgreSQL on hosting without a persistent disk. Production requires APP_ACCESS_TOKEN, exact CORS origins, HTTPS and a private demonstration audience. Set the frontend's public VITE_API_BASE_URL to the backend `/api/v1` URL; never put a Gemini/LangSmith key in a VITE variable. Enter the shared application access token under Settings when using a protected deployment. This academic shared-token access is not a multi-user authentication system.
 

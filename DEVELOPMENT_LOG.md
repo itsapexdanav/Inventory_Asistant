@@ -379,3 +379,18 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: Dockerfile.render, render.yaml, docker-compose.yml, backend/app/config.py, backend/app/main.py, backend/migrations/env.py, backend/tests/test_render.py, frontend/src/Layout.tsx, frontend/playwright.render.config.ts, frontend/e2e-render/render.spec.ts, scripts/migrate_to_postgres.py, docs/RENDER_DEPLOYMENT.md, docs/render_data_transfer_verification.json, docs/render_blueprint_verification.json, docs/render_predeployment_verification.json, docs/render_local_browser_verification.json, docs/screenshots/render-local-01-settings.png, docs/screenshots/render-local-02-overview.png, docs/screenshots/render-local-03-mobile.png, README.md, CHANGELOG.md
 - Verification: Render Blueprint validated; full-stack image built; 56 backend and eight UI tests passed; local 512MB/0.1CPU API/browser checks passed without inference; approved cloud PostgreSQL transfer matched all 14 application tables; overwrite refusal and source preservation verified; secrets excluded.
 - Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.
+
+- User explicitly approved pushing seven tested commits and deployment verification updates. Initial Git push waited on GCM account selection; a per-command known-username/cached-credential retry succeeded without exposing credentials or changing global Git settings. GitHub main now contains 7893a29.
+- Created free Docker web service inventory-assistant in Singapore (srv-dcfaoputlv9c73cv0iq0), assigned https://inventory-assistant-e55b.onrender.com, initial deploy dep-dcfaoq6tlv9c73cv0kh0. Auto-deploy remains off. Build/rollout monitoring underway; public runtime not yet claimed verified.
+
+## Render publication verified (2026-12-13)
+- Render deploy dep-dcfaoq6tlv9c73cv0kh0 reached live on source 7893a29 in 141.486 s; app https://inventory-assistant-e55b.onrender.com. Web service and database plan verified Free, Singapore. No paid disk, autoscaling or billing enabled.
+- Public HTTP health/docs/SPA passed; business API refuses missing token (401); .env/.env.render and missing API/assets return 404. Preserved 60 products, 40 forecasts, 26 recommendations, three sessions and six role definitions verified via authenticated API.
+- Actual public Playwright check passed in 22.3s (30.1s runner): private token entry, all 11 pages, theme/mobile, zero page errors, all POSTs blocked. No additional Groq requests used. All 14 cloud record digests match the approved snapshot after verification; native records unchanged.
+- Captured/reviewed real public screenshots and prepared final handover. User approved pushing deployment verification updates; final docs will be committed/pushed without a new approval question.
+
+## 2026-12-13T20:10:23+05:30 — M8 / 8.2 Render public deployment verified — completed
+- Task/commit: docs(render): record live deployment and public browser verification
+- Implementation/files: README.md, docs/RENDER_DEPLOYMENT.md, docs/DEPLOYMENT.md, docs/GROQ_SETUP.md, docs/EVIDENCE_INDEX.md, docs/render_live_verification.json, docs/render_live_browser_verification.json, docs/render_resources.json, docs/screenshots/render-live-01-settings.png, docs/screenshots/render-live-02-overview.png, docs/screenshots/render-live-03-mobile.png, CHANGELOG.md
+- Verification: Approved source7893a29 live at inventory-assistant-e55b.onrender.com in141.486s; public API/auth/export checks and all11 browser pages passed; all14 hosted digests match; actual public screenshots retained; no extra Groq inference or paid resource; private credentials excluded.
+- Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.

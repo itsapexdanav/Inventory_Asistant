@@ -1,6 +1,6 @@
 # Deployment
 
-Native local execution is verified. Docker runtime verification is recorded below. Public hosting and hosted PostgreSQL remain unverified.
+Native and Docker execution are verified. Render full-stack hosting and approved PostgreSQL data transfer are now verified: [live deployment handover](RENDER_DEPLOYMENT.md).
 
 ## Docker with Groq (optional native Windows Ollama)
 
@@ -130,15 +130,18 @@ bindings. When Ollama is explicitly selected, a stopped native service causes li
 
 Import this repository after you choose to push it. Set project Root Directory `frontend`, build `npm run build`, output `dist`. Set public `VITE_API_BASE_URL=https://YOUR-BACKEND/api/v1`. `frontend/vercel.json` preserves client-side routes. Rebuild after changing a VITE variable. No Groq/Gemini/LangSmith secrets belong on the frontend. See [Vercel Vite documentation](https://vercel.com/docs/frameworks/frontend/vite).
 
-## Render backend
+## Render full-stack service
 
-Configuration example is `render.yaml`; importing it is a separate user action. It does not provision a paid database. Configure Python runtime, build `pip install -r backend/requirements.txt`, start:
+The current deployment uses `render.yaml` and `Dockerfile.render` to build React
+and serve it from FastAPI on one HTTPS origin. Select Docker runtime, repository
+root context, `./Dockerfile.render`, Free plan and Singapore region. Docker's CMD
+runs Alembic then one Uvicorn process on `$PORT`; no Python build/start override
+is needed. The existing `inventory-assistant-db` PostgreSQL database is referenced
+by name. Private keys and the app token are runtime backend variables only.
 
-```sh
-python -m alembic upgrade head && python -m uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
-```
-
-Health path `/api/v1/health`. Run a single process without multiple Uvicorn workers. See [Render FastAPI documentation](https://render.com/docs/deploy-fastapi).
+Current URL, access instructions, expiry and actual evidence are in
+[RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md). A separate Vercel frontend remains
+optional; the deployed same-origin site does not require it or cross-origin CORS.
 
 Required production environment:
 
@@ -146,7 +149,8 @@ Required production environment:
 APP_ENV=production
 DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST/DATABASE
 APP_ACCESS_TOKEN=<a-long-random-shared-demo-token>
-CORS_ORIGINS=https://YOUR-FRONTEND.vercel.app
+CORS_ORIGINS=
+# For an optional separate frontend, set its exact HTTPS origin instead.
 LLM_PROVIDER=groq
 GROQ_API_KEY=<server-only>
 GROQ_MODEL=openai/gpt-oss-20b
@@ -158,7 +162,7 @@ LANGSMITH_TRACING=false
 LANGSMITH_PROJECT=inventory-assistant
 ```
 
-Use a persistent hosted PostgreSQL service you choose; confirm service pricing yourself before enabling billing. Do not use SQLite on ephemeral hosting. Configure provider-required TLS (e.g. `?sslmode=require`) on PostgreSQL. Migrations are dialect compatible by construction but a real PostgreSQL deployment has not been tested. Back up the database before upgrades; archived product history should be retained.
+Use a persistent hosted PostgreSQL service you choose; confirm service pricing yourself before enabling billing. Do not use SQLite on ephemeral hosting. Configure provider-required TLS (e.g. `?sslmode=require`) on PostgreSQL. Real PostgreSQL migrations, approved record transfer and authenticated public API access have now been verified on Render. Back up the database before upgrades; archived product history should be retained.
 
 Optional US LangSmith: set LANGSMITH_API_KEY, LANGSMITH_TRACING=true, LANGSMITH_ENDPOINT=https://api.smith.langchain.com, plus workspace/agent settings when your account needs them. Traces can transmit query and inventory data. Use synthetic data unless you have made an appropriate data-sharing decision.
 
@@ -168,7 +172,15 @@ Host sleep/restart interrupts queued jobs. On startup, unfinished runs are marke
 
 ## Manual deployment acceptance
 
-Verify health; authenticate frontend; load/confirm synthetic data only into an empty demo DB; generate a forecast; run a live graph; verify trace delivery in your selected LangSmith project; approve a local draft; restart the service and confirm records persist. Only after these steps can a public deployment be described as verified.
+This rollout verified actual public hosting, access protection, preserved PostgreSQL
+records, exports, all eleven browser pages and theme/mobile behavior. Numerical
+CRUD/import/forecast/approval/scenario mutations were verified on the same Render
+image under 512 MB / 0.1 CPU locally. Hosted inference and service-restart jobs
+were deliberately not repeated; no extra Groq quota or production-capacity claim
+is made. Existing live Groq/LangSmith proof is documented separately. For future
+full acceptance tests, explicitly budget LLM calls, use an appropriate test dataset
+and verify traces/persistence for the selected environment. Do not seed/reset the
+already-populated live database.
 
 Current selection: Groq in strict live mode. Current Groq verification is recorded in
 [GROQ_SETUP.md](GROQ_SETUP.md); historical native/Docker Qwen verification is retained separately.
@@ -180,4 +192,4 @@ See [Docker verification](DOCKER_VERIFICATION.md) for measured results and limit
 
 The verified native local setup uses Ollama on 127.0.0.1:11434 and the already installed qwen3:4b-instruct-2507-q4_K_M tag. Set LLM_PROVIDER=ollama, OLLAMA_MODEL to that exact tag, OLLAMA_NUM_CTX=8192, AGENT_MODE=live and LLM_TIMEOUT_SECONDS=120. No Gemini key is needed for this selection; leave existing cloud keys private and unchanged.
 
-Ollama is an external inference service, not bundled into the backend image. A Docker container's 127.0.0.1 is the container itself. Container/remote hosting needs an explicitly configured reachable private Ollama endpoint; do not expose an unauthenticated Ollama service publicly. The container-to-Windows Ollama endpoint has been probed successfully; Docker workflow evidence is recorded separately. Remote hosted Ollama is unverified. Hosted Gemini remains selectable only with working project inference access. No additional hosting or billing has been provisioned.
+Ollama is an external inference service, not bundled into the backend image. A Docker container's 127.0.0.1 is the container itself. Container/remote hosting needs an explicitly configured reachable private Ollama endpoint; do not expose an unauthenticated Ollama service publicly. The container-to-Windows Ollama endpoint has been probed successfully; Docker workflow evidence is recorded separately. Remote hosted Ollama is unverified. Hosted Gemini remains selectable only with working project inference access. This historical local-provider verification enabled no billing; the later Groq Render deployment is documented above.
