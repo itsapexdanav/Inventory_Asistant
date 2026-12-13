@@ -28,12 +28,7 @@ def main():
     )
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
-    headers = (
-        {"Authorization": "Bearer " + settings.app_access_token}
-        if settings.app_access_token
-        else {}
-    )
-    client = httpx.Client(base_url=args.base_url, headers=headers, timeout=180)
+    client = httpx.Client(base_url=args.base_url, timeout=180)
     report = {
         "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
         "base_url": args.base_url,

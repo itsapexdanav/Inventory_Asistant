@@ -18,7 +18,6 @@ os.environ["LANGSMITH_API_KEY"] = ""
 os.environ["GEMINI_API_KEY"] = ""
 os.environ["GROQ_API_KEY"] = ""
 os.environ["APP_ENV"] = "test"
-os.environ["APP_ACCESS_TOKEN"] = ""
 os.environ["CORS_ORIGINS"] = "http://127.0.0.1:5174"
 sys.path.insert(0, str(ROOT))
 

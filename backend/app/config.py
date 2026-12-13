@@ -40,7 +40,6 @@ class Settings(BaseSettings):
     langsmith_workspace_id: str = ""
     langsmith_agent_id: str = ""
     langsmith_agent_environment: str = ""
-    app_access_token: str = ""
 
     @property
     def execution_mode(self) -> str:

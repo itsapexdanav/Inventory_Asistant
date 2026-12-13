@@ -28,7 +28,6 @@ def test_render_refuses_ephemeral_sqlite_before_serving(monkeypatch):
 
     monkeypatch.setenv("RENDER", "true")
     monkeypatch.setattr(settings, "app_env", "production")
-    monkeypatch.setattr(settings, "app_access_token", "offline-test-token")
     monkeypatch.setattr(settings, "database_url", "sqlite:///./never-created.db")
     with pytest.raises(RuntimeError, match="persistent PostgreSQL"):
         with TestClient(app):

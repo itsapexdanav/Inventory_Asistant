@@ -15,8 +15,6 @@ services:
         fromDatabase:
           name: inventory-assistant-db
           property: connectionString
-      - key: APP_ACCESS_TOKEN
-        generateValue: true
       - key: CORS_ORIGINS
         value: ""
       - key: LLM_PROVIDER

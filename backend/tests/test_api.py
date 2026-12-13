@@ -53,17 +53,28 @@ def test_scenario_and_explicit_approval(client):
     assert client.get("/api/v1/products/1").json()["current_stock"] == before
 
 
-def test_production_access_and_cors(client, monkeypatch):
+def test_public_production_demo_and_cors(client, monkeypatch):
     from backend.app.config import settings
 
-    monkeypatch.setattr(settings, "app_access_token", "test-protected-token")
-    assert client.get("/api/v1/config").status_code == 401
+    monkeypatch.setattr(settings, "app_env", "production")
+    assert client.get("/api/v1/config").status_code == 200
+    assert client.get("/api/v1/products").status_code == 200
     assert (
-        client.get(
-            "/api/v1/config", headers={"Authorization": "Bearer test-protected-token"}
-        ).status_code
+        client.get("/api/v1/config", headers={"Authorization": "Bearer obsolete-token"}).status_code
         == 200
     )
+    created = client.post(
+        "/api/v1/products",
+        json={
+            "sku": "PUBLIC-DEMO",
+            "name": "Anonymous demo product",
+            "category_id": 1,
+            "supplier_id": 1,
+            "unit_cost": "1.00",
+            "selling_price": "2.00",
+        },
+    )
+    assert created.status_code == 201
     response = client.options(
         "/api/v1/products",
         headers={

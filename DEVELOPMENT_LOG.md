@@ -394,3 +394,14 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: README.md, docs/RENDER_DEPLOYMENT.md, docs/DEPLOYMENT.md, docs/GROQ_SETUP.md, docs/EVIDENCE_INDEX.md, docs/render_live_verification.json, docs/render_live_browser_verification.json, docs/render_resources.json, docs/screenshots/render-live-01-settings.png, docs/screenshots/render-live-02-overview.png, docs/screenshots/render-live-03-mobile.png, CHANGELOG.md
 - Verification: Approved source7893a29 live at inventory-assistant-e55b.onrender.com in141.486s; public API/auth/export checks and all11 browser pages passed; all14 hosted digests match; actual public screenshots retained; no extra Groq inference or paid resource; private credentials excluded.
 - Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.
+
+## Open public demo requested (2026-12-13)
+- User explicitly requested removal of deployment-token access so the project is open to everyone. Removed server authentication/startup token requirement, frontend token/header/storage UI, private local token configuration and Blueprint token generation.
+- Existing API request/size limits, Groq pacing/budgets, six-agent graph, human approval and private provider keys remain. Visitors can read/edit demo records and consume the shared Groq quota, as communicated.
+- Updating anonymous production/browser tests and deployment docs; will deploy the same existing free Render service without resetting PostgreSQL or making inference calls.
+
+## 2026-12-13T20:23:33+05:30 — M8 / 8.2 owner-requested open demo access — completed
+- Task/commit: feat(demo): remove deployment-token requirement for public access
+- Implementation/files: .env.example, backend/app/config.py, backend/app/main.py, backend/tests/test_api.py, backend/tests/test_render.py, frontend/src/Layout.tsx, frontend/src/api.ts, frontend/src/pages/Workspace.tsx, frontend/e2e-render/render.spec.ts, render.yaml, scripts/e2e_server.py, scripts/verify_docker.py, docs/API_REFERENCE.md, docs/PROJECT_WALKTHROUGH.md, docs/RENDER_DEPLOYMENT.md, docs/DEPLOYMENT.md, docs/GROQ_SETUP.md, README.md, CHANGELOG.md
+- Verification: 56 backend and eight frontend tests passed; production anonymous reads and writes verified in isolation; lint/production build passed; provider secrets, rate/size limits, Groq budgets and human approval preserved. Public redeployment and clean-browser proof follow.
+- Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.

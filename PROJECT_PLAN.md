@@ -216,3 +216,8 @@ Final running application: native local Qwen in strict live mode, LangSmith enab
 - Public hosting/PostgreSQL are now verified; historical earlier unverified entries are superseded. Hosted LLM inference was intentionally not repeated to conserve quota. User must use private APP_ACCESS_TOKEN in Settings and back up new hosted data before the 12 January 2027 database expiry.
 
 - Verified M8 / 8.2 Render public deployment verified: docs(render): record live deployment and public browser verification. Evidence: Approved source7893a29 live at inventory-assistant-e55b.onrender.com in141.486s; public API/auth/export checks and all11 browser pages passed; all14 hosted digests match; actual public screenshots retained; no extra Groq inference or paid resource; private credentials excluded.
+
+## Open public demo update
+- User explicitly authorized public access for sharing. Remove app token requirement/UI/config while keeping private provider keys, existing rate/quota controls, six agents and human approval. Anonymous production GET/POST regression and clean-browser public checks required before handover.
+
+- Verified M8 / 8.2 owner-requested open demo access: feat(demo): remove deployment-token requirement for public access. Evidence: 56 backend and eight frontend tests passed; production anonymous reads and writes verified in isolation; lint/production build passed; provider secrets, rate/size limits, Groq budgets and human approval preserved. Public redeployment and clean-browser proof follow.

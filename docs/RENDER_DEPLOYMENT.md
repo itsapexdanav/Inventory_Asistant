@@ -15,10 +15,11 @@ Verified live on 13 December 2026. Public health: `/api/v1/health`; API docs:
 141.486 seconds, including image build and rollout. Web service and PostgreSQL
 are both on the **Free** plan in Singapore; auto-deploy is off.
 
-Open **Settings** and paste the private APP_ACCESS_TOKEN from the ignored root
-`.env.render` (without its quotes) into **Deployment access token**, then click
-**Save tab access**. Do not paste a Groq/LangSmith/Render API key into that field.
-The token is not published in this repository or conversation.
+The demo is now intentionally open to everyone. No access token, sign-in or
+Settings step is required. Visitors can read/edit demo records and run the AI
+workflows using the owner's shared Groq quota. Existing rate limits, bounded
+workflow admission, Groq budgets and explicit local-draft approval remain.
+Provider keys and database credentials are still backend-only.
 
 [Render service dashboard](https://dashboard.render.com/web/srv-dcfaoputlv9c73cv0iq0).
 
@@ -31,7 +32,7 @@ The web service must use:
 - Health path: `/api/v1/health`; container binds `0.0.0.0:$PORT` (default 10000).
 - Automatic deploy trigger: off. Source/deployment updates are explicit.
 - PostgreSQL: `inventory-assistant-db`, internal connection string in DATABASE_URL.
-- APP_ENV=production; a private APP_ACCESS_TOKEN is mandatory.
+- APP_ENV=production; public demo access without APP_ACCESS_TOKEN.
 - LLM_PROVIDER=groq; GROQ_MODEL=openai/gpt-oss-20b; AGENT_MODE=live.
 - Groq output cap 512; per-workflow request cap 12; pacing 10 seconds; no automatic retries.
 - LangSmith tracing enabled with the existing private US project configuration.
@@ -39,14 +40,8 @@ The web service must use:
 
 Groq/LangSmith/DB/app secrets go only into the Render backend environment. The
 Render control-plane API key must never be sent to the application. Local private
-configuration is stored in ignored `.env.render`; the app access token is there
-as APP_ACCESS_TOKEN. Do not paste keys into chat or commit these files.
-
-On the hosted application, open **Settings**, enter the APP_ACCESS_TOKEN value
-(without dotenv quotes) under **Deployment access token**, and select **Save tab
-access**. The token stays in that tab's session storage. The public HTML/health/docs
-are available without it; business API requests require it. This is existing
-shared-token academic access protection, not multi-user identity management.
+provider/database configuration stays in ignored `.env.render`; no access token
+is generated or stored. Public HTML, APIs and workflows are accessible directly.
 
 ## Data preservation
 
@@ -95,8 +90,7 @@ were used for this Render deployment preparation.
   forecasting models, explicit human approval, non-mutating scenario and
   preservation on repeated demo seed.
 - The migration helper's refusal of a populated PostgreSQL target was verified.
-- Actual public API checks passed: health/docs/SPA routes, 401 for unauthenticated
-  business requests, authenticated records, six role definitions and CSV export.
+- The original protected rollout checked 401 access before the owner requested an open demo. Current anonymous checks are recorded in the open-access update below.
 - All 14 cloud table digests still matched after verification. Hidden env-file
   paths and missing API/assets returned 404, never the SPA page.
 - Public browser check passed in 22.3 seconds (30.1 seconds with runner): token
@@ -125,3 +119,12 @@ were pushed only after explicit user approval. Secrets and private env files sta
 ignored. The native database and prior two-container application were not reset.
 Future code changes require an explicit deploy because auto-deploy is disabled;
 use the Render dashboard's Manual Deploy action when ready.
+
+## Open-access update
+
+The owner explicitly requested removing the deployment-token requirement. The
+backend gate/startup requirement, frontend token form/header handling and Render
+environment variable are removed. Earlier protected-deployment JSON/screenshots
+remain historical evidence; current anonymous checks are recorded separately.
+Anonymous users can also mutate demo data and spend the shared Groq quota. No
+provider secret is exposed, and strict live mode/rate limits/human approvals stay.

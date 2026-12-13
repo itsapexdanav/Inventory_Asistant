@@ -3,11 +3,9 @@ export async function api<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
-  const token = sessionStorage.getItem("accessToken");
   const headers = new Headers(options.headers);
   if (options.body && !(options.body instanceof FormData))
     headers.set("Content-Type", "application/json");
-  if (token) headers.set("Authorization", `Bearer ${token}`);
   let response: Response;
   try {
     response = await fetch(base + path, { ...options, headers });
@@ -31,10 +29,7 @@ export async function api<T>(
 export const post = <T>(path: string, data: unknown = {}) =>
   api<T>(path, { method: "POST", body: JSON.stringify(data) });
 export async function download(path: string, filename: string) {
-  const token = sessionStorage.getItem("accessToken");
-  const response = await fetch(base + path, {
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
-  });
+  const response = await fetch(base + path);
   if (!response.ok) throw new Error("Download failed. Check access and retry.");
   const url = URL.createObjectURL(await response.blob());
   const a = document.createElement("a");

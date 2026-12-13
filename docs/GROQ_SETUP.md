@@ -95,8 +95,8 @@ keys/project in backend environment variables if tracing is desired.
 
 For a Vercel frontend, use root `frontend`, build `npm run build`, output `dist`,
 and public `VITE_API_BASE_URL=https://YOUR-BACKEND/api/v1`. Set backend CORS_ORIGINS
-to the exact frontend origin. Production requires a strong APP_ACCESS_TOKEN;
-enter it in frontend Settings for that browser tab. No LLM key belongs there.
+to the exact frontend origin. The current Render demonstration is intentionally public and requires no access
+token. LLM keys remain backend-only; public requests consume the shared quota.
 
 The Render full-stack Docker deployment now uses the approved free exam PostgreSQL database; see [actual hosted handover](RENDER_DEPLOYMENT.md). Additional deployments require a persistent
 DATABASE_URL. Preserve existing records with a backup/migration plan. Do not use

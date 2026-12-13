@@ -65,3 +65,7 @@ Milestone entries were consolidated during verification. Live service connectivi
 - Deployed the approved source to https://inventory-assistant-e55b.onrender.com on a free Singapore Docker service with free PostgreSQL. User explicitly approved source and verification pushes.
 - Verified actual public health, token protection, preserved records, exports, six role definitions, all eleven browser pages and dark/mobile layout; zero extra Groq inference requests.
 - All 14 copied application table digests still match; native records remain intact. Added public screenshots and measured deployment/API/browser evidence. Database expires 12 January 2027.
+
+## Open public demo (2026-12-13)
+- Removed deployment-token middleware, production token requirement, Settings token form, browser authorization-header handling and Blueprint token generation at the owner request.
+- Public visitors can read/edit demo data and run AI workflows; provider keys, API request/size limits, Groq pacing/budgets and human purchase approval remain.

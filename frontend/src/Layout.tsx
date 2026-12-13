@@ -53,6 +53,7 @@ export default function Layout() {
     queryFn: () => api<Config>("/config"),
   });
   useEffect(() => {
+    sessionStorage.removeItem("accessToken");
     applyTheme(theme);
     const m = matchMedia("(prefers-color-scheme: dark)");
     const f = () => applyTheme(theme);
@@ -136,7 +137,7 @@ export default function Layout() {
             <Badge tone={config?.agent_mode === "live" ? "green" : "amber"}>
               <i className="dot" />
               {!config
-                ? "API access required"
+                ? "Connecting?"
                 : config.agent_mode === "live"
                   ? `${providerLabel(config.llm_provider)} - Live mode`
                   : "Fallback mode"}

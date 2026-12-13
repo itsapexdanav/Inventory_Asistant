@@ -2,7 +2,7 @@
 
 Base URL: `http://127.0.0.1:8000/api/v1`. Interactive OpenAPI: `/docs`.
 
-All request bodies are validated by Pydantic. Product pages, forecasts, import previews and queued/run responses have explicit response schemas. Configuration returns availability flags only. Production/shared-token protection applies to every versioned route except health; send `Authorization: Bearer <APP_ACCESS_TOKEN>`. CORS preflight is exempt.
+All request bodies are validated by Pydantic. Product pages, forecasts, import previews and queued/run responses have explicit response schemas. Configuration returns availability flags only. The current demo APIs are public and require no access token or Authorization header. Provider keys remain backend-only; request/size limits, workflow bounds and explicit purchase approval still apply.
 
 | Method | Path | Behavior |
 |---|---|---|

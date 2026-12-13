@@ -158,7 +158,7 @@ Choose light, dark or system appearance and a default horizon. INR is the displa
 
 A configured key does not prove inference access. **Test connection** makes an explicit minimal provider request. An enabled tracing flag does not itself prove delivery; the separate trace verifier checks received remote spans.
 
-Appearance/default horizon are browser preferences. The optional deployment access token is distinct from the Gemini/LangSmith keys and stays in this tab's session storage.
+Appearance/default horizon are browser preferences. The demo is publicly accessible without a deployment access token. Groq/Gemini/LangSmith keys stay only in backend configuration.
 
 Read `Settings()` in [Workspace.tsx](../frontend/src/pages/Workspace.tsx), [Layout.tsx](../frontend/src/Layout.tsx), [styles.css](../frontend/src/styles.css), and [config.py](../backend/app/config.py).
 

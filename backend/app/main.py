@@ -1,5 +1,4 @@
 import os
-import secrets
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from threading import Lock
@@ -22,8 +21,6 @@ from backend.app.routes.api import router
 
 @asynccontextmanager
 async def lifespan(app):
-    if settings.app_env == "production" and not settings.app_access_token:
-        raise RuntimeError("Production requires APP_ACCESS_TOKEN")
     if os.getenv("RENDER") == "true" and not settings.resolved_database_url.startswith(
         "postgresql"
     ):
@@ -55,16 +52,6 @@ _request_lock = Lock()
 
 @app.middleware("http")
 async def protect_api(request: Request, call_next):
-    if (
-        request.url.path.startswith("/api/v1")
-        and request.url.path != "/api/v1/health"
-        and request.method != "OPTIONS"
-        and settings.app_access_token
-    ):
-        if not secrets.compare_digest(
-            request.headers.get("authorization", ""), "Bearer " + settings.app_access_token
-        ):
-            return JSONResponse(status_code=401, content={"detail": "Valid access token required"})
     if (
         settings.app_env == "production"
         and request.url.path.startswith("/api/v1")

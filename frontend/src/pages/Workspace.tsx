@@ -1,5 +1,5 @@
 import { providerLabel } from "../provider";
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Download, Printer, ShieldCheck } from "lucide-react";
 import { api, post, download, money } from "../api";
@@ -254,7 +254,6 @@ export function Settings() {
   const [horizon, setHorizon] = useState(
     localStorage.getItem("horizon") || "30",
   );
-  const [token, setToken] = useState("");
   const toast = useToast();
   const check = useMutation({
     mutationFn: () =>
@@ -401,36 +400,6 @@ export function Settings() {
                 <p>{config.data?.synthetic_dataset}</p>
               </div>
               <Badge>Seed 42</Badge>
-            </div>
-            <div className="setting-row">
-              <div>
-                <h3>Restricted deployment access</h3>
-                <p>
-                  Paste your deployment access token here only when using a
-                  protected backend. It stays in this tab’s session storage.
-                </p>
-              </div>
-              <div style={{ maxWidth: 250 }}>
-                <input
-                  type="password"
-                  aria-label="Deployment access token"
-                  value={token}
-                  onChange={(e) => setToken(e.target.value)}
-                  autoComplete="off"
-                />
-                <Button
-                  style={{ marginTop: 8 }}
-                  onClick={() => {
-                    if (token) sessionStorage.setItem("accessToken", token);
-                    else sessionStorage.removeItem("accessToken");
-                    setToken("");
-                    void config.refetch();
-                    toast("Tab access configuration updated");
-                  }}
-                >
-                  Save tab access
-                </Button>
-              </div>
             </div>
             <p className="muted" style={{ fontSize: 11, marginTop: 15 }}>
               Version 0.1.0 · FastAPI / React / LangGraph · Approval saves local

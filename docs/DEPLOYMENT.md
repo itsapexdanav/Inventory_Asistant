@@ -148,7 +148,6 @@ Required production environment:
 ```dotenv
 APP_ENV=production
 DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST/DATABASE
-APP_ACCESS_TOKEN=<a-long-random-shared-demo-token>
 CORS_ORIGINS=
 # For an optional separate frontend, set its exact HTTPS origin instead.
 LLM_PROVIDER=groq
@@ -166,13 +165,17 @@ Use a persistent hosted PostgreSQL service you choose; confirm service pricing y
 
 Optional US LangSmith: set LANGSMITH_API_KEY, LANGSMITH_TRACING=true, LANGSMITH_ENDPOINT=https://api.smith.langchain.com, plus workspace/agent settings when your account needs them. Traces can transmit query and inventory data. Use synthetic data unless you have made an appropriate data-sharing decision.
 
-Set the shared APP_ACCESS_TOKEN through the frontend Settings panel (tab session storage). All non-health versioned API routes require it when configured; production startup refuses an empty token. CORS preflight is allowed. Production uses a basic 240-request/minute/IP, per-process limiter and bounded workflow admission. Terminate HTTPS at the host. This is academic shared-token protection, not identity management or per-user authorization; use a restricted audience and do not expose an unrestricted write-enabled public app. OpenAPI docs show schemas without business records; actual API calls remain protected.
+The current demonstration is deliberately open to all visitors. No app access
+token is required. Business APIs permit public reads/writes and AI requests,
+while provider secrets remain backend-only. Production request/size limits,
+bounded admission, Groq pacing and explicit purchase approvals remain. This is
+an academic public demo rather than a multi-user authorization system.
 
 Host sleep/restart interrupts queued jobs. On startup, unfinished runs are marked failed and must be resubmitted. There is no distributed durable worker or job-resume checkpoint. Local artifacts remain in the persistent database; rotating filesystem logs on ephemeral hosts can be lost. A production system should use durable workers, centralized audit logs, proper authentication, budgets/quotas and retention rules.
 
 ## Manual deployment acceptance
 
-This rollout verified actual public hosting, access protection, preserved PostgreSQL
+This rollout verified actual public hosting, preserved PostgreSQL
 records, exports, all eleven browser pages and theme/mobile behavior. Numerical
 CRUD/import/forecast/approval/scenario mutations were verified on the same Render
 image under 512 MB / 0.1 CPU locally. Hosted inference and service-restart jobs
