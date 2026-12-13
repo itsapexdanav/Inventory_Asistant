@@ -19,3 +19,8 @@ Milestone entries were consolidated during verification. Live service connectivi
 - Added strict live failure semantics, safe provider diagnostics and correlated workflow/trace IDs.
 - Prevented offline tests from using locally configured credentials; backend suite now 40 tests.
 - Added reusable supported-API trace verifier and credential-free service evidence.
+
+## 2026-12-13
+- Reinvestigated Gemini free-tier access using model discovery and two direct REST probes; both inference calls remain project-denied.
+- Documented supported free inference options without changing providers or enabling billing.
+- Added a beginner walkthrough of all eleven pages, six agents and real source-level workflows.

@@ -215,3 +215,17 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: scripts/verify_workflows.py, docs/service_verification.json, docs/provider_status.json, docs/screenshots, README.md, CHANGELOG.md, docs/AGENT_DESIGN.md, docs/ARCHITECTURE.md, docs/DEPLOYMENT.md, docs/EVIDENCE_INDEX.md, docs/TESTING.md, docs/VIVA_GUIDE.md
 - Verification: Authenticated US LangSmith; verified four full remote graph/node/tool trace trees covering all six roles, including shared forecast reuse and pending human approval. Gemini inference 403 documented; user selected fallback. Six actual screenshots retained; secret-value scan passed.
 - Next: following numbered activity; external live verification remains pending until credentials.
+
+## 2026-12-13T11:59:51+05:30 - M4 / 4.1 provider investigation - in progress
+- User requires genuine live LLM routing/tool use and a beginner walkthrough. Preserved clean existing work; no provider switch or billing changes.
+- Root Gemini key is present, configured model is discoverable, Vertex AI is explicitly disabled, SDK versions inspected. No alternate cloud credentials configured.
+- Direct REST probes against configured gemini-3.5-flash-lite and comparison gemini-2.5-flash both returned 403 PERMISSION_DENIED, free-tier unavailable, billing requested. No quota, invalid-key, model-not-found or verification-required indication. This reproduces the issue without LangChain or LangGraph.
+- Official Google docs confirm project/account free-tier eligibility and that another key in the same project does not fix it. Console project status and private account eligibility require user inspection; no OAuth management access is available.
+- Investigating documented Groq/OpenRouter free tiers and installed local Ollama/Qwen. Ollama and several quantized models already exist; 16 GB system RAM observed. Isolated local JSON/tool feasibility probe in progress; application remains Gemini-configured fallback.
+- Next: finish alternative preflight, document options and real source walkthrough, ask before any major provider change.
+
+## 2026-12-13T12:05:04+05:30 — M8 / 8.2 walkthrough and inference investigation — completed
+- Task/commit: docs: explain project workflows and investigate free live inference options
+- Implementation/files: README.md, CHANGELOG.md, docs/PROJECT_WALKTHROUGH.md, docs/LIVE_INFERENCE_OPTIONS.md, docs/inference_investigation.json
+- Verification: Verified walkthrough local references and eleven page sections. Gemini discovery succeeds but two direct REST models return project-level 403. Existing Ollama/Qwen passed isolated structured routing (15.52s) and tool-call (2.86s) probes; cold request timed out. No application provider switch, billing change or live graph success claimed. Awaiting approval.
+- Next: following numbered activity; external live verification remains pending until credentials.

@@ -115,3 +115,5 @@ Development history: [PROJECT_PLAN.md](PROJECT_PLAN.md), [DEVELOPMENT_LOG.md](DE
 
 
 Current service verification: all six application roles were exercised through four explicitly labelled fallback graph paths. LangSmith received their root traces, node spans and tool calls; the purchasing path reused the preceding forecast and stopped for human approval. Reproduce with `python -m scripts.verify_workflows --trace` (creates analytical artifacts and pending local drafts). The verifier uses the supported selective LangSmith Runs API and records no credentials. See [service evidence](docs/service_verification.json) and [provider status](docs/provider_status.json).
+
+Beginner guide: [Project walkthrough](docs/PROJECT_WALKTHROUGH.md), with all eleven pages, six agents and a source-level purchase-planning example. Current provider access investigation and options: [Live inference options](docs/LIVE_INFERENCE_OPTIONS.md).

@@ -120,3 +120,19 @@ Local implementation handover: eight milestones documented, real screenshots and
 - Verified M7 / 7.3 credentialed-environment follow-up: fix(agents): enforce strict live mode and isolate test credentials. Evidence: 40 backend tests passed; six UI tests and ESLint passed; browser workflow passed (33.4s). Explicit live mode cannot become fallback. Optional LangSmith address config corrected and runtime errors sanitized. Offline tests clear real credentials.
 
 - Verified M8 / 8.3 service-verification follow-up: test(observability): verify six-role fallback traces in LangSmith. Evidence: Authenticated US LangSmith; verified four full remote graph/node/tool trace trees covering all six roles, including shared forecast reuse and pending human approval. Gemini inference 403 documented; user selected fallback. Six actual screenshots retained; secret-value scan passed.
+
+## 2026-12-13 live-inference investigation
+
+- Reproduced Gemini project free-tier denial through direct REST on two listed models;
+  discovery works. This isolates the problem from the SDK, graph and model selection.
+- No billing or provider changes. Alternative-cloud keys are absent. Private AI Studio
+  eligibility/project-console checks require the user.
+- Researched eligible Gemini projects, Groq free tool/JSON inference, OpenRouter free-only
+  limits, and already installed Ollama. Existing Qwen structured JSON probe passed;
+  initial cold probe timed out. Full local-agent integration remains unverified.
+- Created docs/PROJECT_WALKTHROUGH.md with eleven real pages, six role contracts,
+  source references, example queries, data flow, mode distinctions and exam checklist.
+- Next: obtain approval for a concrete provider option, then implement and verify actual
+  strict-live routes, tools, shared state, multi-agent results, LangSmith model spans and UI.
+
+- Verified M8 / 8.2 walkthrough and inference investigation: docs: explain project workflows and investigate free live inference options. Evidence: Verified walkthrough local references and eleven page sections. Gemini discovery succeeds but two direct REST models return project-level 403. Existing Ollama/Qwen passed isolated structured routing (15.52s) and tool-call (2.86s) probes; cold request timed out. No application provider switch, billing change or live graph success claimed. Awaiting approval.

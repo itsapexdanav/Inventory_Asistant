@@ -1,0 +1,46 @@
+{
+  "checked_on_client_date": "2026-12-13",
+  "recorded_at_utc": "2026-12-13T06:34:59.293590+00:00",
+  "application_provider_changed": false,
+  "billing_enabled": false,
+  "gemini": {
+    "model_discovery": true,
+    "configured_model_listed": true,
+    "sdk_vertexai": false,
+    "rest_probes": [
+      {
+        "model": "gemini-3.5-flash-lite",
+        "http_status": 403,
+        "project_free_tier_unavailable": true
+      },
+      {
+        "model": "gemini-2.5-flash",
+        "http_status": 403,
+        "project_free_tier_unavailable": true
+      }
+    ],
+    "sdk_issue_indicated": false,
+    "live_inference_verified": false,
+    "private_console_access_available": false
+  },
+  "local_ollama": {
+    "installed": true,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "tool_capability_reported": true,
+    "ram_gb": 16,
+    "cold_json_probe": "Timed out after 60 seconds",
+    "nonthinking_json_probe": {
+      "passed": true,
+      "duration_seconds": 15.52,
+      "selected_agent": "inventory"
+    },
+    "nonthinking_tool_probe": {
+      "passed": true,
+      "duration_seconds": 2.86,
+      "selected_tool": "get_low_stock_products"
+    },
+    "full_application_live_verified": false
+  },
+  "alternate_cloud_credentials_present": false,
+  "approval": "Awaiting user choice before major provider integration"
+}
