@@ -1,24 +1,47 @@
+name: inventory-assistant
 services:
   backend:
+    image: inventory-assistant-backend:local
     build:
       context: .
       dockerfile: backend/Dockerfile
     env_file: .env
     environment:
       DATABASE_URL: sqlite:///./runtime/inventory.db
-      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      LLM_PROVIDER: ollama
+      AGENT_MODE: live
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: qwen3:4b-instruct-2507-q4_K_M
+      OLLAMA_NUM_CTX: "8192"
+      LLM_TIMEOUT_SECONDS: "120"
+      LANGSMITH_TRACING: "true"
+      CORS_ORIGINS: http://localhost:${DOCKER_FRONTEND_PORT:-5175},http://127.0.0.1:${DOCKER_FRONTEND_PORT:-5175}
     volumes:
       - inventory-data:/app/runtime
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${DOCKER_BACKEND_PORT:-8002}:8000"
+    restart: unless-stopped
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
   frontend:
+    image: inventory-assistant-frontend:local
     build:
       context: .
       dockerfile: frontend/Dockerfile
     ports:
-      - "127.0.0.1:5173:80"
+      - "127.0.0.1:${DOCKER_FRONTEND_PORT:-5175}:80"
     depends_on:
       backend:
         condition: service_healthy
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 volumes:
   inventory-data:

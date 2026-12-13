@@ -108,7 +108,7 @@ The browser test creates a unique ignored SQLite database, disables live service
 
 ## Deployment and limitations
 
-Docker Compose, Vercel and Render configurations are provided. See [deployment instructions](docs/DEPLOYMENT.md). No public deployment has been performed. Docker Compose configuration was validated; image builds were not executed because Docker Desktop's engine was unavailable.
+Docker Compose runs the frontend on http://127.0.0.1:5175 and backend on http://127.0.0.1:8002, using native Windows Ollama through `host.docker.internal:11434`. Both images and container health are verified. SQLite uses a persistent named volume; the original native database is preserved separately. Run `docker compose up -d --build --wait --wait-timeout 120`; stop with `docker compose down` (retain the volume). See [deployment instructions](docs/DEPLOYMENT.md) for first-time database copying, architecture, live verification and troubleshooting. Native startup above remains available. No public deployment has been performed.
 
 Use persistent PostgreSQL on hosting without a persistent disk. Production requires APP_ACCESS_TOKEN, exact CORS origins, HTTPS and a private demonstration audience. Set the frontend's public VITE_API_BASE_URL to the backend `/api/v1` URL; never put a Gemini/LangSmith key in a VITE variable. Enter the shared application access token under Settings when using a protected deployment. This academic shared-token access is not a multi-user authentication system.
 

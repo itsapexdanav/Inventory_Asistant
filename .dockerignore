@@ -6,6 +6,16 @@
 .env.*
 **/__pycache__
 **/*.db
+**/*.db-*
+**/*.sqlite*
+**/*.log
 runtime
+docs
+.agents
+.codex
+.aws
 frontend/test-results
 frontend/playwright-report
+
+**/.env
+**/.env.*

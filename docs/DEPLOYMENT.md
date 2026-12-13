@@ -1,19 +1,127 @@
 # Deployment
 
-Local execution is verified. No public deployment, hosted PostgreSQL connection, or Docker image build is claimed. Keep a local examination option.
+Native local execution is verified. Docker runtime verification is recorded below. Public hosting and hosted PostgreSQL remain unverified.
 
-## Docker
+## Docker with native Windows Ollama
 
-Ensure Docker Desktop's Linux engine is running. Root .env must exist. Then:
+Docker Desktop runs two Linux containers. Ollama and the existing
+`qwen3:4b-instruct-2507-q4_K_M` model stay on Windows; no model container,
+model download, GPU passthrough or paid inference is needed.
+
+```mermaid
+flowchart LR
+    Browser[Browser: localhost:5175] --> Nginx[Frontend nginx:80]
+    Nginx -->|/api/v1| API[Backend FastAPI:8000]
+    API --> Graph[Six-agent LangGraph]
+    Graph -->|host.docker.internal:11434| Ollama[Windows Ollama / existing Qwen]
+    API --> Volume[(inventory-data / SQLite)]
+    Graph -->|HTTPS / real model spans| LangSmith[US LangSmith]
+```
+
+Compose reads the ignored root `.env` at container creation, then overrides only
+Docker-specific settings: strict live Ollama, the host endpoint, the existing
+model, 8192 context, 120-second model timeout, tracing, database path and CORS.
+Native `.env` keeps `http://127.0.0.1:11434` and native startup is unchanged.
+API keys are not build arguments or image layers. Only the backend receives
+runtime secrets; Docker administrators can inspect runtime environment, so do
+not share full `docker inspect` or `docker compose config` output.
+
+Published ports bind only to `127.0.0.1`; the native app can remain on 5173/8000.
+
+| Service | Container | Windows port | Internal port |
+|---|---|---|---|
+| Frontend | inventory-assistant-frontend-1 | 5175 | 80 |
+| Backend | inventory-assistant-backend-1 | 8002 | 8000 |
+| Ollama (native Windows) | none | 11434, existing loopback listener | n/a |
+
+The frontend uses relative `/api/v1` URLs and nginx forwards them to
+`backend:8000` on the Compose network. CORS permits the two local frontend
+origins. Both services have health checks and `unless-stopped` restart policies;
+nginx waits for backend health. Health checks test HTTP/database availability;
+they do not assert that inference or LangSmith works. Verify those separately.
+Backend uses one Uvicorn process, runs Alembic before serving, and writes SQLite
+and rotating logs under `/app/runtime` in the persistent named volume
+`inventory-assistant_inventory-data`. Docker JSON logs also rotate.
+
+### Start, stop and rebuild
+
+Run these from the repository root with Docker Desktop and native Ollama running:
 
 ```powershell
 docker compose config --quiet
-docker compose up --build
+docker compose up -d --build --wait --wait-timeout 120
+docker compose ps
+# Stop containers, retaining them and the data volume:
+docker compose stop
+# Restart stopped containers:
+docker compose start --wait
+# Rebuild and apply code/environment changes:
+docker compose up -d --build --wait --wait-timeout 120
+# Remove application containers/network, retaining the data volume:
+docker compose down
+# Start again with the SAME database:
+docker compose up -d --wait --wait-timeout 120
 ```
 
-Frontend http://127.0.0.1:5173; backend http://127.0.0.1:8000. The backend runs migrations before Uvicorn, the frontend waits for health, and nginx proxies `/api` and handles SPA routes. `inventory-data` is a named persistent volume mounted at `/app/runtime`, including the SQLite DB and rotating logs. Confirm **Load demo dataset** in the UI if the database is empty. Do not remove the volume to reset data without a backup and explicit intent.
+Do not use `down -v`, volume deletion, or seed resets. After changing `.env`, use
+`up -d --force-recreate --wait` because `restart` does not reload container env.
+Optional `DOCKER_FRONTEND_PORT` and `DOCKER_BACKEND_PORT` override the defaults;
+Compose also adjusts CORS. These do not change native startup ports.
 
-Both published ports bind to 127.0.0.1. Root .env and runtime data are excluded from image build context. Backend runs as a non-root user. Container files are supplied but build/run are not verified: Docker CLI was installed, while `docker info` could not connect to the stopped Docker Desktop Linux engine. Compose configuration validation passed.
+- Application: http://127.0.0.1:5175
+- Same-origin API: http://127.0.0.1:5175/api/v1/health
+- Direct backend: http://127.0.0.1:8002/api/v1/health
+- Swagger: http://127.0.0.1:8002/docs (also `/docs` through nginx)
+
+### Preserve or initialize data
+
+This machine's existing native database was copied into the empty volume with
+SQLite's online backup API, including committed WAL data. Every table's sorted
+record digest was compared after installation. The original `inventory.db` stays
+untouched; Docker and native databases subsequently evolve independently.
+
+For a NEW empty Docker volume only, take a consistent snapshot and install it
+before first startup (choose an unused snapshot destination):
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.docker_database snapshot inventory.db runtime/docker-bootstrap/inventory.db
+docker compose build
+docker compose run --rm --no-deps --volume "${PWD}/runtime/docker-bootstrap:/bootstrap:ro" backend python -m scripts.docker_database install /bootstrap/inventory.db /app/runtime/inventory.db
+docker compose up -d --wait --wait-timeout 120
+```
+
+The helper refuses any existing destination. Never run the installation against
+a populated volume. For an intentionally fresh demo instead, start normally and
+confirm **Load demo dataset** in Data management. Seeding preserves existing
+products and never runs automatically. Samples are included in the backend image.
+
+### Verify and troubleshoot
+
+```powershell
+docker compose exec -T backend python -m alembic current
+docker compose exec -T backend python -m scripts.verify_docker --live
+docker compose cp backend:/app/runtime/docker_functional_verification.json runtime/docker-verification.json
+docker stats --no-stream inventory-assistant-backend-1 inventory-assistant-frontend-1
+docker compose logs --tail 50 backend frontend
+cd frontend
+npx playwright test --config playwright.docker.config.ts
+```
+
+The verifier writes labelled test products/imports, forecasts and approved LOCAL
+drafts to the Docker database only. It asserts strict live mode, different routes,
+all six roles, actual tools, shared forecast IDs and received LangSmith LLM spans.
+It does not send purchase orders. Browser tests use the running Docker services;
+they do not start test servers or substitute fallback. See the measured Docker
+evidence files and screenshots for actual outcomes.
+
+Docker Desktop's `host.docker.internal` reaches the Windows host
+([Docker networking](https://docs.docker.com/desktop/features/networking/networking-how-tos/)).
+The actual container probe reached this machine's loopback-bound Ollama without
+changing `OLLAMA_HOST` or firewall rules. Keep that binding; do not set
+`0.0.0.0`, publish Ollama, or download the model again. If a different machine
+cannot reach it, inspect Docker networking/firewall privately before changing
+bindings. A stopped native Ollama service causes live requests to fail explicitly;
+it never triggers silent fallback in this Compose configuration.
 
 ## Vercel frontend
 
@@ -62,4 +170,4 @@ Service status after local credential configuration: US LangSmith authentication
 
 The verified native local setup uses Ollama on 127.0.0.1:11434 and the already installed qwen3:4b-instruct-2507-q4_K_M tag. Set LLM_PROVIDER=ollama, OLLAMA_MODEL to that exact tag, OLLAMA_NUM_CTX=8192, AGENT_MODE=live and LLM_TIMEOUT_SECONDS=120. No Gemini key is needed for this selection; leave existing cloud keys private and unchanged.
 
-Ollama is an external inference service, not bundled into the backend image. A Docker container's 127.0.0.1 is the container itself. Container/remote hosting needs an explicitly configured reachable private Ollama endpoint; do not expose an unauthenticated Ollama service publicly. This container-to-Ollama/hosted setup is unverified. The verified exam option is the native local backend plus local model. Hosted Gemini remains selectable only with working project inference access. No additional hosting or billing has been provisioned.
+Ollama is an external inference service, not bundled into the backend image. A Docker container's 127.0.0.1 is the container itself. Container/remote hosting needs an explicitly configured reachable private Ollama endpoint; do not expose an unauthenticated Ollama service publicly. The container-to-Windows Ollama endpoint has been probed successfully; Docker workflow evidence is recorded separately. Remote hosted Ollama is unverified. Hosted Gemini remains selectable only with working project inference access. No additional hosting or billing has been provisioned.

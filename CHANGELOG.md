@@ -30,3 +30,10 @@ Milestone entries were consolidated during verification. Live service connectivi
 - Added separate LLM planning/next-step decisions, native tool calls, bounded context and plan/dependency safeguards.
 - Verified all six roles, different strict-live paths, shared forecast reuse and actual LangSmith LLM/tool spans.
 - Added provider/model-aware frontend status without changing layout/themes; backend 48 tests and frontend seven component tests pass, with production build verified.
+
+## Docker runtime implementation (2026-12-13)
+- Built frontend/backend images; both containers reached healthy status on loopback ports 5175/8002.
+- Connected to existing native Windows Qwen without exposing Ollama or downloading models.
+- Pinned strict live Qwen and tracing, added frontend health checks and rotating container logs.
+- Installed a consistent copy of the native database into a new persistent volume; verified all 15 table record digests match and Alembic is at head.
+- Added overwrite-refusing snapshot/install helper and Docker startup/deployment instructions.

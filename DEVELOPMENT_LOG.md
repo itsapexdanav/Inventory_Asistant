@@ -271,3 +271,16 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: CHANGELOG.md, README.md, docs/AGENT_DESIGN.md, docs/ARCHITECTURE.md, docs/DEPLOYMENT.md, docs/EVIDENCE_INDEX.md, docs/LIVE_INFERENCE_OPTIONS.md, docs/PROJECT_WALKTHROUGH.md, docs/TESTING.md, docs/VIVA_GUIDE.md, docs/ollama_live_verification.json, docs/live_browser_verification.json, docs/screenshots, scripts/verify_workflows.py
 - Verification: Four real strict-live objectives passed with all six roles and distinct paths, shared forecast reuse, human approval and 32 remote Qwen LLM spans with zero errors. Sequential isolated browser exam passed; actual live UI passed in 18.567s. Updated walkthrough/setup/limits, captured live screenshots and passed secret-value/link checks.
 - Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.
+
+## Docker runtime work started (2026-12-13)
+- M8 / 8.1a: inspected Compose, images, env flags and native listeners. Docker Engine 29.9.3 responds.
+- Native frontend/backend remain on 5173/8000; Docker uses loopback-only 5175/8002 to avoid interruption.
+- Compose pins strict live Ollama, existing Qwen tag, Windows host endpoint, tracing and persistent SQLite volume.
+- Building images; actual container inference and persistence are not yet verified.
+- Existing native database will be copied with SQLite online backup, never moved, overwritten or mounted writable.
+
+## 2026-12-13T18:48:08+05:30 — M8 / 8.1a Docker runtime and data preservation — completed
+- Task/commit: feat(docker): run app with native Qwen and preserve existing data
+- Implementation/files: .dockerignore, docker-compose.yml, backend/Dockerfile, frontend/Dockerfile, frontend/nginx.conf, scripts/docker_database.py, docs/DEPLOYMENT.md, docs/docker_runtime_verification.json, README.md, CHANGELOG.md
+- Verification: Both images built; both services healthy; Windows Ollama and existing Qwen reachable; all 15 copied table digests match; Alembic 0001 head; startup timing recorded.
+- Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.

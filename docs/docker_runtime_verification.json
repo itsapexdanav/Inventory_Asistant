@@ -1,0 +1,96 @@
+{
+  "startup": {
+    "recorded_at": "2026-12-13T18:47:09.4704977+05:30",
+    "startup_seconds": 18.0751404,
+    "exit_code": 0
+  },
+  "database_bootstrap": {
+    "integrity_check": "ok",
+    "foreign_key_check": "ok",
+    "all_15_table_record_digests_match": true,
+    "source": "native inventory.db, SQLite online backup",
+    "destination_volume": "inventory-assistant_inventory-data",
+    "tables": {
+      "agent_events": {
+        "rows": 522,
+        "sha256": "90f9ffa917902896d25c207c6f39e79bd87d0eae99c8ad643660e239e8715bb9"
+      },
+      "agent_runs": {
+        "rows": 43,
+        "sha256": "067cd819dcb333f394c6038878a48920dd6385cb2eab718173b9d7c6ce1be719"
+      },
+      "alembic_version": {
+        "rows": 1,
+        "sha256": "47ab543e06ca8d91c77f1992393622c7bbcff63b8f7d80ac22c3ed3620b496c1"
+      },
+      "app_settings": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "categories": {
+        "rows": 6,
+        "sha256": "3ef79a8b274cfd431478a02bf606be450652ff3217708d9ff33b2445ba1a57f5"
+      },
+      "chat_messages": {
+        "rows": 10,
+        "sha256": "278d8aa7b0d3a7038c57061d432c565927ceeefbf9d84a0792faadd08b32ebb5"
+      },
+      "chat_sessions": {
+        "rows": 3,
+        "sha256": "7935302810fbdbc44d5ecaf377aa161f259197ef80b81030343ad74189a9fd6f"
+      },
+      "forecast_predictions": {
+        "rows": 800,
+        "sha256": "bf39e959b0df38fd68e488f81122c0b9f0f8cac298f10acdecf4695b750300be"
+      },
+      "forecast_runs": {
+        "rows": 40,
+        "sha256": "acd8e13596ede74091c76fd8a8edbf45498ceb65fa056fef683f562f8bd8ad92"
+      },
+      "historical_sales": {
+        "rows": 43800,
+        "sha256": "70d245d4dfd8902c47a5b0335bf733aa81654168561c2d590f01849ffbd01caa"
+      },
+      "import_history": {
+        "rows": 1,
+        "sha256": "3f20ac783bf50f6856e3256d3c9e6148d4b8ed1fc9523051a3f6bd0c20e620df"
+      },
+      "inventory_movements": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "products": {
+        "rows": 60,
+        "sha256": "fb193f55617cd59bbac221b25817e09ebeb62a40882584699f1e60bdb8858bb9"
+      },
+      "restocking_recommendations": {
+        "rows": 26,
+        "sha256": "76edac416083853c4756d276b3dc66fc1cad8eb523f152e7c3793b69e83db6e2"
+      },
+      "suppliers": {
+        "rows": 4,
+        "sha256": "524a517be5350cfae75d2565d363eaee39f7a8629c48e7397a487397e0b0f27a"
+      }
+    }
+  },
+  "ollama": {
+    "endpoint": "http://host.docker.internal:11434",
+    "reachable_from_backend_container": true,
+    "model_already_present": "qwen3:4b-instruct-2507-q4_K_M",
+    "binding_changed": false,
+    "model_downloaded": false
+  },
+  "migration": "0001 (head)",
+  "containers": [
+    {
+      "name": "inventory-assistant-backend-1",
+      "health": "healthy",
+      "port": "127.0.0.1:8002 -> 8000"
+    },
+    {
+      "name": "inventory-assistant-frontend-1",
+      "health": "healthy",
+      "port": "127.0.0.1:5175 -> 80"
+    }
+  ]
+}
