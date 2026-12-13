@@ -1,0 +1,19 @@
+{
+  "native_database_all_table_record_digests_unchanged": true,
+  "images": {
+    "inventory-assistant-backend:local": {
+      "no_secret_values_in_image_metadata_or_history": true,
+      "no_secret_environment_variables_baked_in": true,
+      "image_id": "sha256:f0677436c8f7ae7c29b6b6da555c2bbf99fdfe6b86f15f7f7031eac1477f1b59"
+    },
+    "inventory-assistant-frontend:local": {
+      "no_secret_values_in_image_metadata_or_history": true,
+      "no_secret_environment_variables_baked_in": true,
+      "image_id": "sha256:8e0fcc17126beeec0f750d4639d0ff16023aa0c40e557672110bf9a9b44de712"
+    }
+  },
+  "running_backend": {
+    "pid1": "python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 ",
+    "uid": 1000
+  }
+}

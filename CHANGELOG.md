@@ -37,3 +37,8 @@ Milestone entries were consolidated during verification. Live service connectivi
 - Pinned strict live Qwen and tracing, added frontend health checks and rotating container logs.
 - Installed a consistent copy of the native database into a new persistent volume; verified all 15 table record digests match and Alembic is at head.
 - Added overwrite-refusing snapshot/install helper and Docker startup/deployment instructions.
+
+- Docker functional verification: all three forecast models, inventory CRUD, confirmed CSV import, scenario non-mutation and human draft approval passed through nginx.
+- Four strict-live Docker objectives verified six agent roles, dynamic paths, shared forecast reuse, actual Qwen tools and 32 received LangSmith LLM spans without errors.
+- Added repeatable Docker HTTP and browser verifiers; isolated CORS regression settings and included repository tooling config in Linux images.
+- Changed backend startup to exec Uvicorn for clean signal delivery; persistent records survive restart and down/up recreation.

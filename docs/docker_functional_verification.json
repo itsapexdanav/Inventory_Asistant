@@ -1,0 +1,333 @@
+{
+  "recorded_at_utc": "2026-12-13T13:18:26.172396+00:00",
+  "base_url": "http://frontend/api/v1",
+  "checks": [
+    {
+      "name": "frontend_proxy_backend_health",
+      "passed": true,
+      "duration_seconds": 0.0086,
+      "detail": {
+        "status": "ok",
+        "app": "Inventory Assistant"
+      }
+    },
+    {
+      "name": "strict_live_configuration",
+      "passed": true,
+      "duration_seconds": 0.0,
+      "detail": {
+        "app_name": "Inventory Assistant",
+        "version": "0.1.0",
+        "currency": "INR",
+        "agent_mode": "live",
+        "llm_provider": "ollama",
+        "llm_model": "qwen3:4b-instruct-2507-q4_K_M",
+        "llm_configured": true,
+        "gemini_configured": true,
+        "gemini_model": "gemini-3.5-flash-lite",
+        "langsmith_tracing": true,
+        "langsmith_configured": true,
+        "langsmith_project": "inventory-assistant",
+        "synthetic_dataset": "60 products, 6 categories, 730 days, seed 42",
+        "environment": "development"
+      }
+    },
+    {
+      "name": "inventory_crud_and_confirmation",
+      "passed": true,
+      "duration_seconds": 0.0904,
+      "detail": {
+        "product_id": 61,
+        "created_read_updated_archived": true
+      }
+    },
+    {
+      "name": "csv_validation_preview_and_confirm",
+      "passed": true,
+      "duration_seconds": 0.124,
+      "detail": {
+        "invalid_rejected": true,
+        "preview_read_only": true,
+        "explicit_confirmation": true,
+        "product_id": 62
+      }
+    },
+    {
+      "name": "all_three_forecasting_models",
+      "passed": true,
+      "duration_seconds": 0.9678,
+      "detail": {
+        "id": "b0d59c9a-92f4-4ad7-b28b-3b9baa6493d1",
+        "selected_model": "holt_winters",
+        "model_comparison": [
+          {
+            "model": "moving_average",
+            "mae": 1.8571,
+            "rmse": 2.6992,
+            "wape": 0.2167
+          },
+          {
+            "model": "holt_winters",
+            "mae": 1.8094,
+            "rmse": 2.0944,
+            "wape": 0.2111
+          },
+          {
+            "model": "random_forest",
+            "mae": 1.9243,
+            "rmse": 2.4016,
+            "wape": 0.2245
+          }
+        ],
+        "test_metrics": {
+          "mae": 1.264,
+          "rmse": 1.4208,
+          "wape": 0.145
+        }
+      }
+    },
+    {
+      "name": "restocking_and_human_approval",
+      "passed": true,
+      "duration_seconds": 0.0763,
+      "detail": {
+        "recommendation_id": "75f19ced-2799-4a9d-8360-f6d5e030a5c7",
+        "status": "approved",
+        "external_purchase": false
+      }
+    },
+    {
+      "name": "what_if_scenario",
+      "passed": true,
+      "duration_seconds": 0.0251,
+      "detail": {
+        "simulation": true,
+        "inventory_unchanged": true,
+        "demand_change": 20
+      }
+    },
+    {
+      "name": "demo_seed_preserves_existing_records",
+      "passed": true,
+      "duration_seconds": 0.0058,
+      "detail": {
+        "seeded": false,
+        "message": "Existing products preserved; demo seed requires an empty database."
+      }
+    },
+    {
+      "name": "qwen_connectivity",
+      "passed": true,
+      "duration_seconds": 19.5383,
+      "detail": {
+        "connected": true,
+        "provider": "ollama",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "message": "ollama responded successfully."
+      }
+    },
+    {
+      "name": "assistant_persistent_live_conversation",
+      "passed": true,
+      "duration_seconds": 0.0001,
+      "detail": {
+        "session_id": "3ff3bc83-1269-4942-9fd6-776beb385660",
+        "messages": 2
+      }
+    }
+  ],
+  "runs": [
+    {
+      "case": "inventory",
+      "run_id": "d27e1dcc-dd96-4b82-a4b2-813003155522",
+      "mode": "live",
+      "status": "completed",
+      "execution_plan": [
+        "inventory",
+        "insights"
+      ],
+      "execution_path": [
+        "inventory",
+        "insights"
+      ],
+      "tool_calls": [
+        "get_low_stock_products",
+        "build_business_report"
+      ],
+      "event_count": 10,
+      "duration_seconds": 19.48,
+      "shared_forecast_verified": null,
+      "passed": true,
+      "trace_received": true,
+      "remote_llm_names": [
+        "ChatOllama"
+      ],
+      "remote_llm_call_count": 6,
+      "remote_llm_error_count": 0,
+      "remote_tool_names": [
+        "build_business_report",
+        "get_low_stock_products"
+      ],
+      "remote_node_names": [
+        "insights",
+        "inventory",
+        "supervisor"
+      ],
+      "trace_url": "https://smith.langchain.com/o/3fc2e5e1-52c2-4fe0-9276-93ed77418968/projects/p/00971b77-67f1-41e1-a342-ee4d21bac778/trace/d27e1dcc-dd96-4b82-a4b2-813003155522/run/d27e1dcc-dd96-4b82-a4b2-813003155522"
+    },
+    {
+      "case": "forecast",
+      "run_id": "a21573d7-b355-42c3-a586-cd4f32217abd",
+      "mode": "live",
+      "status": "completed",
+      "execution_plan": [
+        "forecasting",
+        "inventory",
+        "data",
+        "insights"
+      ],
+      "execution_path": [
+        "data",
+        "forecasting",
+        "inventory",
+        "insights"
+      ],
+      "tool_calls": [
+        "inspect_dataset",
+        "forecast_demand",
+        "get_product_details",
+        "build_business_report"
+      ],
+      "event_count": 18,
+      "duration_seconds": 25.8193,
+      "shared_forecast_verified": null,
+      "passed": true,
+      "trace_received": true,
+      "remote_llm_names": [
+        "ChatOllama"
+      ],
+      "remote_llm_call_count": 10,
+      "remote_llm_error_count": 0,
+      "remote_tool_names": [
+        "build_business_report",
+        "forecast_demand",
+        "get_product_details",
+        "inspect_dataset"
+      ],
+      "remote_node_names": [
+        "data",
+        "forecasting",
+        "insights",
+        "inventory",
+        "supervisor"
+      ],
+      "trace_url": "https://smith.langchain.com/o/3fc2e5e1-52c2-4fe0-9276-93ed77418968/projects/p/00971b77-67f1-41e1-a342-ee4d21bac778/trace/a21573d7-b355-42c3-a586-cd4f32217abd/run/a21573d7-b355-42c3-a586-cd4f32217abd"
+    },
+    {
+      "case": "purchasing",
+      "run_id": "ac7840d5-8a8e-4b18-86d1-cec4167b48cd",
+      "mode": "live",
+      "status": "awaiting_approval",
+      "execution_plan": [
+        "inventory",
+        "forecasting",
+        "restocking",
+        "insights"
+      ],
+      "execution_path": [
+        "inventory",
+        "forecasting",
+        "restocking",
+        "insights"
+      ],
+      "tool_calls": [
+        "get_product_details",
+        "forecast_demand",
+        "calculate_restocking",
+        "build_business_report"
+      ],
+      "event_count": 18,
+      "duration_seconds": 34.0338,
+      "shared_forecast_verified": true,
+      "passed": true,
+      "trace_received": true,
+      "remote_llm_names": [
+        "ChatOllama"
+      ],
+      "remote_llm_call_count": 10,
+      "remote_llm_error_count": 0,
+      "remote_tool_names": [
+        "build_business_report",
+        "calculate_restocking",
+        "forecast_demand",
+        "get_product_details"
+      ],
+      "remote_node_names": [
+        "forecasting",
+        "insights",
+        "inventory",
+        "restocking",
+        "supervisor"
+      ],
+      "trace_url": "https://smith.langchain.com/o/3fc2e5e1-52c2-4fe0-9276-93ed77418968/projects/p/00971b77-67f1-41e1-a342-ee4d21bac778/trace/ac7840d5-8a8e-4b18-86d1-cec4167b48cd/run/ac7840d5-8a8e-4b18-86d1-cec4167b48cd"
+    },
+    {
+      "case": "data",
+      "run_id": "24668764-e32c-4760-9d6e-b8f257d7d556",
+      "mode": "live",
+      "status": "completed",
+      "execution_plan": [
+        "data",
+        "insights"
+      ],
+      "execution_path": [
+        "data",
+        "insights"
+      ],
+      "tool_calls": [
+        "inspect_dataset",
+        "inspect_imports",
+        "build_business_report"
+      ],
+      "event_count": 11,
+      "duration_seconds": 13.4799,
+      "shared_forecast_verified": null,
+      "passed": true,
+      "trace_received": true,
+      "remote_llm_names": [
+        "ChatOllama"
+      ],
+      "remote_llm_call_count": 6,
+      "remote_llm_error_count": 0,
+      "remote_tool_names": [
+        "build_business_report",
+        "inspect_dataset",
+        "inspect_imports"
+      ],
+      "remote_node_names": [
+        "data",
+        "insights",
+        "supervisor"
+      ],
+      "trace_url": "https://smith.langchain.com/o/3fc2e5e1-52c2-4fe0-9276-93ed77418968/projects/p/00971b77-67f1-41e1-a342-ee4d21bac778/trace/24668764-e32c-4760-9d6e-b8f257d7d556/run/24668764-e32c-4760-9d6e-b8f257d7d556"
+    }
+  ],
+  "covered_roles": [
+    "data",
+    "forecasting",
+    "insights",
+    "inventory",
+    "restocking",
+    "supervisor"
+  ],
+  "limitations": [],
+  "persistence_marker": {
+    "id": 62,
+    "sku": "DOCKER-CSV-4e530deab8",
+    "current_stock": 25,
+    "import_id": "26625262-664f-40d5-9730-2f0c53db4873"
+  },
+  "langsmith_delivery_verified": true,
+  "live_llm_verified": true,
+  "passed": true
+}

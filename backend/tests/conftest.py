@@ -14,6 +14,7 @@ os.environ["LANGSMITH_API_KEY"] = ""
 os.environ["GEMINI_API_KEY"] = ""
 os.environ["AGENT_MODE"] = "fallback"
 os.environ["LLM_PROVIDER"] = "gemini"
+os.environ["CORS_ORIGINS"] = "http://localhost:5173,http://127.0.0.1:5173"
 
 
 @pytest.fixture

@@ -1,0 +1,27 @@
+{
+  "recorded_at_utc": "2026-12-13T13:21:57.998Z",
+  "base_url": "http://127.0.0.1:5175",
+  "passed": true,
+  "run_id": "6f76dd97-8446-4cce-b8aa-e0b2f98e2601",
+  "mode": "live",
+  "execution_path": [
+    "inventory",
+    "insights"
+  ],
+  "total_seconds": 55.398,
+  "page_errors": [],
+  "verified": [
+    "same-origin nginx API proxy",
+    "inventory creation and persistence",
+    "CSV preview and confirmation",
+    "forecasting UI",
+    "human approval UI",
+    "what-if simulation",
+    "actual live Qwen workflow and tools",
+    "all eleven routes",
+    "dark theme persistence",
+    "mobile layout",
+    "CSV export"
+  ],
+  "workflow_and_followup_ui_seconds": 46.638
+}

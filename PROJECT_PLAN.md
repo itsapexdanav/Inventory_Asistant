@@ -16,15 +16,14 @@ supervisor routing; selectable Gemini/Ollama behind a provider boundary; determi
 | 5 APIs | 5.1 system/inventory/data; 5.2 forecasts/reports; 5.3 runs/chat/approval | documented validated API | Complete locally |
 | 6 Frontend | 6.1 layout/themes; 6.2 overview/inventory/data; 6.3 forecast/restock/alerts/scenarios; 6.4 agents/chat/reports/settings | browser workflows | Complete locally |
 | 7 Verification | 7.1 backend tests; 7.2 UI/E2E; 7.3 defects/security/evidence | critical checks pass | Complete locally |
-| 8 Readiness | 8.1 deployment/build; 8.2 docs/demo; 8.3 screenshots/viva | reproducible local demo | Local evidence complete; external checks pending |
+| 8 Readiness | 8.1 deployment/build; 8.2 docs/demo; 8.3 screenshots/viva | reproducible local demo | Native and Docker runtime verified; hosting checks pending |
 
 Acceptance: persistent CRUD, confirmed CSV imports, 60 products/24 months synthetic
 sales, three evaluated models, safe restocking, six agents with bounded execution,
 live tool selection, visible fallback, events, chat sessions, human draft approval,
 11 functional pages, exports, themes, meaningful tests and reproducible setup.
 
-Pending external verification: eligible Gemini inference access, Docker image runtime,
-PostgreSQL and public hosting. LangSmith remote trace delivery is now verified. Public deployment is not part of local proof.
+Pending optional external verification: eligible Gemini inference access, PostgreSQL and public hosting. Docker image runtime is now verified with native Windows Qwen. LangSmith remote trace delivery is now verified. Public deployment is not part of local proof.
 No final academic report is requested. Known limitations will be updated as built.
 
 - Verified M1 / 1.2: chore: establish modular project configuration. Evidence: Health smoke returned 200 after resolving host DEBUG=WARN collision; .env ignored; isolated dependencies installed.
@@ -174,3 +173,11 @@ Final running application: native local Qwen in strict live mode, LangSmith enab
 - Verified M8 / 8.3 actual local live evidence: docs: record verified live Qwen workflows and LangSmith model traces. Evidence: Four real strict-live objectives passed with all six roles and distinct paths, shared forecast reuse, human approval and 32 remote Qwen LLM spans with zero errors. Sequential isolated browser exam passed; actual live UI passed in 18.567s. Updated walkthrough/setup/limits, captured live screenshots and passed secret-value/link checks.
 
 - Verified M8 / 8.1a Docker runtime and data preservation: feat(docker): run app with native Qwen and preserve existing data. Evidence: Both images built; both services healthy; Windows Ollama and existing Qwen reachable; all 15 copied table digests match; Alembic 0001 head; startup timing recorded.
+
+## Docker acceptance update (2026-12-13)
+- M8 / 8.1a complete: actual image builds, healthy services, private Windows Ollama connectivity, strict live settings, runtime-only secrets, non-root backend and all-table database bootstrap verification.
+- M7 / 7.3 Docker workflow checks complete: HTTP CRUD/import/forecast/approval/scenarios; four live paths covering six roles, actual tools, shared forecast and 32 received LangSmith LLM spans with zero LLM errors.
+- Linux regression: 49 tests; frontend: seven component tests and actual Docker browser exam journey passed.
+- M8 / 8.1b persistence and handover evidence in final verification. Historical earlier entries saying Docker is unverified are superseded by this update.
+
+- Verified M7 / 7.3 Docker live workflows and browser checks: test(docker): verify live Qwen workflows and persistent Linux runtime. Evidence: All Docker feature checks passed; four live routes cover six roles and shared forecast; 32 real LangSmith LLM spans, zero errors; 49 Linux tests and seven UI tests passed; Chromium journey passed; all 15 tables survive restart and recreation; graceful SIGTERM shutdown verified.

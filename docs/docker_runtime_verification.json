@@ -92,5 +92,120 @@
       "health": "healthy",
       "port": "127.0.0.1:5175 -> 80"
     }
-  ]
+  ],
+  "final_container_status": [
+    {
+      "Command": "\"sh -c 'python -m al\u00e2\u20ac\u00a6\"",
+      "CreatedAt": "2026-12-13 18:56:09 +0530 IST",
+      "Engine": "",
+      "ExitCode": 0,
+      "Health": "healthy",
+      "ID": "eb68beb105bc",
+      "Image": "inventory-assistant-backend:local",
+      "Labels": "com.docker.compose.config-hash=46703e2ec3c6ee111687664bb36793b606dea4c62db9793c3c975889c1aeb176,com.docker.compose.container-number=1,com.docker.compose.image=sha256:55c085e4c465dd6c77715042904cc2fea9a3cecc62ca2ebfdb3e9b6c54552aeb,com.docker.compose.oneoff=False,com.docker.compose.project=inventory-assistant,com.docker.compose.project.config_files=C:\\Users\\nirma\\OneDrive\\Desktop\\AGENTIC_AI_ESE\\docker-compose.yml,com.docker.compose.project.working_dir=C:\\Users\\nirma\\OneDrive\\Desktop\\AGENTIC_AI_ESE,com.docker.compose.service=backend,com.docker.compose.depends_on=,com.docker.compose.replace=backend-1,com.docker.compose.version=5.7.0,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8000/tcp=127.0.0.1:8002",
+      "LocalVolumes": "1",
+      "Mounts": "inventory-assi\u00e2\u20ac\u00a6",
+      "Name": "inventory-assistant-backend-1",
+      "Names": "inventory-assistant-backend-1",
+      "Networks": "inventory-assistant_default",
+      "Ports": "127.0.0.1:8002->8000/tcp",
+      "Project": "inventory-assistant",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 8000,
+          "PublishedPort": 8002,
+          "Protocol": "tcp"
+        }
+      ],
+      "RunningFor": "About a minute ago",
+      "Service": "backend",
+      "Size": "0B",
+      "State": "running",
+      "Status": "Up 38 seconds (healthy)"
+    },
+    {
+      "Command": "\"/docker-entrypoint.\u00e2\u20ac\u00a6\"",
+      "CreatedAt": "2026-12-13 18:56:39 +0530 IST",
+      "Engine": "",
+      "ExitCode": 0,
+      "Health": "healthy",
+      "ID": "28f6d3eb6e24",
+      "Image": "inventory-assistant-frontend:local",
+      "Labels": "com.docker.compose.project.working_dir=C:\\Users\\nirma\\OneDrive\\Desktop\\AGENTIC_AI_ESE,com.docker.compose.replace=frontend-1,com.docker.compose.version=5.7.0,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/80/tcp=127.0.0.1:5175,com.docker.compose.config-hash=5bdb3804fe5dbb6fb71edd1cbf22692887557087ac29c4e1e0141ee0d68248be,com.docker.compose.container-number=1,com.docker.compose.oneoff=False,com.docker.compose.project=inventory-assistant,com.docker.compose.service=frontend,maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>,com.docker.compose.depends_on=backend:service_healthy:false,com.docker.compose.image=sha256:f006c6fa77bfc78a80e83cc2ef1d7bf049b733c8cf53e958076f307d2a98be08,com.docker.compose.project.config_files=C:\\Users\\nirma\\OneDrive\\Desktop\\AGENTIC_AI_ESE\\docker-compose.yml",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Name": "inventory-assistant-frontend-1",
+      "Names": "inventory-assistant-frontend-1",
+      "Networks": "inventory-assistant_default",
+      "Ports": "127.0.0.1:5175->80/tcp",
+      "Project": "inventory-assistant",
+      "Publishers": [
+        {
+          "URL": "127.0.0.1",
+          "TargetPort": 80,
+          "PublishedPort": 5175,
+          "Protocol": "tcp"
+        }
+      ],
+      "RunningFor": "About a minute ago",
+      "Service": "frontend",
+      "Size": "0B",
+      "State": "running",
+      "Status": "Up 27 seconds (healthy)"
+    }
+  ],
+  "resource_sample": [
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "0.29%",
+      "Container": "inventory-assistant-backend-1",
+      "ID": "eb68beb105bc",
+      "MemPerc": "3.07%",
+      "MemUsage": "239.1MiB / 7.603GiB",
+      "Name": "inventory-assistant-backend-1",
+      "NetIO": "1.3kB / 126B",
+      "PIDs": "32"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "inventory-assistant-frontend-1",
+      "ID": "28f6d3eb6e24",
+      "MemPerc": "0.20%",
+      "MemUsage": "15.36MiB / 7.603GiB",
+      "Name": "inventory-assistant-frontend-1",
+      "NetIO": "872B / 126B",
+      "PIDs": "17"
+    }
+  ],
+  "resource_sample_recorded_at_utc": "2026-12-13T13:27:51.536Z",
+  "resource_scope": "Linux application containers only; native Windows Ollama/GPU memory is separate.",
+  "persistence": {
+    "all_15_table_record_digests_match_after_restart": true,
+    "all_15_table_record_digests_match_after_down_up_recreation": true,
+    "all_15_table_record_digests_match_after_final_stop_start": true,
+    "initial_restart_before_signal_fix": {
+      "restart_seconds": 74.633108
+    },
+    "down_up_startup": {
+      "recreate_seconds": 18.036583
+    },
+    "final_clean_shutdown_and_startup": {
+      "clean_stop_seconds": 3.1763996999999997,
+      "clean_start_seconds": 18.717249
+    },
+    "graceful_shutdown_log_verified": true
+  },
+  "regression": {
+    "backend_tests": 49,
+    "backend_test_seconds": 26.42,
+    "warnings": "Two known statsmodels constant-series AIC/BIC warnings",
+    "container_ruff_check": "passed",
+    "container_ruff_format": "40 files passed",
+    "frontend_component_tests": 7,
+    "frontend_component_seconds": 7.35,
+    "frontend_lint": "passed",
+    "docker_browser_exam_test_seconds": 56.1
+  }
 }
