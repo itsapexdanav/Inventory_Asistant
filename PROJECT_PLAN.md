@@ -81,10 +81,8 @@ No final academic report is requested. Known limitations will be updated as buil
   six role definitions, test-double live routing/tool protocol, distinct fallback paths,
   measured events, persisted chat/product follow-ups, explicit draft approval, eleven pages,
   theme persistence, CSV export, strict build, backend/component/browser tests.
-- Prepared: Docker Compose, Vercel/Render configuration and PostgreSQL dialect support.
-- NOT verified: real Gemini routing/tool calls, Docker image execution,
-  real PostgreSQL connection and public deployment. Gemini keys are configured but inference is denied by the provider; Docker
-  Desktop's Linux engine is stopped. These acceptance items must not be marked achieved.
+- Verified Docker runtime: built images, healthy containers, native Windows Qwen, real LangSmith model traces and persistent data. Prepared: Vercel/Render configuration and PostgreSQL dialect support.
+- NOT verified: real Gemini routing/tool calls, real PostgreSQL connection and public deployment. Gemini inference is denied by that provider project; approved local Qwen and Docker are verified.
 - Numeric limitations: forecast observed sales, fixed-unit safety stock, no calibrated
   intervals, weekly models, latest complete contiguous history, five-product broad agent
   scope. Review snapshots may be stale after inventory edits.
@@ -181,3 +179,9 @@ Final running application: native local Qwen in strict live mode, LangSmith enab
 - M8 / 8.1b persistence and handover evidence in final verification. Historical earlier entries saying Docker is unverified are superseded by this update.
 
 - Verified M7 / 7.3 Docker live workflows and browser checks: test(docker): verify live Qwen workflows and persistent Linux runtime. Evidence: All Docker feature checks passed; four live routes cover six roles and shared forecast; 32 real LangSmith LLM spans, zero errors; 49 Linux tests and seven UI tests passed; Chromium journey passed; all 15 tables survive restart and recreation; graceful SIGTERM shutdown verified.
+
+- M8 / 8.1b complete: 15-table persistence comparisons passed after restart, down/up recreation and clean stop/start; non-root PID 1 verified, native DB unchanged, no image metadata/history secrets.
+- M8 / 8.3 Docker evidence complete: actual light/dark/mobile/live screenshots, raw CLI container/resource screenshot, post-recreation assistant query, measured timings and final handover. No additional manual configuration is required on this machine while Docker Desktop and native Ollama are running.
+- All non-blocked Docker milestones complete. Public hosting, PostgreSQL and Gemini project eligibility remain optional external work. No push authorized for this task.
+
+- Verified M8 / 8.1b and 8.3 Docker final handover: docs(docker): record runtime evidence and complete deployment handover. Evidence: Three actual Docker browser checks passed; final HTTP/CORS and loopback checks passed; 15-table persistence and native-data preservation verified; 32 real LangSmith LLM spans; seven reviewed screenshots; secret and documentation-link checks passed; clean shutdown/startup measured.

@@ -2,7 +2,7 @@
 
 Times use Asia/Kolkata. Evidence is recorded only after execution.
 
-## 2026-12-12 â€” M1 / Activity 1.1 â€” completed
+## 2026-12-12 — M1 / Activity 1.1 — completed
 - Objective: inspect and preserve the workspace and supplied repository.
 - Findings: empty workspace; no Git repository or existing files; remote
   `git ls-remote` succeeded with no refs (empty repository).
@@ -13,162 +13,162 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Decision: build in current root, no nested clone. Next: tracking and foundations.
 - Related commit: chore: inspect workspace and establish development tracking.
 
-## 2026-12-12 â€” M1 / Activity 1.2 â€” in progress
+## 2026-12-12 — M1 / Activity 1.2 — in progress
 - Created AGENTS.md, PROJECT_PLAN.md, DEVELOPMENT_LOG.md, CHANGELOG.md,
   .gitignore and placeholder-only .env.example. Root environment secrets ignored.
 - Documentation and foundation skeleton follow next. No secrets or live calls.
 
-## 2026-12-12T19:47:54+05:30 â€” M1 / 1.2 â€” in progress (commit attempt blocked by trailing-blank-line check)
+## 2026-12-12T19:47:54+05:30 — M1 / 1.2 — in progress (commit attempt blocked by trailing-blank-line check)
 - Task/commit: chore: establish modular project configuration
 - Implementation/files: pyproject.toml, backend, frontend/package.json, frontend/tsconfig.json, frontend/vite.config.ts, frontend/index.html, frontend/src/main.tsx, scripts/commit_activity.py
 - Verification: Health smoke returned 200 after resolving host DEBUG=WARN collision; .env ignored; isolated dependencies installed. Git diff check rejected trailing blank lines; Ruff formatting resolved them on the following attempt.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T19:48:10+05:30 â€” M1 / 1.2 â€” completed
+## 2026-12-12T19:48:10+05:30 — M1 / 1.2 — completed
 - Task/commit: chore: establish modular project configuration
 - Implementation/files: pyproject.toml, backend, frontend/package.json, frontend/tsconfig.json, frontend/vite.config.ts, frontend/index.html, frontend/src/main.tsx, scripts/commit_activity.py
 - Verification: Health 200; database SELECT 1 passed; Ruff formatted files; host DEBUG collision resolved.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T19:48:27+05:30 â€” M1 / 1.3 â€” completed
+## 2026-12-12T19:48:27+05:30 — M1 / 1.3 — completed
 - Task/commit: feat: verify frontend backend and database foundations
 - Implementation/files: frontend/package-lock.json, docs
 - Verification: Health and SELECT 1 passed; frontend production build executed; document sections established.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T19:50:15+05:30 â€” M2 / 2.1 â€” completed
+## 2026-12-12T19:50:15+05:30 — M2 / 2.1 — completed
 - Task/commit: feat(database): implement inventory audit and workflow models
 - Implementation/files: backend/app/models, backend/migrations, alembic.ini, .gitignore
 - Verification: Alembic upgrade succeeded; inspected 15 tables including version table; initial asserted count of 17 failed and was corrected. Fixed Windows BOM in INI. M1 Vite build passed with permitted parent directory access.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T19:50:30+05:30 â€” M2 / 2.2 â€” completed
+## 2026-12-12T19:50:30+05:30 — M2 / 2.2 — completed
 - Task/commit: feat(data): generate reproducible synthetic retail history
 - Implementation/files: scripts/generate_dataset.py, scripts/seed_database.py, data/sample
 - Verification: Generated 60 products and 43800 sales observations; seeded successfully; repeated seed preserved existing data.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T19:52:29+05:30 â€” M2 / 2.3 â€” completed
+## 2026-12-12T19:52:29+05:30 — M2 / 2.3 — completed
 - Task/commit: feat(inventory): add validated CRUD and confirmed CSV imports
 - Implementation/files: backend/app/schemas.py, backend/app/services, scripts/generate_dataset.py, scripts/seed_database.py
 - Verification: Inventory summary verified 60 persisted products; malformed CSV rejected; Ruff passed. Corrected initial migration table count evidence to 15.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T19:53:33+05:30 â€” M3 / 3.1 â€” completed
+## 2026-12-12T19:53:33+05:30 — M3 / 3.1 — completed
 - Task/commit: feat(forecasting): implement three numerical forecasting algorithms
 - Implementation/files: backend/app/forecasting/models.py
 - Verification: All three models forecast constant series as 4 for seven steps; nonnegative recursive forecasts verified.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T19:53:33+05:30 â€” M3 / 3.2 â€” completed
+## 2026-12-12T19:53:33+05:30 — M3 / 3.2 — completed
 - Task/commit: feat(forecasting): evaluate chronological models and persist results
 - Implementation/files: backend/app/forecasting/evaluation.py, backend/app/services/forecasting.py
 - Verification: Product 2 seven-day forecast evaluated all models; selected Holt-Winters validation MAE 1.8094; separate test MAE 1.264; persisted forecast.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T19:53:34+05:30 â€” M3 / 3.3 â€” completed
+## 2026-12-12T19:53:34+05:30 — M3 / 3.3 — completed
 - Task/commit: feat(restocking): calculate safe purchase drafts and scenarios
 - Implementation/files: backend/app/services/restocking.py
 - Verification: Formula assertion ROP=45 target=195 order=175 passed; zero-demand coverage None verified.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T19:55:42+05:30 â€” M4 / 4.1 â€” completed
+## 2026-12-12T19:55:42+05:30 — M4 / 4.1 — completed
 - Task/commit: feat(agents): add Gemini provider and typed allowlisted tools
 - Implementation/files: backend/app/agents/provider.py, backend/app/tools
 - Verification: Inspected installed Gemini APIs; provider import and typed route schema validated; eight typed tools constructed.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T19:55:42+05:30 â€” M4 / 4.2 â€” completed
+## 2026-12-12T19:55:42+05:30 — M4 / 4.2 — completed
 - Task/commit: feat(agents): define five specialists and supervisor contracts
 - Implementation/files: backend/app/agents/definitions.py
 - Verification: Exactly six role definitions verified; specialist prompts define objectives and dedicated allowlists.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T19:56:06+05:30 â€” M4 / 4.3 â€” completed
+## 2026-12-12T19:56:06+05:30 — M4 / 4.3 — completed
 - Task/commit: feat(agents): orchestrate bounded conditional LangGraph workflows
 - Implementation/files: backend/app/workflows
 - Verification: Executed low-stock query: completed fallback inventory and insights only, ten persisted real events.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T19:57:49+05:30 â€” M4 / 4.4 â€” completed
+## 2026-12-12T19:57:49+05:30 — M4 / 4.4 — completed
 - Task/commit: feat(observability): persist execution events and human review outcomes
 - Implementation/files: backend/app/core
 - Verification: Verified three distinct fallback paths, measured persisted events, awaiting_approval state and explicit approval of a local draft. Live Gemini and LangSmith remain untested without credentials.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T19:58:30+05:30 â€” M5 / 5.1 â€” completed
+## 2026-12-12T19:58:30+05:30 — M5 / 5.1 — completed
 - Task/commit: feat(api): expose inventory data and system endpoints
 - Implementation/files: backend/app/routes, backend/app/main.py
 - Verification: Seven system/data/report smoke endpoints returned 200; generated OpenAPI has 28 paths; structured request logging and safe errors wired.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T19:58:56+05:30 â€” M5 / 5.2 â€” completed
+## 2026-12-12T19:58:56+05:30 — M5 / 5.2 — completed
 - Task/commit: test(api): verify forecasting exports and purchase review
 - Implementation/files: backend/tests/conftest.py, backend/tests/test_api.py
 - Verification: Three isolated API integration tests passed: CRUD/archive/audit, three-model forecast and CSV export, explicit approval and non-mutating scenario.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T20:01:59+05:30 â€” M5 / 5.3 â€” completed
+## 2026-12-12T20:01:59+05:30 — M5 / 5.3 — completed
 - Task/commit: test(api): verify assistant sessions and observable workflow polling
 - Implementation/files: backend/tests/test_sessions.py
 - Verification: Two isolated session tests passed: queued execution, real timed events, persistent grounded chat history, invalid references rejected.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T20:04:32+05:30 â€” M6 / 6.1 â€” completed
+## 2026-12-12T20:04:32+05:30 — M6 / 6.1 — completed
 - Task/commit: feat(ui): build responsive workspace design system and themes
 - Implementation/files: frontend/src
 - Verification: Strict TypeScript and Vite production build passed for layout, navigation, light/dark/system themes, API client, accessible dialogs and shared components.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T20:06:34+05:30 â€” M6 / 6.2 â€” completed
+## 2026-12-12T20:06:34+05:30 — M6 / 6.2 — completed
 - Task/commit: feat(ui): connect dashboard inventory forms and data imports
 - Implementation/files: frontend/src/App.tsx, frontend/src/charts.tsx, frontend/src/pages/Overview.tsx, frontend/src/pages/Inventory.tsx, frontend/src/pages/DataManagement.tsx
 - Verification: Strict TypeScript and production build passed; pages consume actual API data with validated forms, search, pagination, archive confirmation, preview imports and sample downloads. Browser validation follows M7.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T20:08:47+05:30 â€” M6 / 6.3 â€” completed
+## 2026-12-12T20:08:47+05:30 — M6 / 6.3 — completed
 - Task/commit: feat(ui): implement forecasting purchasing alerts and simulations
 - Implementation/files: frontend/src/App.tsx, frontend/src/pages/Forecasting.tsx, frontend/src/pages/Restocking.tsx, frontend/src/pages/Planning.tsx
 - Verification: Strict TypeScript and production build passed for actual forecast charts, model metrics, purchase draft review, risk filters and what-if comparisons.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T20:10:15+05:30 â€” M6 / 6.4 â€” completed
+## 2026-12-12T20:10:15+05:30 — M6 / 6.4 — completed
 - Task/commit: feat(ui): add agent timeline assistant reports and settings
 - Implementation/files: frontend/src
 - Verification: All eleven routes compile; production build passed with lazy page splitting (largest chunk 444 KB); Prettier formatted all source. Live service delivery still pending.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T20:11:48+05:30 â€” M7 / 7.1 â€” completed
+## 2026-12-12T20:11:48+05:30 — M7 / 7.1 — completed
 - Task/commit: test: cover numerical forecasts imports and agent safety
 - Implementation/files: backend/tests, backend/migrations/versions/0001_initial.py
 - Verification: 34 backend tests passed in 6.52s; two harmless statsmodels constant-series AIC warnings observed. Tests cover leakage boundaries, missing dates, typed imports, test-double live protocol, allowlists, failures and step limits. Froze initial migration schema explicitly.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T20:16:51+05:30 â€” M7 / 7.2 â€” completed
+## 2026-12-12T20:16:51+05:30 — M7 / 7.2 — completed
 - Task/commit: test(ui): verify component behavior and full Chromium exam workflow
 - Implementation/files: frontend/tests, frontend/e2e, frontend/playwright.config.ts, frontend/eslint.config.js, frontend/vite.config.ts, scripts/e2e_server.py
 - Verification: Five UI tests and ESLint passed. Chromium end-to-end passed in 26.8s using isolated DB: demo load, persistent CRUD, forecast, approval, agents, chat, scenarios, theme persistence, mobile navigation and CSV export. Fixed test collection and ambiguous locators.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T20:21:42+05:30 â€” M7 / 7.3 â€” completed
+## 2026-12-12T20:21:42+05:30 — M7 / 7.3 — completed
 - Task/commit: fix: harden live fallback sessions cache and deployment access
 - Implementation/files: .env.example, CHANGELOG.md, backend/app, backend/tests, frontend/src/charts.tsx
 - Verification: 37 backend tests passed (20.23s), five component tests passed, ESLint/Ruff passed, production build passed and Chromium passed again (40.0s). Production npm audit: zero vulnerabilities. Added session scope, safe scenario tool, full-series cache fingerprint, response contracts, CORS preflight, rate/size limits and current documented Gemini model.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T20:21:47+05:30 â€” M8 / 8.1 â€” completed
+## 2026-12-12T20:21:47+05:30 — M8 / 8.1 — completed
 - Task/commit: chore(deploy): prepare persistent container and hosting configurations
 - Implementation/files: .dockerignore, backend/Dockerfile, frontend/Dockerfile, frontend/nginx.conf, frontend/vercel.json, frontend/.env.example, docker-compose.yml, render.yaml, scripts/start.ps1
 - Verification: Production frontend build passed; Docker Compose config validation passed. Docker image execution NOT tested: installed CLI cannot connect to stopped Docker Desktop Linux engine. Public hosting/PostgreSQL not tested.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T20:33:41+05:30 â€” M7 / 7.3 follow-up â€” completed
+## 2026-12-12T20:33:41+05:30 — M7 / 7.3 follow-up — completed
 - Task/commit: fix(observability): refresh fast workflow timelines on completion
 - Implementation/files: backend/app/main.py, backend/app/workflows/graph.py, backend/tests/test_api.py, frontend/src, frontend/tests/ui.test.tsx, frontend/nginx.conf, frontend/playwright.config.ts
 - Verification: Final backend suite 38 passed in 22.45s; six component tests including race regression passed; lint/build passed; expanded Chromium CSV/exam workflow passed in 58.9s. Final status/event/chat commit atomically. API docs links support deployment URLs.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T20:33:51+05:30 â€” M8 / 8.2 â€” completed
+## 2026-12-12T20:33:51+05:30 — M8 / 8.2 — completed
 - Task/commit: docs: document architecture setup API and live tracing workflow
 - Implementation/files: README.md, docs/ARCHITECTURE.md, docs/AGENT_DESIGN.md, docs/DATABASE_SCHEMA.md, docs/API_REFERENCE.md, docs/DEPLOYMENT.md, scripts/check_live.py
 - Verification: Verified nine populated documentation sections and 28 generated OpenAPI paths. Minimal live check correctly reports not configured without making a provider request. Setup/deployment docs distinguish prepared configs from verified hosting.
@@ -185,7 +185,7 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Started backend/frontend as hidden local processes bound to 127.0.0.1; runtime stdout/stderr logs remain ignored. No remote push, hosting activation, billing or external purchasing occurred.
 - Next required user action: configure GEMINI_API_KEY and LANGSMITH_API_KEY locally, LANGSMITH_TRACING=true, restart backend, then request live verification. Use README and docs/VIVA_GUIDE.md for the exam demo.
 
-## 2026-12-12T20:35:08+05:30 â€” M8 / 8.3 â€” completed
+## 2026-12-12T20:35:08+05:30 — M8 / 8.3 — completed
 - Task/commit: docs: capture real screenshots benchmarks and exam guidance
 - Implementation/files: CHANGELOG.md, docs/EVIDENCE_INDEX.md, docs/EXAM_PRACTICE.md, docs/TESTING.md, docs/VIVA_GUIDE.md, docs/benchmark_results.json, docs/screenshots, frontend/e2e/exam.spec.ts, scripts/measure_demo.py
 - Verification: Final local checks: 38 backend, six component and one expanded Chromium workflow passed; production build/lint passed; five real screenshots visually inspected; benchmark measured. Running local health/products/frontend/docs verified (60 products, HTTP 200). External live verification follows user credential setup.
@@ -204,13 +204,13 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Restarted only the project backend created during this task; health and config confirm fallback, keys configured, tracing enabled and project inventory-assistant. Actual running Settings page reviewed and captured as screenshot 06.
 - Remaining external limitations: Gemini live inference/routing, Docker engine runtime, hosted PostgreSQL and public hosting. All other local implementation milestones are complete. No remote push or paid-service activation.
 
-## 2026-12-12T20:47:11+05:30 â€” M7 / 7.3 credentialed-environment follow-up â€” completed
+## 2026-12-12T20:47:11+05:30 — M7 / 7.3 credentialed-environment follow-up — completed
 - Task/commit: fix(agents): enforce strict live mode and isolate test credentials
 - Implementation/files: .env.example, backend/app/agents/provider.py, backend/app/config.py, backend/app/routes/api.py, backend/app/workflows/graph.py, backend/tests/conftest.py, backend/tests/test_agents.py, scripts/e2e_server.py
 - Verification: 40 backend tests passed; six UI tests and ESLint passed; browser workflow passed (33.4s). Explicit live mode cannot become fallback. Optional LangSmith address config corrected and runtime errors sanitized. Offline tests clear real credentials.
 - Next: following numbered activity; external live verification remains pending until credentials.
 
-## 2026-12-12T20:47:16+05:30 â€” M8 / 8.3 service-verification follow-up â€” completed
+## 2026-12-12T20:47:16+05:30 — M8 / 8.3 service-verification follow-up — completed
 - Task/commit: test(observability): verify six-role fallback traces in LangSmith
 - Implementation/files: scripts/verify_workflows.py, docs/service_verification.json, docs/provider_status.json, docs/screenshots, README.md, CHANGELOG.md, docs/AGENT_DESIGN.md, docs/ARCHITECTURE.md, docs/DEPLOYMENT.md, docs/EVIDENCE_INDEX.md, docs/TESTING.md, docs/VIVA_GUIDE.md
 - Verification: Authenticated US LangSmith; verified four full remote graph/node/tool trace trees covering all six roles, including shared forecast reuse and pending human approval. Gemini inference 403 documented; user selected fallback. Six actual screenshots retained; secret-value scan passed.
@@ -224,7 +224,7 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Investigating documented Groq/OpenRouter free tiers and installed local Ollama/Qwen. Ollama and several quantized models already exist; 16 GB system RAM observed. Isolated local JSON/tool feasibility probe in progress; application remains Gemini-configured fallback.
 - Next: finish alternative preflight, document options and real source walkthrough, ask before any major provider change.
 
-## 2026-12-13T12:05:04+05:30 â€” M8 / 8.2 walkthrough and inference investigation â€” completed
+## 2026-12-13T12:05:04+05:30 — M8 / 8.2 walkthrough and inference investigation — completed
 - Task/commit: docs: explain project workflows and investigate free live inference options
 - Implementation/files: README.md, CHANGELOG.md, docs/PROJECT_WALKTHROUGH.md, docs/LIVE_INFERENCE_OPTIONS.md, docs/inference_investigation.json
 - Verification: Verified walkthrough local references and eleven page sections. Gemini discovery succeeds but two direct REST models return project-level 403. Existing Ollama/Qwen passed isolated structured routing (15.52s) and tool-call (2.86s) probes; cold request timed out. No application provider switch, billing change or live graph success claimed. Awaiting approval.
@@ -245,7 +245,7 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Purchase-planning live regression passed in 24.7799s: inventory/forecasting/restocking/insights, shared forecast ID verified, awaiting_approval, remote LangSmith LLM/tool spans received. Whole-case verification and final browser checks follow.
 - Provider-aware UI regression caught stale Gemini model text; fixed selected local model display. Seven frontend component tests now pass.
 
-## 2026-12-13T12:57:07+05:30 â€” M4 / 4.1-4.3 approved local provider â€” completed
+## 2026-12-13T12:57:07+05:30 — M4 / 4.1-4.3 approved local provider — completed
 - Task/commit: feat(agents): integrate live local Qwen planning and tool calling
 - Implementation/files: AGENTS.md, .env.example, backend/requirements.txt, backend/app/agents/context.py, backend/app/agents/provider.py, backend/app/config.py, backend/app/workflows/graph.py, backend/app/workflows/state.py, backend/app/routes/api.py, backend/tests/conftest.py, backend/tests/test_providers.py, backend/tests/test_api.py, frontend/src/types.ts, frontend/src/Layout.tsx, frontend/src/pages/Workspace.tsx, frontend/src/pages/Agents.tsx, frontend/tests/ui.test.tsx, scripts/check_live.py, scripts/e2e_server.py, scripts/commit_activity.py
 - Verification: 48 backend tests passed; seven UI component tests, lint and production build passed. Actual Qwen purchase workflow succeeded with shared forecast reuse and received LangSmith model/tool spans. Gemini retained; full objective set and browser verification are in progress.
@@ -260,13 +260,13 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Visual inspection exposed growing history stretching live result rows; bounded history scrolling and aligned result rows to content. Rebuilt, reran seven component tests and recaptured the existing successful timeline without another model request. Final timeline height about 1999px, mobile dark view reviewed.
 - Updated setup, architecture, agent design, deployment notes, walkthrough, viva, test/evidence docs and changelog. Local model has hardware/cold-load latency and may select extra context agents; Gemini project inference remains separately restricted. No paid billing, external purchasing, data resets or remote push.
 
-## 2026-12-13T13:07:50+05:30 â€” M7 / 7.3 live status and browser review â€” completed
+## 2026-12-13T13:07:50+05:30 — M7 / 7.3 live status and browser review — completed
 - Task/commit: fix(ui): show live Qwen status from queue and bound execution history
 - Implementation/files: .env.example, backend/app/config.py, backend/app/routes/api.py, backend/app/workflows/graph.py, backend/tests/test_providers.py, frontend/src/Layout.tsx, frontend/src/pages/Agents.tsx, frontend/src/styles.css
 - Verification: 49 backend tests passed; seven frontend tests, ESLint and final production build passed. Actual live browser workflow completed inventory/insights without fallback or page errors, with live status verified while queued/running. Reviewed desktop/mobile dark views and fixed history stretching.
 - Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.
 
-## 2026-12-13T13:07:58+05:30 â€” M8 / 8.3 actual local live evidence â€” completed
+## 2026-12-13T13:07:58+05:30 — M8 / 8.3 actual local live evidence — completed
 - Task/commit: docs: record verified live Qwen workflows and LangSmith model traces
 - Implementation/files: CHANGELOG.md, README.md, docs/AGENT_DESIGN.md, docs/ARCHITECTURE.md, docs/DEPLOYMENT.md, docs/EVIDENCE_INDEX.md, docs/LIVE_INFERENCE_OPTIONS.md, docs/PROJECT_WALKTHROUGH.md, docs/TESTING.md, docs/VIVA_GUIDE.md, docs/ollama_live_verification.json, docs/live_browser_verification.json, docs/screenshots, scripts/verify_workflows.py
 - Verification: Four real strict-live objectives passed with all six roles and distinct paths, shared forecast reuse, human approval and 32 remote Qwen LLM spans with zero errors. Sequential isolated browser exam passed; actual live UI passed in 18.567s. Updated walkthrough/setup/limits, captured live screenshots and passed secret-value/link checks.
@@ -279,7 +279,7 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Building images; actual container inference and persistence are not yet verified.
 - Existing native database will be copied with SQLite online backup, never moved, overwritten or mounted writable.
 
-## 2026-12-13T18:48:08+05:30 â€” M8 / 8.1a Docker runtime and data preservation â€” completed
+## 2026-12-13T18:48:08+05:30 — M8 / 8.1a Docker runtime and data preservation — completed
 - Task/commit: feat(docker): run app with native Qwen and preserve existing data
 - Implementation/files: .dockerignore, docker-compose.yml, backend/Dockerfile, frontend/Dockerfile, frontend/nginx.conf, scripts/docker_database.py, docs/DEPLOYMENT.md, docs/docker_runtime_verification.json, README.md, CHANGELOG.md
 - Verification: Both images built; both services healthy; Windows Ollama and existing Qwen reachable; all 15 copied table digests match; Alembic 0001 head; startup timing recorded.
@@ -301,4 +301,19 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Task/commit: test(docker): verify live Qwen workflows and persistent Linux runtime
 - Implementation/files: backend/Dockerfile, backend/tests/conftest.py, scripts/verify_docker.py, frontend/playwright.docker.config.ts, frontend/e2e-docker/docker.spec.ts, frontend/e2e-docker/runtime.spec.ts, docs/docker_runtime_verification.json, docs/docker_security_verification.json, docs/docker_functional_verification.json, docs/docker_browser_verification.json, docs/screenshots/docker-01-overview-light.png, docs/screenshots/docker-02-forecast.png, docs/screenshots/docker-03-live-agents.png, docs/screenshots/docker-04-settings-dark.png, docs/screenshots/docker-05-mobile-dark.png, docs/screenshots/docker-06-running-containers.png, CHANGELOG.md
 - Verification: All Docker feature checks passed; four live routes cover six roles and shared forecast; 32 real LangSmith LLM spans, zero errors; 49 Linux tests and seven UI tests passed; Chromium journey passed; all 15 tables survive restart and recreation; graceful SIGTERM shutdown verified.
+- Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.
+
+## Docker final acceptance (2026-12-13)
+- All non-blocked Docker work complete. Final frontend/backend health, nginx/direct API/docs and correct/incorrect CORS origin checks passed. Ollama still listens only on 127.0.0.1:11434.
+- Actual post-recreation browser assistant query completed live in 25.486 seconds; two supplemental browser tests passed (container status capture and assistant). Together with the exam journey, three Docker browser checks passed.
+- Final clean stop took 3.1764 s and start to healthy took 18.7172 s; Uvicorn graceful shutdown verified. All 15 table digests survived restart, down/up recreation and stop/start. Original native records remain unchanged.
+- Reviewed real app light/dark/mobile/live screenshots; captured actual Docker CLI status/resource output in Chromium. Seven Docker screenshots retained. No unrelated desktop image is included.
+- Updated README, deployment, walkthrough, test/evidence docs, plan and changelog; restored original Unicode in the historical development log after detecting an encoding issue in final review.
+- Secret-value scan passed across tracked/new files; 14 handover/deployment local links resolve; native .env/DB are ignored. Runtime keys remain backend-only; no secrets in image metadata/history.
+- No model download, public Ollama binding, paid service or GitHub push. Native startup preserved. Local Docker demonstration ready; public hosting/PostgreSQL/Gemini eligibility remain optional unverified external work.
+
+## 2026-12-13T19:02:48+05:30 — M8 / 8.1b and 8.3 Docker final handover — completed
+- Task/commit: docs(docker): record runtime evidence and complete deployment handover
+- Implementation/files: README.md, docs/DEPLOYMENT.md, docs/DOCKER_VERIFICATION.md, docs/EVIDENCE_INDEX.md, docs/PROJECT_WALKTHROUGH.md, docs/TESTING.md, docs/docker_assistant_browser_verification.json, docs/docker_runtime_verification.json, docs/screenshots/docker-07-assistant-live.png, CHANGELOG.md
+- Verification: Three actual Docker browser checks passed; final HTTP/CORS and loopback checks passed; 15-table persistence and native-data preservation verified; 32 real LangSmith LLM spans; seven reviewed screenshots; secret and documentation-link checks passed; clean shutdown/startup measured.
 - Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.

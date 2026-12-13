@@ -42,3 +42,6 @@ Milestone entries were consolidated during verification. Live service connectivi
 - Four strict-live Docker objectives verified six agent roles, dynamic paths, shared forecast reuse, actual Qwen tools and 32 received LangSmith LLM spans without errors.
 - Added repeatable Docker HTTP and browser verifiers; isolated CORS regression settings and included repository tooling config in Linux images.
 - Changed backend startup to exec Uvicorn for clean signal delivery; persistent records survive restart and down/up recreation.
+
+- Final Docker handover includes seven actual screenshots, three browser checks, post-recreation live assistant proof and measured resources. Clean stop/start measured 3.18/18.72 seconds; native Ollama remains loopback-only and the native database is unchanged.
+- Corrected a documentation encoding issue while preserving the full historical development log. No GitHub push performed.

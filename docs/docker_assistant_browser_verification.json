@@ -1,0 +1,11 @@
+{
+  "recorded_at_utc": "2026-12-13T13:28:19.760Z",
+  "passed": true,
+  "run_id": "fb8ac06d-d642-49aa-94ba-b1baee31b317",
+  "mode": "live",
+  "execution_path": [
+    "inventory",
+    "insights"
+  ],
+  "duration_seconds": 25.486
+}

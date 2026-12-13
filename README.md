@@ -106,6 +106,21 @@ npm run e2e
 
 The browser test creates a unique ignored SQLite database, disables live services, starts backend port 8001 and frontend port 5174, then exercises the real application. Screenshots under `docs/screenshots/` are from that run. See [test evidence](docs/TESTING.md) for actual results and remaining manual checks.
 
+## Verified Docker demonstration
+
+Run `docker compose up -d --build --wait --wait-timeout 120` from the root with
+Docker Desktop and native Ollama running. Open http://127.0.0.1:5175; API docs are
+http://127.0.0.1:8002/docs. Stop with `docker compose down`; keep the data volume.
+The existing native database was copied safely; Docker and native data are now
+independent. Do not remove the volume or repeat the initial database installation.
+
+Actual Docker tests passed: CRUD, CSV preview/confirmation, three forecast models,
+approval, scenarios, assistant, six live agent roles and shared state. Four Qwen
+objectives produced 32 received LangSmith LLM spans without errors or fallback.
+All database tables survived restart and container recreation. Backend: 49 tests;
+frontend: seven component tests and three Docker browser checks passed.
+See [measured results and screenshots](docs/DOCKER_VERIFICATION.md).
+
 ## Deployment and limitations
 
 Docker Compose runs the frontend on http://127.0.0.1:5175 and backend on http://127.0.0.1:8002, using native Windows Ollama through `host.docker.internal:11434`. Both images and container health are verified. SQLite uses a persistent named volume; the original native database is preserved separately. Run `docker compose up -d --build --wait --wait-timeout 120`; stop with `docker compose down` (retain the volume). See [deployment instructions](docs/DEPLOYMENT.md) for first-time database copying, architecture, live verification and troubleshooting. Native startup above remains available. No public deployment has been performed.

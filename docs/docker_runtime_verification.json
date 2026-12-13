@@ -207,5 +207,15 @@
     "frontend_component_seconds": 7.35,
     "frontend_lint": "passed",
     "docker_browser_exam_test_seconds": 56.1
+  },
+  "final_http_checks": {
+    "http://127.0.0.1:5175/healthz": 200,
+    "http://127.0.0.1:5175/api/v1/health": 200,
+    "http://127.0.0.1:8002/api/v1/health": 200,
+    "http://127.0.0.1:5175/docs": 200,
+    "http://127.0.0.1:8002/docs": 200,
+    "CORS http://localhost:5175": 200,
+    "CORS http://127.0.0.1:5175": 200,
+    "CORS https://untrusted.example": 400
   }
 }
