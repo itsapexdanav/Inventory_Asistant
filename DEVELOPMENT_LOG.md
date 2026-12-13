@@ -359,3 +359,23 @@ Times use Asia/Kolkata. Evidence is recorded only after execution.
 - Implementation/files: README.md, docs/GROQ_SETUP.md, docs/AGENT_DESIGN.md, docs/ARCHITECTURE.md, docs/DEPLOYMENT.md, docs/DOCKER_VERIFICATION.md, docs/EVIDENCE_INDEX.md, docs/PROJECT_WALKTHROUGH.md, docs/TESTING.md, docs/groq_deployment_verification.json
 - Verification: Final native/Docker health and Groq/live/tracing flags passed; containers healthy; preserved run and database record digests verified; no image/source secrets; 54 Linux and eight UI tests, builds/lint, four-span live proof and zero-inference browser evidence recorded. Exactly six total inference requests; no push or billing.
 - Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.
+
+## Render deployment preparation started (2026-12-13)
+- User requested Render deployment. Render integration exists but is not yet connected; account access and database choice requested while independent work continues. No Render credentials were found locally; no cloud resources, billing or push performed.
+- Free Render web filesystem is ephemeral; free Render PostgreSQL expires after 30 days. Persistent Postgres selection is required before publishing data.
+- Preparing a single full-stack Docker service (React served by FastAPI) with relative API paths, runtime-only Groq/LangSmith keys, shared-token protection and explicit Render SQLite startup refusal. Existing native/two-container methods remain unchanged.
+- No extra Groq inference tests will run; use existing live evidence plus offline/local PostgreSQL checks.
+
+- Render API authentication verified; user chose free 30-day PostgreSQL. Created inventory-assistant-db in Singapore, expiry 2027-01-12T14:10:24Z, external access limited to migration client IP. Initial create request used wrong CIDR property and was rejected without creating a resource; corrected from official schema.
+- Automatic approval review rejected exporting the full dataset; no export occurred in that rejected action. User then explicitly approved the exact records/destination. Copied all 14 mapped tables into Render PostgreSQL in one transaction; every record digest matched. Originals preserved.
+- Full-stack image built and Render Blueprint validation passed. 56 backend tests and eight UI tests passed. SPA tests caught Windows backslash paths masking API 404s; normalized before checks, now passing.
+- Initial disposable Docker run failed due to quoted dotenv values in Docker raw env-file format; generated a private allowlisted raw env file, excluding Render admin key. With correct env, constrained startup reached Uvicorn but was slow with 31 numerical-library threads. Adding single-thread numerical env settings and less aggressive Docker startup health polling for the 0.1 CPU free tier. No Groq calls were made.
+
+- Render local full-stack browser passed (21.1 s; 34.7 s runner): token entry/401 protection, all eleven pages, SPA reload, actual Groq live flags and dark/mobile layout; all POST/inference requests blocked. 512 MB/0.1 CPU local feature suite passed, including three-model forecast in 58.2105 s. Optimized cold startup measured 87.788 s. No Groq requests consumed.
+- Public service creation request is prepared privately with explicit free plan, Singapore region, Dockerfile.render, internal PostgreSQL and an allowlist of app secrets; Render admin API key excluded. Deployment remains gated only by explicit Git push approval after this verified commit.
+
+## 2026-12-13T19:56:33+05:30 — M8 / 8.1c-8.1d Render package and approved PostgreSQL transfer — completed
+- Task/commit: feat(render): prepare protected full-stack deployment with persistent records
+- Implementation/files: Dockerfile.render, render.yaml, docker-compose.yml, backend/app/config.py, backend/app/main.py, backend/migrations/env.py, backend/tests/test_render.py, frontend/src/Layout.tsx, frontend/playwright.render.config.ts, frontend/e2e-render/render.spec.ts, scripts/migrate_to_postgres.py, docs/RENDER_DEPLOYMENT.md, docs/render_data_transfer_verification.json, docs/render_blueprint_verification.json, docs/render_predeployment_verification.json, docs/render_local_browser_verification.json, docs/screenshots/render-local-01-settings.png, docs/screenshots/render-local-02-overview.png, docs/screenshots/render-local-03-mobile.png, README.md, CHANGELOG.md
+- Verification: Render Blueprint validated; full-stack image built; 56 backend and eight UI tests passed; local 512MB/0.1CPU API/browser checks passed without inference; approved cloud PostgreSQL transfer matched all 14 application tables; overwrite refusal and source preservation verified; secrets excluded.
+- Next: see PROJECT_PLAN.md for the remaining numbered activity and verification.

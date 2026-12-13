@@ -1,5 +1,5 @@
 import { providerLabel } from "./provider";
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -135,9 +135,11 @@ export default function Layout() {
           <div className="top-actions">
             <Badge tone={config?.agent_mode === "live" ? "green" : "amber"}>
               <i className="dot" />
-              {config?.agent_mode === "live"
-                ? `${providerLabel(config?.llm_provider)} - Live mode`
-                : "Fallback mode"}
+              {!config
+                ? "API access required"
+                : config.agent_mode === "live"
+                  ? `${providerLabel(config.llm_provider)} - Live mode`
+                  : "Fallback mode"}
             </Badge>
             <a
               className="docs-link"

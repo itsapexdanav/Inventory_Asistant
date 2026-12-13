@@ -7,6 +7,8 @@ services:
       dockerfile: backend/Dockerfile
     env_file: .env
     environment:
+      # Deployment-control credentials never enter the application container.
+      RENDER_API_KEY: ""
       DATABASE_URL: sqlite:///./runtime/inventory.db
       LLM_PROVIDER: ${LLM_PROVIDER:-groq}
       GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}

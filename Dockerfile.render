@@ -1,0 +1,25 @@
+# Full-stack Render image; local two-container Compose remains unchanged.
+FROM node:24-alpine AS frontend-build
+WORKDIR /app
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend ./
+ENV VITE_API_BASE_URL=/api/v1
+RUN npm run build
+
+FROM python:3.11-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY backend/requirements.txt backend/requirements.txt
+RUN pip install --no-cache-dir -r backend/requirements.txt
+COPY backend backend
+COPY scripts scripts
+COPY data data
+COPY alembic.ini pyproject.toml ./
+COPY --from=frontend-build /app/dist frontend/dist
+RUN useradd --create-home inventory && mkdir -p runtime && chown -R inventory:inventory /app
+USER inventory
+ENV SERVE_FRONTEND=true PORT=10000 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+EXPOSE 10000
+HEALTHCHECK --interval=30s --timeout=15s --start-period=180s --start-interval=30s CMD python -c "import os,urllib.request; urllib.request.urlopen('http://127.0.0.1:'+os.getenv('PORT','10000')+'/api/v1/health', timeout=4)"
+CMD ["sh", "-c", "python -m alembic upgrade head && exec python -m uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-10000}"]

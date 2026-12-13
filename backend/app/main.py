@@ -1,3 +1,4 @@
+import os
 import secrets
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
@@ -9,8 +10,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.staticfiles import StaticFiles
 
-from backend.app.config import settings
+from backend.app.config import ROOT, settings
 from backend.app.core.logging import configure_logging, request_logging
 from backend.app.database import SessionLocal, engine
 from backend.app.models.entities import AgentRun
@@ -21,6 +24,12 @@ from backend.app.routes.api import router
 async def lifespan(app):
     if settings.app_env == "production" and not settings.app_access_token:
         raise RuntimeError("Production requires APP_ACCESS_TOKEN")
+    if os.getenv("RENDER") == "true" and not settings.resolved_database_url.startswith(
+        "postgresql"
+    ):
+        raise RuntimeError(
+            "Render requires a persistent PostgreSQL DATABASE_URL; SQLite files on free services are ephemeral."
+        )
     configure_logging()
     with SessionLocal() as db:
         for run in db.scalars(select(AgentRun).where(AgentRun.status.in_(["queued", "running"]))):
@@ -113,3 +122,26 @@ def health():
 
 
 app.include_router(router)
+
+
+class FrontendFiles(StaticFiles):
+    """Serve the built React app with SPA navigation and real API/asset 404s."""
+
+    async def get_response(self, path, scope):
+        path = path.replace("\\", "/").lstrip("/")
+        if path == "api" or path.startswith("api/"):
+            raise StarletteHTTPException(404)
+        try:
+            return await super().get_response(path, scope)
+        except StarletteHTTPException as error:
+            headers = dict(scope.get("headers", []))
+            if error.status_code == 404 and b"text/html" in headers.get(b"accept", b""):
+                # Only application routes, never missing compiled assets, use the SPA.
+                if path == "assets" or path.startswith("assets/") or "." in path.rsplit("/", 1)[-1]:
+                    raise
+                return await super().get_response("index.html", scope)
+            raise
+
+
+if settings.serve_frontend:
+    app.mount("/", FrontendFiles(directory=ROOT / "frontend/dist", html=True), name="frontend")

@@ -1,0 +1,13 @@
+{
+  "plan": {
+    "databases": null,
+    "envGroups": null,
+    "keyValue": null,
+    "services": [
+      "inventory-assistant"
+    ],
+    "totalActions": 1,
+    "workflows": null
+  },
+  "valid": true
+}

@@ -203,3 +203,11 @@ Final running application: native local Qwen in strict live mode, LangSmith enab
 - Groq migration handover complete: final native and Docker endpoints report Groq/live/tracing; both containers healthy; successful run survived final rebuild; native records and nine Docker business-table digests unchanged; image secret checks passed. Public deployment remains user-configured, not claimed complete.
 
 - Verified M8 / 8.1-8.2 Groq deployment and documentation handover: docs(groq): document free-tier deployment and verified request usage. Evidence: Final native/Docker health and Groq/live/tracing flags passed; containers healthy; preserved run and database record digests verified; no image/source secrets; 54 Linux and eight UI tests, builds/lint, four-span live proof and zero-inference browser evidence recorded. Exactly six total inference requests; no push or billing.
+
+## Render publication activities (2026-12-13)
+- M8 / 8.1c full-stack Render image, production API protection, SPA routing and persistent PostgreSQL guard prepared. Render Blueprint accepted by API.
+- M8 / 8.1d local/Render PostgreSQL migrations and approved record copy verified: all 14 application-table digests match; originals preserved and populated-target refusal verified. Free Singapore database expires 2027-01-12.
+- M7 / 7.3 Render follow-up: 56 backend tests, eight UI tests and lint passed; local 512 MB/0.1 CPU feature checks passed (three-model forecast 58.2105 s). Optimized cold-start/browser verification in progress.
+- M8 / 8.2 actual public service awaits explicitly approved Git push; user requested deployment but earlier no-auto-push restriction remains in force. No Groq requests added.
+
+- Verified M8 / 8.1c-8.1d Render package and approved PostgreSQL transfer: feat(render): prepare protected full-stack deployment with persistent records. Evidence: Render Blueprint validated; full-stack image built; 56 backend and eight UI tests passed; local 512MB/0.1CPU API/browser checks passed without inference; approved cloud PostgreSQL transfer matched all 14 application tables; overwrite refusal and source preservation verified; secrets excluded.

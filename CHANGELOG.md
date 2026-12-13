@@ -54,3 +54,9 @@ Milestone entries were consolidated during verification. Live service connectivi
 
 - Corrected Groq zero-argument tool schemas after the first real attempt was rejected for an extra horizon argument; preserved strict validation rather than stripping arguments. Completed-plan closure now avoids a redundant API call.
 - Final verification: 54 Linux tests passed; eight UI tests/build/lint passed; live Groq stock workflow completed with four real LangSmith LLM spans and no fallback. Six total inference requests including the initial failed attempt; 5,200 reported tokens. Read-only Docker browser proof added with zero extra calls.
+
+## Render hosting preparation (2026-12-13)
+- Added a single-service React/FastAPI Render Docker image with runtime PORT, same-origin API, SPA route handling, unprivileged runtime and small-instance numerical thread limits. Existing native/Compose methods retained.
+- Added PostgreSQL-only startup guard on Render and a snapshot-to-empty-PostgreSQL migration helper with real Alembic migrations, atomic inserts, serial sequence repair and per-table digest checks.
+- User approved copying existing records to free Render PostgreSQL in Singapore; transfer matched all 14 table digests. Database expires 12 January 2027.
+- 56 backend and eight UI tests passed; Render Blueprint API validation passed. Public application deployment still pending source push approval and runtime verification.

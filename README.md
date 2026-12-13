@@ -137,6 +137,10 @@ All database tables survived restart and container recreation. Backend: 49 tests
 frontend: seven component tests and three Docker browser checks passed.
 See [measured results and screenshots](docs/DOCKER_VERIFICATION.md).
 
+## Render deployment
+
+A single-service full-stack Docker deployment and free PostgreSQL exam database are prepared. See [Render deployment instructions](docs/RENDER_DEPLOYMENT.md) for access, data preservation, actual publication status and the 12 January 2027 database expiry. Public web deployment is not claimed until its runtime checks finish.
+
 ## Deployment and limitations
 
 Docker Compose runs the frontend on http://127.0.0.1:5175 and backend on http://127.0.0.1:8002, using the selected Groq provider (optional Windows Ollama uses `host.docker.internal:11434`). Both images and container health are verified. SQLite uses a persistent named volume; the original native database is preserved separately. Run `docker compose up -d --build --wait --wait-timeout 120`; stop with `docker compose down` (retain the volume). See [deployment instructions](docs/DEPLOYMENT.md) for first-time database copying, architecture, live verification and troubleshooting. Native startup above remains available. No public deployment has been performed.

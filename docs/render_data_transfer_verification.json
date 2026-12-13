@@ -1,0 +1,63 @@
+{
+  "copied": true,
+  "tables": {
+    "app_settings": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "categories": {
+      "rows": 6,
+      "sha256": "13561296b8d207102526ad4115dc1ea81c18766c5ad5c5db665e1f92703a4cbf"
+    },
+    "chat_sessions": {
+      "rows": 3,
+      "sha256": "effbe9cc1ea376266638e9fbd770f92e7545d0de2600f6215dc14a39c70f45c7"
+    },
+    "import_history": {
+      "rows": 1,
+      "sha256": "71523aa3b05c3fd210b01da520a3b27c6050ef3094adca28b0234f2e1e98c677"
+    },
+    "suppliers": {
+      "rows": 4,
+      "sha256": "4f4d3ab419372acb89e3acd17d47cc26250764352f4d26db72276fae52ee32d2"
+    },
+    "agent_runs": {
+      "rows": 43,
+      "sha256": "6ee73f8e2c994ab49403c6330aa446c19e1de974917925812e46e7d0f2afa857"
+    },
+    "products": {
+      "rows": 60,
+      "sha256": "b9403a6c8a7cd087236dc1bac4500bd2d160903ad4f5c7f9a260dfc81b8663a5"
+    },
+    "agent_events": {
+      "rows": 522,
+      "sha256": "b4cf9711f3d13ced0f2c5823aa583a45b6d20288e3056d297319b5240a17741b"
+    },
+    "chat_messages": {
+      "rows": 10,
+      "sha256": "e4b16c23518cfcdd9fb8ef2ddfadd7844a345649960934face60996839d0e8fe"
+    },
+    "forecast_runs": {
+      "rows": 40,
+      "sha256": "6917683dfc1b6bdee535f29b7497a68456f3b2b5af5033e654e2405ca8f4a58a"
+    },
+    "historical_sales": {
+      "rows": 43800,
+      "sha256": "c5b4f0a3d9a8f7d5748fd16a68a2f9e864de44c16cbe03b5e9661d8bc99e3b46"
+    },
+    "inventory_movements": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "forecast_predictions": {
+      "rows": 800,
+      "sha256": "3b2f61b55ec7022ea1b384df96d3901ead412868b3e22a30eee2000f09f5a04d"
+    },
+    "restocking_recommendations": {
+      "rows": 26,
+      "sha256": "b3b282e829d00245f7f579771520a3f370a41f043972110022981fbd46e8049f"
+    }
+  },
+  "source_preserved": true,
+  "target": "PostgreSQL (URL withheld)"
+}
