@@ -42,7 +42,7 @@ export function RunDetails({ id }: { id: string }) {
             </Badge>
             <span>
               {run.data.state.llm_provider &&
-                `${run.data.state.llm_provider} ? ${run.data.state.llm_model} ? `}
+                `${run.data.state.llm_provider} / ${run.data.state.llm_model} / `}
               Run {id.slice(0, 8)}
             </span>
             {run.data.status === "awaiting_approval" && (
@@ -212,6 +212,7 @@ export default function Agents() {
           )}
         </div>
         <Panel
+          className="execution-history"
           title="Execution history"
           subtitle="Select a run to inspect its evidence"
         >

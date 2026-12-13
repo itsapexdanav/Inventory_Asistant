@@ -1202,3 +1202,12 @@ summary {
     padding: 8px;
   }
 }
+
+/* Keep a growing audit history from stretching every row of the live result stack. */
+.section-stack {
+  align-content: start;
+}
+.execution-history .mini-list {
+  max-height: 640px;
+  overflow-y: auto;
+}

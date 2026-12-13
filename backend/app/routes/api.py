@@ -103,10 +103,7 @@ def config_status():
         "app_name": settings.app_name,
         "version": "0.1.0",
         "currency": "INR",
-        "agent_mode": "live"
-        if settings.agent_mode == "live"
-        or (settings.provider_configured and settings.agent_mode == "auto")
-        else "fallback",
+        "agent_mode": settings.execution_mode,
         "llm_provider": settings.llm_provider,
         "llm_model": settings.llm_model,
         "llm_configured": settings.provider_configured,

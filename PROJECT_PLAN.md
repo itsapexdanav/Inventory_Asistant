@@ -5,7 +5,7 @@ six cooperating agents, numerical tools, human oversight and optional LangSmith.
 
 Architecture: React strict TypeScript/Vite; FastAPI/Pydantic; SQLAlchemy/Alembic;
 SQLite locally, PostgreSQL deployment; LangGraph shared state and conditional
-supervisor routing; Gemini behind a provider boundary; deterministic fallback.
+supervisor routing; selectable Gemini/Ollama behind a provider boundary; deterministic fallback.
 
 | Milestone | Activities | Checkpoint | Status |
 |---|---|---|---|
@@ -150,3 +150,23 @@ Local implementation handover: eight milestones documented, real screenshots and
   six component tests and ESLint passed; provider-specific UI regression follows.
 
 - Verified M4 / 4.1-4.3 approved local provider: feat(agents): integrate live local Qwen planning and tool calling. Evidence: 48 backend tests passed; seven UI component tests, lint and production build passed. Actual Qwen purchase workflow succeeded with shared forecast reuse and received LangSmith model/tool spans. Gemini retained; full objective set and browser verification are in progress.
+
+## Local live acceptance achieved (2026-12-13)
+
+- Approved Ollama/Qwen provider is implemented and active in strict live mode; Gemini
+  remains selectable and deterministic fallback remains available.
+- Four live objectives succeeded with different paths and all six roles. Purchasing
+  reused its run's forecast artifact and remained awaiting human approval.
+- LangSmith received 32 real local-model spans, zero LLM errors in the final complete
+  verification set, node/tool spans and matching run metadata.
+- The previous mandatory live-inference acceptance blocker is resolved for the approved
+  local provider. The Gemini project restriction remains relevant only if using Gemini.
+- Backend regression suite: 49 passed. Frontend seven component tests, ESLint and
+  production build passed. Sequential isolated browser exam test passed; actual live
+  frontend verification passed and final evidence is recorded.
+- Model latency depends on hardware, cold load and concurrent workloads; forecast
+  verification selected extra context agents and took about 112 seconds in the sample.
+
+Final running application: native local Qwen in strict live mode, LangSmith enabled, real browser mode verified through queued/running/completed states. All non-blocked local milestones complete; optional Docker/hosted PostgreSQL/public deployment and Gemini project access remain outside verified local acceptance.
+
+- Verified M7 / 7.3 live status and browser review: fix(ui): show live Qwen status from queue and bound execution history. Evidence: 49 backend tests passed; seven frontend tests, ESLint and final production build passed. Actual live browser workflow completed inventory/insights without fallback or page errors, with live status verified while queued/running. Reviewed desktop/mobile dark views and fixed history stretching.

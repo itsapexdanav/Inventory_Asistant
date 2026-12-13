@@ -136,8 +136,8 @@ export default function Layout() {
               <i className="dot" />
               {config?.agent_mode === "live"
                 ? config?.llm_provider === "ollama"
-                  ? "Local Qwen ? Live mode"
-                  : "Gemini ? Live mode"
+                  ? "Local Qwen - Live mode"
+                  : "Gemini - Live mode"
                 : "Fallback mode"}
             </Badge>
             <a

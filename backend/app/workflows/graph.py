@@ -300,12 +300,7 @@ def execute_run(run_id, provider_override=None):
             return
         run.status = "running"
         db.commit()
-        mode = (
-            "live"
-            if settings.agent_mode == "live"
-            or (settings.agent_mode == "auto" and settings.provider_configured)
-            else "fallback"
-        )
+        mode = settings.execution_mode
         initial = run.state
         products = list(db.scalars(select(Product).where(Product.archived.is_(False))))
         pid = initial.get("product_id")
@@ -455,7 +450,14 @@ def create_run(db, query, session_id=None, product_id=None, horizon=30):
             id=identifier,
             session_id=session_id,
             query=query,
-            state={"product_id": product_id, "horizon": horizon},
+            mode=settings.execution_mode,
+            state={
+                "product_id": product_id,
+                "horizon": horizon,
+                "mode": settings.execution_mode,
+                "llm_provider": settings.llm_provider,
+                "llm_model": settings.llm_model,
+            },
         )
     )
     db.commit()

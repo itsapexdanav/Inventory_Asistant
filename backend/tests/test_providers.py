@@ -117,3 +117,16 @@ def test_insights_waits_for_all_planned_shared_results():
                 "execution_plan": ["inventory", "forecasting", "insights"],
             },
         )
+
+
+def test_queued_local_run_already_reports_its_actual_provider_mode(db, monkeypatch):
+    from backend.app.models.entities import AgentRun
+    from backend.app.workflows.graph import create_run
+
+    monkeypatch.setattr(settings, "llm_provider", "ollama")
+    monkeypatch.setattr(settings, "agent_mode", "live")
+    identifier = create_run(db, "Show low-stock products")
+    run = db.get(AgentRun, identifier)
+    assert run.mode == "live" and run.status == "queued"
+    assert run.state["llm_provider"] == "ollama"
+    assert run.state["llm_model"] == settings.ollama_model

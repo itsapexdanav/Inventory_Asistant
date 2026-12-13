@@ -37,6 +37,14 @@ class Settings(BaseSettings):
     app_access_token: str = ""
 
     @property
+    def execution_mode(self) -> str:
+        return (
+            "live"
+            if self.agent_mode == "live" or (self.agent_mode == "auto" and self.provider_configured)
+            else "fallback"
+        )
+
+    @property
     def llm_model(self) -> str:
         return self.ollama_model if self.llm_provider == "ollama" else self.gemini_model
 
